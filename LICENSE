@@ -1,71 +1,97 @@
 HSAAI ENTERPRISE PROPRIETARY SOFTWARE LICENSE
-Version 1.1 — October 2026
+Version 1.2 — December 2026
 
 Copyright (c) 2026 Haithim Nasher.
 All Rights Reserved.
 
 ================================================================
 PROJECT IDENTIFICATION
-================================================================
 
 Project Name:
 HSAAI
 
+Full Project Name:
+Hybrid Sovereign Agentic AI
+
 Project Description:
-Private, Sovereign, Self-Hosted Enterprise Artificial
-Intelligence Platform
+Private, Hybrid, Sovereign, Self-Hosted Enterprise
+Artificial Intelligence Platform
 
 Project Category:
 Enterprise AI Platform
+
+Project Classification:
+Independent Enterprise Artificial Intelligence Platform
 
 Original Founder and Developer:
 Haithim Nasher (هيثم ناشر)
 
 Project Leadership:
-Principal AI Platform Engineer & Lead Architect
+Founder, Principal AI Platform Engineer & Lead Architect
 
 Copyright Holder:
 Haithim Nasher
 
+GitHub Organization:
+HSA-AI
+
 Official Repository:
 https://github.com/HSA-AI/HSAAI
+
+Founder Profile:
+https://github.com/HaithimNasher
 
 License Classification:
 Proprietary Software — All Rights Reserved
 
 ================================================================
+
 1. PURPOSE AND SCOPE
-================================================================
+   ================================================================
 
 This License establishes the terms governing the
 proprietary HSAAI software platform.
 
+HSAAI stands for Hybrid Sovereign Agentic AI.
+
 HSAAI is an independently developed Enterprise AI
-Platform designed to support private, sovereign,
-and self-hosted artificial intelligence workloads.
+Platform designed to support private, hybrid,
+sovereign, and self-hosted artificial intelligence
+workloads within controlled enterprise environments.
 
 The platform architecture encompasses technologies
 and capabilities including:
 
 - Enterprise Artificial Intelligence
+- Hybrid Artificial Intelligence
+- Sovereign Artificial Intelligence
+- Agentic Artificial Intelligence
+- Private Artificial Intelligence
+- Secure Generative AI
 - Retrieval-Augmented Generation (Enterprise RAG)
 - Local Large Language Models
-- Arabic Enterprise AI
-- AI Agents
+- Hybrid Model-Provider Integration
+- Arabic and Multilingual Enterprise AI
+- Intelligent AI Agents
 - Multi-Agent Systems
+- Multi-Agent Orchestration
 - Enterprise Knowledge Management
 - Knowledge Graphs
+- Document Intelligence
+- Enterprise Search
 - Workflow Automation
-- AI Governance
+- AI Governance and Security
 - LLMOps and MLOps
+- Model Training and Evaluation
 - DevSecOps
 - Observability
+- Cloud-Native Infrastructure
 - Kubernetes-oriented Deployment
 
 These descriptions identify the technical scope of
 the project and do not constitute a representation
-that every capability is available or production-ready
-in every deployment configuration.
+that every capability is available, fully implemented,
+or production-ready in every deployment configuration.
 
 This License applies only to software and materials
 for which the Copyright Holder possesses the
@@ -73,13 +99,26 @@ necessary licensing rights.
 
 ================================================================
 2. OWNERSHIP AND INTELLECTUAL PROPERTY
-================================================================
 
 All rights, title, and interest in the original
-HSAAI software, source code, architecture,
-documentation, and other protectable intellectual
+HSAAI software, source code, software architecture,
+system designs, documentation, original visual
+identity, and other protectable intellectual
 property remain with Haithim Nasher to the extent
 legally owned by him.
+
+Such intellectual property may include:
+
+- Original source code
+- Original software components
+- Enterprise AI architecture
+- Technical documentation
+- Original engineering designs
+- Proprietary orchestration implementations
+- Original security and governance implementations
+- Original evaluation frameworks
+- Original project identity and visual assets
+- Other legally protectable original materials
 
 Ownership of third-party software, frameworks,
 libraries, models, datasets, and other materials
@@ -92,14 +131,21 @@ company, institution, or organization.
 Public availability of the repository does not
 constitute a transfer of intellectual property.
 
+Nothing in this License claims exclusive ownership
+of general ideas, publicly known algorithms,
+open standards, scientific principles, or other
+materials not subject to exclusive ownership
+under applicable law.
+
 ================================================================
 3. RESERVATION OF RIGHTS
-================================================================
 
 All rights are reserved.
 
 Except as expressly authorized in writing by the
-Copyright Holder or permitted by applicable law,
+Copyright Holder, granted under an applicable
+third-party license, required by applicable
+platform terms, or permitted by applicable law,
 no permission is granted to:
 
 - Reproduce the proprietary Software
@@ -113,23 +159,48 @@ no permission is granted to:
   on the proprietary Software
 - Deploy the proprietary Software for
   unauthorized commercial production use
+- Rebrand or commercially distribute proprietary
+  components without authorization
+- Remove or alter legally required copyright
+  and authorship notices
+- Distribute proprietary modified versions
+  without authorization
 
 Access to publicly available source code does
-not itself grant a license to use, modify,
-redistribute, or commercially exploit that code.
+not itself grant an unrestricted license to use,
+modify, redistribute, or commercially exploit
+that code.
+
+Public repository visibility does not constitute
+open-source licensing of proprietary components.
+
+Where HSAAI is hosted in a public GitHub repository,
+nothing in this License restricts rights expressly
+granted under the applicable GitHub Terms of
+Service, including permitted viewing and forking
+through GitHub functionality.
+
+Such platform-specific rights do not independently
+constitute unrestricted commercial licensing of
+the proprietary Software outside the scope of
+those terms.
 
 Any rights granted under a separate valid
 written agreement remain governed by that
 agreement.
 
+Previously granted valid rights are not
+retroactively revoked solely by publication
+of this License version.
+
 ================================================================
 4. ENTERPRISE EVALUATION AND SUBMISSION
-================================================================
 
 HSAAI may be presented or submitted to
 enterprises, institutions, investors, research
-organizations, or other potential recipients
-for technical or commercial consideration.
+organizations, government entities, or other
+potential recipients for technical, research,
+strategic, or commercial consideration.
 
 Submission, presentation, demonstration,
 or disclosure of project information does not,
@@ -138,8 +209,9 @@ modify, redistribute, commercially exploit,
 or deploy the proprietary Software.
 
 Any evaluation requiring rights beyond those
-permitted by applicable law must be authorized
-through a separate written agreement.
+permitted by applicable law or existing valid
+licenses must be authorized through a separate
+written agreement.
 
 Such an agreement may define:
 
@@ -152,45 +224,60 @@ Such an agreement may define:
 - Security requirements
 - Intellectual property protections
 - Data handling requirements
+- Evaluation environments
 - Evaluation termination conditions
 
 No ownership transfer arises solely from
-submission or evaluation.
+submission, presentation, demonstration,
+technical discussion, or evaluation.
 
 ================================================================
-5. ENTERPRISE INITIATIVE SUBMISSION
-================================================================
+5. INDEPENDENT PROJECT IDENTITY
 
-HSAAI has been submitted as an independent
-enterprise artificial intelligence initiative
-to Hayel Saeed Anam Group (HSA Group)
-for consideration.
+HSAAI is an independent Enterprise Artificial
+Intelligence Platform conceived, founded,
+architected, and engineered by Haithim Nasher.
 
-The submission is identified solely to
-document the project's initiative history.
+The official project name is:
 
-Submission does not, by itself, establish:
+HSAAI — Hybrid Sovereign Agentic AI
 
-- Ownership by HSA Group
-- Official endorsement
-- Sponsorship
-- Partnership
-- Commercial authorization
-- Technology adoption
-- A binding contractual relationship
-- Assignment of intellectual property
+The project identity reflects the following
+architectural principles:
 
-Any future relationship shall be determined
-by separately executed agreements between
-the relevant parties.
+- Hybrid AI
+- Sovereign AI
+- Agentic AI
+- Private AI
+- Self-Hosted Enterprise AI
+- Governed Enterprise Intelligence
+- Cloud-Native AI Infrastructure
 
-References to HSA Group are descriptive
-and do not imply that HSAAI is an official
-product, subsidiary, or platform of the Group.
+HSAAI is presented under its independent
+technical and commercial identity.
+
+The project name, original visual identity,
+original branding assets, and associated
+protectable materials remain subject to the
+rights of their respective lawful owners.
+
+Use of the HSAAI name or original branding
+does not independently grant permission
+to use the proprietary Software.
+
+No third party shall be deemed to possess
+ownership, commercial authorization, exclusive
+licensing rights, or official partnership
+status solely because of communication,
+presentation, evaluation, or discussion
+relating to HSAAI.
+
+Any future official relationship shall be
+determined by separately executed agreements
+between the relevant parties.
 
 ================================================================
 6. FUTURE ENTERPRISE LICENSING
-================================================================
 
 The Copyright Holder may negotiate separate
 enterprise licensing arrangements.
@@ -198,16 +285,35 @@ enterprise licensing arrangements.
 Such arrangements may include:
 
 - Enterprise evaluation licenses
+- Research evaluation licenses
 - Internal deployment licenses
 - Commercial software licenses
+- Private AI deployment licenses
+- Sovereign AI deployment licenses
+- Self-hosted enterprise licenses
+- On-premises deployment licenses
+- Authorized managed-service licenses
 - Technical support agreements
 - Maintenance agreements
 - Integration agreements
 - Source code access agreements
 - Technology transfer agreements
+- Enterprise customization agreements
 
 Any such arrangement must be documented
 in a separate legally valid agreement.
+
+Commercial rights may be limited by:
+
+- Authorized legal entities
+- Permitted deployment environments
+- Authorized users
+- License duration
+- Permitted commercial activities
+- Distribution restrictions
+- Technical support conditions
+- Security and governance obligations
+- Applicable third-party licensing requirements
 
 Nothing in this License obligates the
 Copyright Holder to enter into any
@@ -215,7 +321,6 @@ commercial arrangement.
 
 ================================================================
 7. FUTURE INTELLECTUAL PROPERTY TRANSFER
-================================================================
 
 The Copyright Holder may negotiate a future
 assignment or transfer of intellectual
@@ -234,6 +339,7 @@ The agreement should identify:
 - The effective date
 - Applicable financial terms
 - Retained rights, if any
+- Original authorship and attribution
 - Third-party rights and restrictions
 - Confidentiality obligations
 - Governing law
@@ -245,23 +351,54 @@ respective existing rights holders.
 
 No transfer shall be automatic or implied.
 
+Any transfer shall remain subject to
+applicable law, existing valid agreements,
+and third-party intellectual property rights.
+
 ================================================================
 8. THIRD-PARTY COMPONENTS
-================================================================
 
 HSAAI may incorporate, integrate with,
 or depend upon third-party technologies.
 
 These may include software libraries,
 frameworks, infrastructure components,
-AI models, datasets, and external services.
+AI models, datasets, container images,
+development tools, and external services.
+
+Third-party technologies may include:
+
+- Python
+- FastAPI
+- Next.js
+- TypeScript
+- PostgreSQL
+- Redis
+- Qdrant
+- Neo4j
+- Kafka
+- MinIO
+- Keycloak
+- Vault
+- Ollama
+- MLflow
+- Qwen models
+- Docker
+- Kubernetes
+- Helm
+- Prometheus
+- Grafana
+- Loki
+- Tempo
+- Thanos
 
 All third-party components remain subject
 to their respective licenses and applicable
 legal requirements.
 
 Nothing in this License overrides rights
-granted by applicable third-party licenses.
+granted by applicable third-party licenses
+or removes obligations imposed by them.
 
 Recipients are responsible for complying
 with applicable third-party licensing
@@ -273,20 +410,35 @@ does not convert independently licensed
 third-party components into proprietary
 property of the Copyright Holder.
 
+Where applicable, third-party copyright
+notices, attribution requirements, source
+code availability obligations, and other
+licensing conditions must be preserved.
+
+Any separate rights applicable to third-party
+components remain governed by their
+respective license terms.
+
 ================================================================
 9. CONFIDENTIALITY
-================================================================
 
 Non-public information relating to HSAAI
 shall be protected where required by
 applicable law or a binding agreement.
 
-Confidential information may include
-non-public technical documentation,
-security information, architecture details,
-commercial proposals, or other information
-properly designated or protected as
-confidential.
+Confidential information may include:
+
+- Non-public source code
+- Non-public technical documentation
+- Proprietary implementation details
+- Non-public architecture information
+- Security information
+- Deployment configurations
+- Commercial proposals
+- Enterprise integration specifications
+- Unreleased engineering materials
+- Other information properly designated
+  or protected as confidential
 
 Information already lawfully available
 to the public is not confidential solely
@@ -299,7 +451,6 @@ law or agreement.
 
 ================================================================
 10. SECURITY AND RESPONSIBLE USE
-================================================================
 
 Nothing in this License authorizes
 unauthorized access to systems, data,
@@ -307,25 +458,53 @@ credentials, infrastructure, or services.
 
 Any permitted evaluation or deployment
 must comply with applicable security,
-privacy, data protection, and other
-legal requirements.
+privacy, data protection, intellectual
+property, and other legal requirements.
 
 Enterprise deployments may require
 separate technical, security, operational,
 and compliance approvals.
 
+Organizations deploying HSAAI under an
+authorized agreement remain responsible,
+subject to that agreement and applicable
+law, for their respective operational
+environment and data-governance obligations.
+
+Such responsibilities may include:
+
+- Secure deployment configuration
+- Identity and access management
+- Data protection
+- Secrets management
+- Infrastructure security
+- Model governance
+- Human oversight
+- AI output validation
+- Monitoring and auditing
+- Backup and disaster recovery
+- Regulatory compliance
+
+This License does not independently
+constitute a security certification,
+regulatory approval, or guarantee
+of production readiness.
+
 ================================================================
 11. ORIGINAL AUTHORSHIP AND ATTRIBUTION
-================================================================
 
 Haithim Nasher (هيثم ناشر) is identified
-as the Original Founder and Developer
-of HSAAI.
+as the Original Founder, Architect,
+and Developer of HSAAI.
 
 His project role is identified as:
 
-Principal AI Platform Engineer
+Founder, Principal AI Platform Engineer
 & Lead Architect
+
+HSAAI was conceived, founded, architected,
+and engineered under his technical
+leadership.
 
 Project attribution information may also
 be documented in:
@@ -334,6 +513,7 @@ be documented in:
 - AUTHORS.md
 - CITATION.cff
 - NOTICE.md
+- COPYRIGHT
 
 Any future assignment or licensing
 agreement may establish applicable
@@ -347,13 +527,20 @@ This provision does not override the
 rights of other lawful contributors
 or third-party rights holders.
 
+No ownership transfer shall, by itself,
+alter the historical facts of original
+authorship and project foundation.
+
 ================================================================
 12. NO IMPLIED AFFILIATION
-================================================================
+
+HSAAI maintains an independent project
+identity.
 
 References to enterprises, organizations,
-institutions, or potential recipients
-do not, by themselves, imply:
+institutions, technology providers,
+research organizations, or potential
+recipients do not, by themselves, imply:
 
 - Official affiliation
 - Sponsorship
@@ -363,31 +550,55 @@ do not, by themselves, imply:
 - Product adoption
 - Commercial approval
 - Contractual authorization
+- Joint development
+- Technology acquisition
+- Exclusive licensing
 
 Any official relationship must be
 supported by appropriate authorization
 or a valid agreement.
 
+References to third-party technologies
+are descriptive and do not independently
+establish endorsement, sponsorship,
+ownership, or partnership.
+
 ================================================================
 13. WARRANTY DISCLAIMER
-================================================================
 
 TO THE MAXIMUM EXTENT PERMITTED BY
 APPLICABLE LAW, THE PROPRIETARY
-SOFTWARE IS PROVIDED "AS IS",
-WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED.
+SOFTWARE IS PROVIDED "AS IS" AND
+"AS AVAILABLE", WITHOUT WARRANTY
+OF ANY KIND, EXPRESS OR IMPLIED.
 
 NO WARRANTY IS PROVIDED REGARDING
 MERCHANTABILITY, FITNESS FOR A
 PARTICULAR PURPOSE, NON-INFRINGEMENT,
-OR UNINTERRUPTED OPERATION, TO THE
-EXTENT SUCH WARRANTIES MAY LAWFULLY
-BE DISCLAIMED.
+ACCURACY, RELIABILITY, SECURITY,
+AVAILABILITY, OR UNINTERRUPTED
+OPERATION, TO THE EXTENT SUCH
+WARRANTIES MAY LAWFULLY BE DISCLAIMED.
+
+NO REPRESENTATION IS MADE THAT
+ARTIFICIAL INTELLIGENCE OUTPUTS
+WILL ALWAYS BE ACCURATE, COMPLETE,
+RELIABLE, OR APPROPRIATE FOR EVERY
+ENTERPRISE USE CASE.
+
+BENCHMARK RESULTS, ENGINEERING TESTS,
+AND VALIDATION REPORTS RELATE TO
+THEIR DOCUMENTED TEST CONDITIONS
+AND DO NOT CONSTITUTE UNIVERSAL
+PERFORMANCE GUARANTEES.
+
+ANY EXPRESS WARRANTIES PROVIDED
+UNDER A SEPARATE VALID WRITTEN
+AGREEMENT REMAIN GOVERNED BY
+THAT AGREEMENT.
 
 ================================================================
 14. LIMITATION OF LIABILITY
-================================================================
 
 TO THE MAXIMUM EXTENT PERMITTED BY
 APPLICABLE LAW, THE COPYRIGHT HOLDER
@@ -396,13 +607,24 @@ INCIDENTAL, SPECIAL, CONSEQUENTIAL,
 OR PUNITIVE DAMAGES ARISING FROM
 THE SOFTWARE OR ITS USE.
 
+SUCH DAMAGES MAY INCLUDE LOSS OF
+PROFITS, BUSINESS INTERRUPTION,
+LOSS OF DATA, OR OTHER INDIRECT
+COMMERCIAL LOSSES, TO THE EXTENT
+SUCH LIABILITY MAY LAWFULLY BE LIMITED.
+
 NOTHING IN THIS LICENSE EXCLUDES OR
 LIMITS LIABILITY THAT CANNOT LAWFULLY
 BE EXCLUDED OR LIMITED.
 
+ANY LIABILITY PROVISIONS EXPRESSLY
+ESTABLISHED IN A SEPARATE VALID
+WRITTEN AGREEMENT SHALL REMAIN
+SUBJECT TO THAT AGREEMENT AND
+APPLICABLE LAW.
+
 ================================================================
 15. GOVERNING LAW AND DISPUTES
-================================================================
 
 Mandatory provisions of applicable law
 remain unaffected.
@@ -410,17 +632,25 @@ remain unaffected.
 Any future enterprise licensing,
 evaluation, commercialization,
 or intellectual property transfer
-agreement should specify its
-governing law and dispute
-resolution procedures.
+agreement should specify its:
+
+- Governing law
+- Legal jurisdiction
+- Dispute resolution procedures
+- Applicable contractual remedies
+- Enforcement mechanisms
 
 This License does not independently
 establish a governing law for
 every potential dispute.
 
+In the absence of a valid contractual
+choice of law or jurisdiction, such
+matters shall be determined under
+applicable legal rules.
+
 ================================================================
 16. FUTURE OWNERSHIP CHANGES
-================================================================
 
 Any future transfer of HSAAI intellectual
 property rights shall be governed by
@@ -434,38 +664,87 @@ This License does not itself constitute:
 - A partnership agreement
 - A commercial deployment authorization
 - A technology acquisition agreement
+- A joint venture agreement
+- An investment agreement
 
 Rights remain with their lawful holders
 unless and until legally transferred.
 
+Any future authorized successor shall
+exercise only those rights legally
+transferred or otherwise acquired.
+
+Historical authorship and applicable
+moral rights remain subject to
+applicable law.
+
 ================================================================
 17. COMMERCIAL LICENSING CONTACT
-================================================================
 
 Copyright Holder:
 Haithim Nasher
 
 Project:
-HSAAI — Enterprise Artificial Intelligence Platform
+HSAAI — Hybrid Sovereign Agentic AI
+
+Project Category:
+Private, Hybrid, Sovereign, Self-Hosted
+Enterprise Artificial Intelligence Platform
+
+Project Leadership:
+Founder, Principal AI Platform Engineer
+& Lead Architect
+
+GitHub Organization:
+https://github.com/HSA-AI
+
+Founder Profile:
+https://github.com/HaithimNasher
 
 Official Repository:
 https://github.com/HSA-AI/HSAAI
 
 Commercial licensing, enterprise deployment,
-source code licensing, and intellectual
-property transfer require authorization
-from the lawful rights holder or a
-duly authorized successor.
+source code licensing, authorized technology
+integration, and intellectual property
+transfer require authorization from the
+lawful rights holder or a duly authorized
+successor.
+
+No commercial authorization shall be
+inferred solely from public repository
+availability, technical communication,
+or project evaluation.
 
 ================================================================
 18. COPYRIGHT NOTICE
-================================================================
 
 Copyright (c) 2026 Haithim Nasher.
 All Rights Reserved.
 
+HSAAI — Hybrid Sovereign Agentic AI
+
 HSAAI is an independent Enterprise AI
-Platform founded and engineered by
-Haithim Nasher.
+Platform founded, architected, and
+engineered by Haithim Nasher.
+
+Founder:
+Haithim Nasher (هيثم ناشر)
+
+Professional Role:
+Founder, Principal AI Platform Engineer
+& Lead Architect
+
+Project Classification:
+Proprietary Enterprise AI Software
+
+Project Identity:
+Private · Hybrid · Sovereign · Agentic · Enterprise
+
+Engineering the Future of Sovereign
+Enterprise Intelligence.
+
+Official Repository:
+https://github.com/HSA-AI/HSAAI
 
 END OF LICENSE
