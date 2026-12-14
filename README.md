@@ -1,28 +1,36 @@
-# HSAAI — Private, Sovereign, Self-Hosted Enterprise AI Platform
+# HSAAI — Hybrid Sovereign Agentic AI
+### Private, Sovereign, Self-Hosted Enterprise AI Platform
 
 <!-- HSAAI-SEO-HERO:START -->
 
-**HSAAI** is a private, sovereign, self-hosted **Enterprise AI Platform** for secure generative AI, Enterprise RAG, local LLM inference, Arabic enterprise AI, AI agents, multi-agent workflows, AI governance, observability, and Kubernetes deployment.
+**HSAAI (Hybrid Sovereign Agentic AI)** is an independent, private, sovereign, self-hosted **Enterprise AI Platform** designed for secure generative AI, Enterprise RAG, local LLM inference, hybrid AI infrastructure, Arabic and multilingual enterprise AI, Agentic AI, multi-agent orchestration, enterprise knowledge management, AI governance, LLMOps, MLOps, observability, and cloud-native Kubernetes deployment.
 
-**HSAAI** هي منصة ذكاء اصطناعي مؤسسية خاصة وسيادية وذاتية الاستضافة، مخصصة لتشغيل نماذج اللغة المحلية، وEnterprise RAG، والوكلاء الأذكياء، والبحث في المعرفة المؤسسية، وحوكمة وأمن الذكاء الاصطناعي.
+**HSAAI** هي منصة ذكاء اصطناعي مؤسسية مستقلة وهجينة وسيادية وذاتية الاستضافة، صُممت لتمكين المؤسسات من بناء وتشغيل وإدارة منظومات الذكاء الاصطناعي ضمن بنيتها التحتية الخاصة، بما يشمل نماذج اللغة الكبيرة المحلية، والتوليد المعزز بالاسترجاع المؤسسي، والوكلاء الأذكياء، والأنظمة متعددة الوكلاء، وإدارة المعرفة المؤسسية، وحوكمة وأمن الذكاء الاصطناعي.
+
+**Hybrid · Sovereign · Agentic · Enterprise AI**
 
 <!-- HSAAI-SEO-HERO:END -->
 
 <!-- HSAAI-PROJECT-LEADERSHIP:START -->
+
 ## Project Leadership
 
-**HSAAI** was conceived, founded, and engineered by
+**HSAAI — Hybrid Sovereign Agentic AI** was conceived,
+founded, architected, and engineered by
 **Haithim Nasher (هيثم ناشر)**, who serves as
-**Principal AI Platform Engineer & Lead Architect**
+**Founder, Principal AI Platform Engineer & Lead Architect**
 for the platform.
 
-His work on HSAAI focuses on private, sovereign, and self-hosted
-Enterprise AI infrastructure, including Enterprise RAG, local LLMs,
-AI agents, multi-agent orchestration, AI governance, LLMOps, MLOps,
-DevSecOps, observability, and Kubernetes-oriented deployment.
+His work on HSAAI focuses on the architecture and engineering
+of private, hybrid, sovereign, and self-hosted Enterprise AI
+infrastructure, including Enterprise RAG, local LLMs,
+Agentic AI, multi-agent orchestration, enterprise knowledge
+management, AI governance, LLMOps, MLOps, DevSecOps,
+observability, and Kubernetes-oriented deployment.
 
-- **Project:** HSAAI — Enterprise AI Platform
-- **Engineer & Architect:** [Haithim Nasher](https://github.com/HaithimNasher)
+- **Project:** HSAAI — Hybrid Sovereign Agentic AI
+- **Platform:** Private, Sovereign, Self-Hosted Enterprise AI
+- **Founder & Lead Architect:** [Haithim Nasher](https://github.com/HaithimNasher)
 - **GitHub Organization:** HSA-AI
 - **Repository:** https://github.com/HSA-AI/HSAAI
 
@@ -53,32 +61,45 @@ DevSecOps, observability, and Kubernetes-oriented deployment.
 | Kubernetes Runtime Acceptance (Kind CI) | ✅ PASS — 12/12 Deployments, 18/18 Pods Ready, 0 Restarts |
 | Real External Kubernetes | ⏳ External-cluster acceptance pending |
 
-HSAAI combines Enterprise RAG, Local LLMs, AI Agents, LLM Gateway, Qdrant,
-Ollama, Keycloak, FastAPI, Next.js, PostgreSQL, Redis, Kafka, Neo4j, MinIO,
-Vault, MLflow, Prometheus, Grafana, Loki, Tempo, Thanos, Docker, and Kubernetes
-in one enterprise AI architecture.
+HSAAI combines Enterprise RAG, Local LLMs, Hybrid AI,
+Agentic AI, AI Agents, Multi-Agent Systems, LLM Gateway,
+Qdrant, Ollama, Keycloak, FastAPI, Next.js, PostgreSQL,
+Redis, Kafka, Neo4j, MinIO, Vault, MLflow, Prometheus,
+Grafana, Loki, Tempo, Thanos, Docker, and Kubernetes
+within a unified enterprise AI architecture.
 
-> Benchmark percentages describe the current controlled HSAAI evaluation suite
-> and are not claims of universal AI accuracy.
+> Benchmark percentages describe the current controlled
+> HSAAI evaluation suite and are not claims of universal
+> AI accuracy or unrestricted production readiness.
 
 ## العربية
 
-
 <!-- HSAAI-PROJECT-LEADERSHIP-AR:START -->
+
 ### قيادة المشروع
 
-تم ابتكار وتأسيس وهندسة منصة **HSAAI** بواسطة المهندس
-**هيثم ناشر (Haithim Nasher)**، بصفته
-**Principal AI Platform Engineer & Lead Architect**
-للمنصة.
+تم ابتكار وتأسيس وتصميم وهندسة منصة
+**HSAAI — Hybrid Sovereign Agentic AI**
+بواسطة المهندس **هيثم ناشر (Haithim Nasher)**، بصفته:
 
-يركز عمله في HSAAI على بنية الذكاء الاصطناعي المؤسسي الخاصة والسيادية
-وذاتية الاستضافة، بما يشمل Enterprise RAG، والنماذج اللغوية المحلية،
-والوكلاء الأذكياء، والأنظمة متعددة الوكلاء، وحوكمة الذكاء الاصطناعي،
-وLLMOps، وMLOps، وDevSecOps، والمراقبة، وKubernetes.
+**Founder, Principal AI Platform Engineer & Lead Architect**
 
-- **المشروع:** HSAAI — Enterprise AI Platform
-- **المهندس والمعماري:** [Haithim Nasher](https://github.com/HaithimNasher)
+المؤسس والمهندس الرئيسي للمنصة ومعماري حلول
+الذكاء الاصطناعي المؤسسي.
+
+يركز عمله في HSAAI على هندسة وتطوير البنية التحتية
+للذكاء الاصطناعي المؤسسي الهجين والسيادي والخاص
+وذاتي الاستضافة، بما يشمل Enterprise RAG،
+ونماذج اللغة الكبيرة المحلية، والوكلاء الأذكياء،
+والأنظمة متعددة الوكلاء، وإدارة المعرفة المؤسسية،
+وحوكمة وأمن الذكاء الاصطناعي، وLLMOps، وMLOps،
+وDevSecOps، والمراقبة التشغيلية، وKubernetes.
+
+- **المشروع:** HSAAI — Hybrid Sovereign Agentic AI
+- **التصنيف:** منصة ذكاء اصطناعي مؤسسية مستقلة
+- **المؤسس والمعماري الرئيسي:** [Haithim Nasher](https://github.com/HaithimNasher)
+- **المنظمة:** HSA-AI
+- **المستودع الرسمي:** https://github.com/HSA-AI/HSAAI
 
 > يخضع استخدام البرمجيات وتعديلها وتوزيعها لشروط
 > ملف LICENSE، بينما يتم توثيق تأليف المشروع
@@ -87,23 +108,45 @@ in one enterprise AI architecture.
 
 <!-- HSAAI-PROJECT-LEADERSHIP-AR:END -->
 
-**HSAAI** منصة ذكاء اصطناعي مؤسسية متكاملة تجمع بين إدارة المعرفة، وRAG، والوكلاء الأذكياء، والأنظمة متعددة الوكلاء، والرسوم البيانية المعرفية، وأتمتة سير العمل، وحوكمة الذكاء الاصطناعي، وLLMOps، وMLOps، والبنية التحتية السحابية ضمن معمارية موحدة وآمنة وقابلة للتوسع.
+**HSAAI** هي منصة ذكاء اصطناعي مؤسسية متكاملة،
+تعتمد على مفهوم الذكاء الاصطناعي الهجين والسيادي
+القائم على الوكلاء الأذكياء.
 
-**الإصدار الحالي: `HSAAI v4.1.0 — Enterprise RAG Local Runtime`**
+تجمع المنصة بين إدارة المعرفة المؤسسية، ونماذج اللغة
+الكبيرة المحلية، والتوليد المعزز بالاسترجاع RAG،
+والوكلاء الأذكياء، والأنظمة متعددة الوكلاء،
+والرسوم البيانية المعرفية، وأتمتة سير العمل،
+وحوكمة وأمن الذكاء الاصطناعي، وLLMOps، وMLOps،
+والبنية التحتية السحابية ضمن معمارية موحدة وآمنة
+ومعيارية وقابلة للتوسع.
 
-اجتاز الإصدار v4.1.0 اختبارات التكامل المستمر والتشغيل المعتمد لنموذج اللغة المحلي، واختبارات RAG Document End-to-End، والتحقق من بناء الصور وسلسلة التوريد وقبول Kubernetes داخل بيئة CI. أما نتائج التغطية والتحقق النهائي الخاصة بالإصدار v4.0.0 فهي محفوظة أدناه كسجل تاريخي.
+تهدف المنصة إلى تمكين المؤسسات من بناء منظومات
+ذكاء اصطناعي مستقلة، مع الحفاظ على التحكم في
+البيانات والنماذج والمعرفة والبنية التحتية
+وسياسات الحوكمة والأمن المؤسسي.
 
-يبقى الاختبار على **Kubernetes Cluster خارجي حقيقي** خطوة قبول تشغيلية مرتبطة ببيئة النشر المستهدفة.
+**الإصدار الموثق: `HSAAI v4.1.0 — Enterprise RAG Local Runtime`**
+
+اجتاز الإصدار v4.1.0 اختبارات التكامل المستمر
+والتشغيل المعتمد لنموذج اللغة المحلي، واختبارات
+RAG Document End-to-End، والتحقق من بناء الصور
+وسلسلة التوريد وقبول Kubernetes داخل بيئة CI.
+
+أما نتائج التغطية والتحقق النهائي الخاصة بالإصدار
+v4.0.0 فهي محفوظة أدناه كسجل تاريخي.
+
+يبقى الاختبار على **Kubernetes Cluster خارجي حقيقي**
+خطوة قبول تشغيلية مرتبطة ببيئة النشر المستهدفة.
 
 ---
 
 ## Release & Validation Status
 
-### Current Published Release — v4.1.0
+### Documented Published Release — v4.1.0
 
 | Area | Verified Status |
 | --- | --- |
-| Latest Published Release | HSAAI v4.1.0 — Enterprise RAG Local Runtime |
+| Documented Published Release | HSAAI v4.1.0 — Enterprise RAG Local Runtime |
 | Release Status | Published — 2026-10-22 |
 | Release Tag | `v4.1.0` |
 | Release Commit | `23c45bb066497d31bbd135bafddc0e3ef5194a91` |
@@ -111,7 +154,7 @@ in one enterprise AI architecture.
 | Main Branch Validation | 6/6 successful workflows |
 | Continuous Integration | PASS |
 | Docker Build Validation | PASS |
-| Kubernetes Production Acceptance | PASS |
+| Kubernetes CI Acceptance | PASS |
 | RAG Document End-to-End | PASS |
 | Authenticated Live LLM Answer Quality | PASS |
 | Production Image Supply Chain | PASS |
@@ -143,15 +186,18 @@ establish acceptance on an external production Kubernetes cluster.
 | External Kubernetes Deployment | PENDING |
 | v4.1.0 Image-Specific Runtime Acceptance | Not established by this run |
 
-This test deployed HSAAI to an ephemeral Kind Kubernetes cluster
-inside GitHub Actions. All 12 application deployments became
-Available, all 18 application and data-plane Pods were Ready,
-and the recorded container restart count was zero.
+This test deployed HSAAI to an ephemeral Kind Kubernetes
+cluster inside GitHub Actions.
 
-Transient startup readiness warnings were observed for some
-components; subsequent readiness checks passed.
+All 12 application deployments became Available, all 18
+application and data-plane Pods were Ready, and the
+recorded container restart count was zero.
+
+Transient startup readiness warnings were observed for
+some components; subsequent readiness checks passed.
 
 The tested images used tag `sha-33ff3f81702c`.
+
 This evidence must not be represented as runtime validation
 of the v4.1.0 release images or as external production
 Kubernetes acceptance.
@@ -195,10 +241,15 @@ Detailed engineering evidence:
 
 ## What is HSAAI?
 
+**HSAAI — Hybrid Sovereign Agentic AI** is an independent,
+modular Enterprise AI platform designed to provide a unified
+control plane for intelligent enterprise systems.
+
 HSAAI provides an enterprise AI control plane for connecting:
 
 - Enterprise knowledge and documents
 - Large Language Models
+- Local and hybrid AI infrastructure
 - Retrieval-Augmented Generation pipelines
 - Intelligent assistants
 - AI agents
@@ -211,7 +262,22 @@ HSAAI provides an enterprise AI control plane for connecting:
 - Observability infrastructure
 - Security and governance controls
 
-The platform is designed so AI capabilities can operate under enterprise authentication, authorization, governance, auditing and observability.
+The platform is designed so AI capabilities can operate
+under enterprise authentication, authorization, governance,
+auditing, observability, and organizational data sovereignty.
+
+---
+
+## Architectural Principles
+
+| Principle | Description |
+| --- | --- |
+| Hybrid AI | Flexible integration of local models, external providers, and enterprise infrastructure |
+| Sovereign AI | Organizational control over data, models, infrastructure, and governance policies |
+| Agentic AI | Intelligent agents, tool integration, orchestration, and governed task execution |
+| Enterprise AI | Secure, modular, scalable, observable, and governed AI architecture |
+| Private AI | Deployment within organizational infrastructure and controlled environments |
+| Cloud-Native AI | Containerized services and Kubernetes-oriented deployment |
 
 ---
 
@@ -220,6 +286,8 @@ The platform is designed so AI capabilities can operate under enterprise authent
 | Domain | Capabilities |
 | --- | --- |
 | Enterprise AI | LLM integration, intelligent assistants, and governed AI execution |
+| Hybrid AI | Local LLM inference and extensible external model integration |
+| Sovereign AI | Organizational infrastructure, data control, and governance |
 | Enterprise RAG | Document ingestion, embeddings, retrieval, reranking, and citations |
 | AI Agents | Specialized agents, routing, tools, and task execution |
 | Multi-Agent Systems | Supervisor logic, agent coordination, and orchestration |
@@ -238,7 +306,8 @@ The platform is designed so AI capabilities can operate under enterprise authent
 
 ## Enterprise RAG
 
-HSAAI provides a Retrieval-Augmented Generation architecture for securely connecting LLMs with enterprise knowledge.
+HSAAI provides a Retrieval-Augmented Generation architecture
+for securely connecting LLMs with enterprise knowledge.
 
 Capabilities include:
 
@@ -263,7 +332,8 @@ Capabilities include:
 
 ## AI Agents & Multi-Agent Orchestration
 
-HSAAI includes an agent-oriented architecture for intelligent enterprise task execution.
+HSAAI includes an agent-oriented architecture for intelligent
+enterprise task execution.
 
 Capabilities include:
 
@@ -279,29 +349,39 @@ Capabilities include:
 - Human approval workflows
 - Enterprise integrations
 
-AI agents operate behind authentication, authorization, governance and audit controls.
+AI agents are designed to operate behind authentication,
+authorization, governance, and audit controls.
 
 ---
 
 ## Enterprise Knowledge
 
 ### Vector Knowledge
-Qdrant-based vector retrieval supports semantic search and RAG workloads.
+
+Qdrant-based vector retrieval supports semantic search
+and RAG workloads.
 
 ### Knowledge Graph
-Neo4j-oriented components support graph-based organizational knowledge, ontology, ingestion and querying.
+
+Neo4j-oriented components support graph-based organizational
+knowledge, ontology, ingestion, and querying.
 
 ### Enterprise Search
-Enterprise search combines organizational content, semantic retrieval and access-control context.
+
+Enterprise search combines organizational content,
+semantic retrieval, and access-control context.
 
 ### Document Intelligence
-Document-processing pipelines support structured and unstructured enterprise information.
+
+Document-processing pipelines support structured
+and unstructured enterprise information.
 
 ---
 
 ## LLM Gateway
 
-The HSAAI LLM Gateway separates enterprise applications from direct model-provider dependencies.
+The HSAAI LLM Gateway separates enterprise applications
+from direct model-provider dependencies.
 
 Capabilities include:
 
@@ -311,16 +391,23 @@ Capabilities include:
 - Generation services
 - Model-selection logic
 - Local-model integration
+- Hybrid model-provider integration
 - Evaluation
 - Quality controls
 
-The architecture supports local model serving through technologies such as **Ollama** and extensible external model-provider integrations.
+The architecture supports local model serving through
+technologies such as **Ollama** and extensible external
+model-provider integrations.
+
+External model integrations should operate according
+to organizational security and data-governance policies.
 
 ---
 
 ## Workflow Automation
 
-HSAAI combines AI execution with enterprise business processes.
+HSAAI combines AI execution with enterprise business
+processes.
 
 Capabilities include:
 
@@ -336,7 +423,8 @@ Capabilities include:
 
 ## AI Governance & Security
 
-Security and governance are architectural layers within HSAAI.
+Security and governance are architectural layers
+within HSAAI.
 
 Key areas include:
 
@@ -361,7 +449,8 @@ See:
 - `SECURITY.md`
 - `docs/security/`
 
-Never publish credentials, tokens, private keys or exploitable security findings through public issues.
+Never publish credentials, tokens, private keys
+or exploitable security findings through public issues.
 
 ---
 
@@ -388,113 +477,120 @@ Core technologies include:
 
 ```text
 HSAAI/
-├── apps/                                # Enterprise applications
-│       └── web/                             # Enterprise Next.js web application
-├── services/                            # Enterprise service layer
-│       ├── __pycache__/
-│       ├── ai_alignment/
-│       ├── api_gateway/                     # Unified enterprise API gateway
-│       ├── auth_service/                    # Authentication and authorization
-│       ├── backend_core/                    # Core enterprise backend services
-│       ├── collective_intelligence_engine/
-│       ├── consciousness_stream/
-│       ├── data/
-│       ├── digital_twin/
-│       ├── dream_engine/
-│       ├── empathy_engine/
-│       ├── evolution_engine/
-│       ├── federation_hub/
-│       ├── genealogy_service/
-│       ├── governance/                      # AI governance and policy controls
-│       ├── imagination_engine/
-│       ├── immune_system/
-│       ├── intelligence_economy/
-│       ├── intuition_engine/
-│       ├── knowledge_genome_engine/
-│       ├── llm_gateway/                     # LLM routing and provider gateway
-│       ├── mcp_server/
-│       ├── model_training/                  # Model training and lifecycle
-│       ├── multi_agents/                    # Multi-agent orchestration
-│       ├── narrative_engine/
-│       ├── pii_detector/                    # PII detection and security screening
-│       ├── precognition_engine/
-│       ├── proactive_intelligence/
-│       ├── quantum_decision_engine/
-│       ├── rag_engine/                      # Enterprise RAG and grounded answers
-│       ├── reflection_engine/
-│       ├── singularity_engine/
-│       ├── time_travel/
-│       ├── wisdom_marketplace/
-│       └── workflow_engine/                 # Enterprise workflow automation
-├── packages/                            # Shared platform packages
-│       ├── __pycache__/
-│       └── common/                          # Shared libraries and schemas
-├── infrastructure/                      # Platform infrastructure
-│       ├── alerting/
-│       ├── argocd/
-│       ├── chaos/
-│       ├── dashboards/
-│       ├── docker/                          # Docker and Compose infrastructure
-│       ├── feature-store/
-│       ├── grafana/
-│       ├── helm/                            # Helm charts
-│       ├── keycloak/
-│       ├── kubernetes/                      # Kubernetes deployment assets
-│       ├── loki/
-│       ├── minio/
-│       ├── monitoring/                      # Observability infrastructure
-│       ├── mtls/
-│       ├── multi-region/
-│       ├── nginx/
-│       ├── opa/
-│       ├── patroni/
-│       ├── postgres/
-│       ├── promtail/
-│       ├── qdrant-cluster/
-│       ├── redis-sentinel/
-│       ├── secrets/
-│       ├── service-mesh/
-│       ├── slo/
-│       ├── thanos/
-│       ├── vault/                           # Secrets-management infrastructure
-│       └── waf/
-├── alembic/                             # Database migrations
-├── benchmarks/                          # Engineering benchmarks
-├── evals/                               # Enterprise AI evaluation assets
-├── tests/                               # Automated validation suites
-├── deployment/                          # Deployment assets
-├── demo-runtime/                        # Lightweight demonstration runtime
-├── docs/                                # Architecture and engineering documentation
-├── runbooks/                            # Operational runbooks
-├── scripts/                             # Automation and validation scripts
-├── tools/                               # Engineering utilities
-├── site/                                # Search-optimized GitHub Pages site
-├── .github/                             # GitHub automation and CI/CD
-├── docker-compose.yml                   # Enterprise runtime stack
-├── README.md                            # Primary project documentation
-└── LICENSE                              # Repository license
+├── apps/
+│   └── web/                       # Enterprise Next.js web application
+├── services/                      # Enterprise service layer
+│   ├── __pycache__/
+│   ├── ai_alignment/
+│   ├── api_gateway/               # Unified enterprise API gateway
+│   ├── auth_service/              # Authentication and authorization
+│   ├── backend_core/              # Core enterprise backend services
+│   ├── collective_intelligence_engine/
+│   ├── consciousness_stream/
+│   ├── data/
+│   ├── digital_twin/
+│   ├── dream_engine/
+│   ├── empathy_engine/
+│   ├── evolution_engine/
+│   ├── federation_hub/
+│   ├── genealogy_service/
+│   ├── governance/                # AI governance and policy controls
+│   ├── imagination_engine/
+│   ├── immune_system/
+│   ├── intelligence_economy/
+│   ├── intuition_engine/
+│   ├── knowledge_genome_engine/
+│   ├── llm_gateway/               # LLM routing and provider gateway
+│   ├── mcp_server/
+│   ├── model_training/            # Model training and lifecycle
+│   ├── multi_agents/              # Multi-agent orchestration
+│   ├── narrative_engine/
+│   ├── pii_detector/              # PII detection and security screening
+│   ├── precognition_engine/
+│   ├── proactive_intelligence/
+│   ├── quantum_decision_engine/
+│   ├── rag_engine/                # Enterprise RAG and grounded answers
+│   ├── reflection_engine/
+│   ├── singularity_engine/
+│   ├── time_travel/
+│   ├── wisdom_marketplace/
+│   └── workflow_engine/           # Enterprise workflow automation
+├── packages/
+│   ├── __pycache__/
+│   └── common/                    # Shared libraries and schemas
+├── infrastructure/
+│   ├── alerting/
+│   ├── argocd/
+│   ├── chaos/
+│   ├── dashboards/
+│   ├── docker/                    # Docker and Compose infrastructure
+│   ├── feature-store/
+│   ├── grafana/
+│   ├── helm/                      # Helm charts
+│   ├── keycloak/
+│   ├── kubernetes/                # Kubernetes deployment assets
+│   ├── loki/
+│   ├── minio/
+│   ├── monitoring/                # Observability infrastructure
+│   ├── mtls/
+│   ├── multi-region/
+│   ├── nginx/
+│   ├── opa/
+│   ├── patroni/
+│   ├── postgres/
+│   ├── promtail/
+│   ├── qdrant-cluster/
+│   ├── redis-sentinel/
+│   ├── secrets/
+│   ├── service-mesh/
+│   ├── slo/
+│   ├── thanos/
+│   ├── vault/                     # Secrets-management infrastructure
+│   └── waf/
+├── alembic/                       # Database migrations
+├── benchmarks/                    # Engineering benchmarks
+├── evals/                         # Enterprise AI evaluation assets
+├── tests/                         # Automated validation suites
+├── deployment/                    # Deployment assets
+├── demo-runtime/                  # Lightweight demonstration runtime
+├── docs/                          # Architecture and engineering documentation
+├── runbooks/                      # Operational runbooks
+├── scripts/                       # Automation and validation scripts
+├── tools/                         # Engineering utilities
+├── site/                          # Search-optimized GitHub Pages site
+├── .github/                       # GitHub automation and CI/CD
+├── docker-compose.yml             # Enterprise runtime stack
+├── README.md                      # Primary project documentation
+└── LICENSE                        # Repository license
 ```
 
 ### Architecture Overview
 
-HSAAI follows a modular Enterprise AI architecture built around secure identity,
-Enterprise RAG, local LLM inference, AI agents, multi-agent orchestration,
-workflow automation, governance, observability, and Kubernetes-oriented deployment.
+HSAAI follows a modular, hybrid, sovereign Enterprise AI
+architecture built around secure identity, Enterprise RAG,
+local LLM inference, Agentic AI, multi-agent orchestration,
+enterprise knowledge management, workflow automation,
+governance, observability, and Kubernetes-oriented deployment.
 
 **Validated live AI path:**
 
-**Keycloak / JWT → Security Controls → Enterprise RAG → Qdrant →
-Cross-Encoder Relevance Gate → LLM Gateway → Ollama →
-qwen2.5:7b-instruct → Grounded Answer → Citation Validation**
+**Keycloak / JWT → Security Controls → Enterprise RAG →
+Qdrant → Cross-Encoder Relevance Gate → LLM Gateway →
+Ollama → qwen2.5:7b-instruct → Grounded Answer →
+Citation Validation**
 
-Core platform infrastructure integrates PostgreSQL, Redis, Qdrant, Neo4j,
-Kafka, MinIO, Keycloak, Ollama, MLflow, Vault, Prometheus, Grafana,
-Loki, Tempo, Thanos, Docker, Helm, and Kubernetes.
+Core platform infrastructure integrates PostgreSQL, Redis,
+Qdrant, Neo4j, Kafka, MinIO, Keycloak, Ollama, MLflow,
+Vault, Prometheus, Grafana, Loki, Tempo, Thanos,
+Docker, Helm, and Kubernetes.
 
-> Service availability depends on the selected deployment profile.
-> Directory presence does not imply that every component runs in every environment.
+> Service availability depends on the selected deployment
+> profile. Directory presence does not imply that every
+> component runs in every environment or that experimental
+> modules have completed production acceptance.
 
 ## Enterprise Infrastructure
+
 HSAAI integrates with enterprise infrastructure including:
 
 - **PostgreSQL** — relational application data
@@ -518,7 +614,7 @@ HSAAI integrates with enterprise infrastructure including:
 
 ### AI & Machine Learning
 
-**LLMs · RAG · Agentic AI · AI Agents · Multi-Agent Systems · Embeddings · Vector Search · Reranking · Knowledge Graphs**
+**LLMs · RAG · Hybrid AI · Sovereign AI · Agentic AI · AI Agents · Multi-Agent Systems · Embeddings · Vector Search · Reranking · Knowledge Graphs**
 
 ### Backend
 
@@ -550,7 +646,8 @@ HSAAI integrates with enterprise infrastructure including:
 
 ### Docker
 
-A Linux environment with Docker Engine and Docker Compose v2 is recommended.
+A Linux environment with Docker Engine and Docker
+Compose v2 is recommended.
 
 ```bash
 cp .env.example .env
@@ -560,7 +657,8 @@ docker compose ps --all
 
 Never commit production credentials or real secrets.
 
-> Termux without a Docker daemon is not considered a production runtime environment.
+> Termux without a Docker daemon is not considered
+> a production runtime environment.
 
 ### Kubernetes
 
@@ -573,196 +671,129 @@ infrastructure/helm/
 
 Production deployment should provide:
 
-- approved immutable images
-- secure secrets management
-- persistent storage
-- resource requests and limits
-- readiness and liveness probes
-- ingress and TLS
-- network controls
-- monitoring and alerting
-- backup and disaster recovery procedures
+- Approved immutable images
+- Secure secrets management
+- Persistent storage
+- Resource requests and limits
+- Readiness and liveness probes
+- Ingress and TLS
+- Network controls
+- Monitoring and alerting
+- Backup and disaster recovery procedures
 
-Repository CI validates Kubernetes assets and CI-oriented runtime scenarios.
+Repository CI validates Kubernetes assets and
+CI-oriented runtime scenarios.
 
-> **Real external Kubernetes cluster acceptance remains a separate environment-specific operator deployment gate.**
+> **Real external Kubernetes cluster acceptance remains
+> a separate environment-specific operator deployment gate.**
 
 ---
 
 ## CI/CD & Quality Engineering
 
-HSAAI uses GitHub Actions for automated engineering and release controls including:
+HSAAI uses GitHub Actions for automated engineering
+and release controls including:
 
 - Continuous Integration
-- Full Backend Coverage
-- Docker Build Validation
-- Python Dependency Audit
-- Frontend Dependency Audit
-- Security Validation
-- Enterprise Runtime Acceptance
-- Enterprise E2E
-- Kubernetes CI Acceptance
-- Production Runtime Parity
-- Production Enterprise Wiring
-- Production Image Supply Chain
-- Final Release Gate
-- Delivery Package Integrity
+- Automated testing
+- Backend coverage validation
+- Enterprise RAG evaluation
+- Authenticated LLM runtime validation
+- Dependency auditing
+- Security validation
+- Docker image build validation
+- Container image supply-chain validation
+- Kubernetes CI acceptance
+- Release validation
+- Artifact integrity verification
 
-
-### Coverage Policy
-
-```text
-Backend coverage threshold: ≥ 80%
-```
-
-The threshold is enforced by CI.
+Engineering quality is evaluated against documented
+benchmarks, controlled test environments, and
+release-specific acceptance criteria.
 
 ---
-
-## Production Image Supply Chain
-
-HSAAI production images cover application components including:
-
-- API Gateway
-- Auth Service
-- Backend Core
-- RAG Service
-- LLM Gateway
-- Agent Runtime
-- Workflow Engine
-- Alignment Service
-- Governance Service
-- MCP Server
-- PII Detector
-- Frontend
-
-Production image workflows validate buildability and release-oriented image supply-chain requirements.
-
----
-
-## Release Integrity
-
-Current published release:
-
-**HSAAI v4.1.0 — Enterprise RAG Local Runtime**
-
-Release tag: `v4.1.0`
-
-Release commit: `23c45bb066497d31bbd135bafddc0e3ef5194a91`
-
-The v4.1.0 release passed six main-branch GitHub Actions
-workflows, including authenticated live LLM answer quality,
-RAG document end-to-end, Kubernetes production acceptance,
-Docker build validation, continuous integration, and
-production image supply-chain validation.
-
-Previous production release: **HSAAI v4.0.0**.
-
-Release controls include:
-
-- source-integrity validation
-- security validation
-- dependency auditing
-- coverage enforcement
-- Enterprise E2E
-- production runtime parity
-- image supply-chain validation
-- package hygiene
-- ZIP integrity validation
-- SHA-256 artifact verification
-
-The final delivery package excludes private and runtime-only artifacts such as:
-
-- `.git`
-- private `.env` files
-- `node_modules`
-- dependency caches
-- Python caches
-- runtime databases
-- temporary application state
-- generated test/runtime artifacts
-
----
-
-<!-- HSAAI-ATTRIBUTION:START -->
-## Attribution & Citation
-
-Formal project attribution and citation metadata are available in:
-
-- [AUTHORS.md](AUTHORS.md) — project leadership and engineering attribution
-- [CITATION.cff](CITATION.cff) — machine-readable citation metadata
-- [NOTICE.md](NOTICE.md) — attribution and legal notice
-
-**Principal AI Platform Engineer & Lead Architect:**
-[Haithim Nasher](https://github.com/HaithimNasher)
-
-**Category:** Enterprise AI Platform
-
-**Domain:** Enterprise Artificial Intelligence
-
-> Software use, modification, and distribution are subject
-> to the repository's LICENSE. Project authorship and
-> attribution are documented in AUTHORS.md, CITATION.cff,
-> and NOTICE.md.
-
-<!-- HSAAI-ATTRIBUTION:END -->
 
 ## Documentation
 
-| Resource | Purpose |
+HSAAI maintains engineering documentation covering
+platform architecture, deployment, security,
+operational procedures, and release validation.
+
+| Resource | Location |
 | --- | --- |
-| [Enterprise AI Platform FAQ](docs/ENTERPRISE_AI_FAQ.md) | Enterprise AI product and platform FAQ |
-| `START_HERE_AR.md` | Arabic starting point and handover |
-| `QUICKSTART.md` | Getting started |
-| `CHANGELOG.md` | Release history |
-| `SECURITY.md` | Security policy |
-| `FINAL_PRODUCTION_READINESS_REPORT.md` | Readiness and validation evidence |
-| `docs/` | Architecture, APIs, security, and engineering documentation |
-| `runbooks/` | Operational procedures |
-| `infrastructure/` | Deployment and infrastructure assets |
-| `.github/workflows/` | CI/CD and automated validation workflows |
-| `site/` | Search-optimized GitHub Pages site |
-| `evals/` | Enterprise AI evaluation datasets and fixtures |
+| Architecture Documentation | `docs/` |
+| Security Documentation | `docs/security/` |
+| Engineering Benchmarks | `benchmarks/` |
+| AI Evaluations | `evals/` |
+| Automated Tests | `tests/` |
+| Operational Runbooks | `runbooks/` |
+| Deployment Assets | `deployment/` |
+| Kubernetes Infrastructure | `infrastructure/kubernetes/` |
+| Helm Charts | `infrastructure/helm/` |
+| Release Status | [CURRENT_RELEASE_STATUS.md](docs/reports/CURRENT_RELEASE_STATUS.md) |
 
-Historical reports should be interpreted according to the release or commit
-for which they were generated.
+---
 
-Current CI and release evidence takes precedence over older validation snapshots.
+## Project Releases
 
-## Repository Scope
+Official project releases and historical engineering
+artifacts are available through GitHub Releases.
 
-HSAAI is an independent, private, sovereign, self-hosted
-Enterprise AI Platform founded and engineered by
-Haithim Nasher (هيثم ناشر).
+[HSAAI Releases](https://github.com/HSA-AI/HSAAI/releases)
 
-The project has been submitted to Hayel Saeed Anam Group
-(HSA Group) as an independent enterprise AI initiative
-for consideration.
+---
 
-This submission does not imply ownership, sponsorship,
-endorsement, partnership, or official adoption by HSA Group.
+## Authorship & Attribution
 
-The platform is designed to address enterprise artificial
-intelligence requirements across organizations and industries.
+**HSAAI — Hybrid Sovereign Agentic AI**
 
-HSAAI demonstrates how enterprise knowledge,
-Retrieval-Augmented Generation, AI agents,
-multi-agent orchestration, knowledge graphs,
-workflow automation, AI governance, LLMOps,
-MLOps, DevSecOps, and cloud-native infrastructure
-can operate within one unified Enterprise AI architecture.
+Founded, architected, and engineered by:
+
+**Haithim Nasher (هيثم ناشر)**
+
+**Founder, Principal AI Platform Engineer & Lead Architect**
+
+- GitHub Profile: https://github.com/HaithimNasher
+- GitHub Organization: https://github.com/HSA-AI
+- Official Repository: https://github.com/HSA-AI/HSAAI
+
+Project authorship, citation, and contributor attribution
+are documented in:
+
+- `AUTHORS.md`
+- `CITATION.cff`
+- `NOTICE.md`
 
 ---
 
 ## License
 
-Review `LICENSE` for applicable rights, restrictions and permitted usage.
+The use, modification, and distribution of HSAAI
+are governed by the terms of the repository's LICENSE.
 
-This README does not grant rights beyond those defined by the repository license.
+See [LICENSE](LICENSE) for complete licensing information.
 
 ---
-## Technical Portfolio & Independent Verification
 
-Explore the architecture, reproducible tests, security controls, AI quality benchmarks, and engineering contributions:
+## Project Identity
 
-📘 [Technical Portfolio & Verification Guide](docs/TECHNICAL_PORTFOLIO.md)
+**HSAAI**
+
+**Hybrid Sovereign Agentic AI**
+
+**Private · Hybrid · Sovereign · Agentic · Enterprise**
+
+Engineering the Future of Sovereign Enterprise Intelligence.
+
+هندسة مستقبل الذكاء الاصطناعي المؤسسي السيادي.
+
+---
+
+**HSAAI — Hybrid Sovereign Agentic AI**
+
+Founded & Architected by **Haithim Nasher**
+
+[GitHub Organization](https://github.com/HSA-AI) ·
+[Official Repository](https://github.com/HSA-AI/HSAAI) ·
+[Founder](https://github.com/HaithimNasher) ·
+[Releases](https://github.com/HSA-AI/HSAAI/releases)
