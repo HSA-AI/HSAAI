@@ -6,6 +6,7 @@ on:
       - update/identity-ai-engines
     paths:
       - ".github/workflows/v5-dependency-remediation.yml"
+      - "apps/web/lib/i18n/index.ts"
 
 permissions:
   contents: read

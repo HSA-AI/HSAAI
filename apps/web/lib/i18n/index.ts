@@ -35,24 +35,6 @@ i18n
     ns: ['common'],
     interpolation: {
       escapeValue: false,
-      format: (value, format, lang) => {
-        if (value instanceof Date) {
-          return new Intl.DateTimeFormat(lang, {
-            dateStyle: 'medium',
-            timeStyle: 'short',
-          }).format(value);
-        }
-        if (format === 'currency') {
-          return new Intl.NumberFormat(lang, {
-            style: 'currency',
-            currency: lang === 'ar' ? 'SAR' : 'USD',
-          }).format(value);
-        }
-        if (format === 'number') {
-          return new Intl.NumberFormat(lang).format(value);
-        }
-        return value;
-      },
     },
     react: {
       useSuspense: false,
@@ -63,6 +45,81 @@ i18n
       caches: ['localStorage'],
     },
   });
+
+// HSAAI V5: i18next Formatter API.
+const formatter = i18n.services.formatter;
+
+if (!formatter) {
+  throw new Error('HSAAI i18n formatter unavailable');
+}
+
+const formatDate = (
+  value: unknown,
+  lang?: string
+): string => {
+  if (!(value instanceof Date)) {
+    return String(value ?? '');
+  }
+
+  return new Intl.DateTimeFormat(lang, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(value);
+};
+
+formatter.add(
+  'date',
+  (value: unknown, lang?: string) =>
+    formatDate(value, lang)
+);
+
+formatter.add(
+  'datetime',
+  (value: unknown, lang?: string) =>
+    formatDate(value, lang)
+);
+
+formatter.add(
+  'currency',
+  (value: unknown, lang?: string) => {
+    if (value instanceof Date) {
+      return formatDate(value, lang);
+    }
+
+    const amount =
+      typeof value === 'bigint'
+        ? value
+        : typeof value === 'number' ||
+          typeof value === 'string'
+          ? Number(value)
+          : NaN;
+
+    return new Intl.NumberFormat(lang, {
+      style: 'currency',
+      currency: lang === 'ar' ? 'SAR' : 'USD',
+    }).format(amount);
+  }
+);
+
+formatter.add(
+  'number',
+  (value: unknown, lang?: string) => {
+    if (value instanceof Date) {
+      return formatDate(value, lang);
+    }
+
+    const number =
+      typeof value === 'bigint'
+        ? value
+        : typeof value === 'number' ||
+          typeof value === 'string'
+          ? Number(value)
+          : NaN;
+
+    return new Intl.NumberFormat(lang)
+      .format(number);
+  }
+);
 
 // Apply RTL direction
 export const applyDirection = (lang: string) => {
