@@ -149,6 +149,10 @@ jobs:
           echo "Backend health failed"
           exit 1
 
+      - name: HSAAI Neural Engines Runtime Validation
+        run: |
+          docker compose exec -T backend-core python3 - < tests/model_quality_tests/run_local_engines_runtime.py
+
       - name: Validate internal connectivity
         shell: bash
         run: |
