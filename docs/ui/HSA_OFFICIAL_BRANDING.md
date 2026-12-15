@@ -4,7 +4,7 @@ This release adds the official HSA visual identity layer to HSAAI.
 
 ## Added
 
-- HSA logo asset: `frontend/public/brand/hsa-logo.jpg`
+- HSAAI official logo: `apps/web/public/brand/hsaai_official_logo.png`
 - Central frontend brand config: `frontend/lib/brand.ts`
 - Branding components:
   - `BrandMark`
@@ -23,7 +23,7 @@ This release adds the official HSA visual identity layer to HSAAI.
 
 The platform should be presented as:
 
-> HSAAI — the internal enterprise AI operating system for Hayel Saeed Anam & Co.
+> HSAAI — Hybrid Sovereign Agentic AI
 
 ## Compliance Note
 

@@ -1,0 +1,43 @@
+/* HSAAI Sovereign Enterprise Design System */
+
+:root {
+  --seds-sovereign-gold: #FFC901;
+  --seds-primary-gold: #F0CF3A;
+  --seds-metallic-gold: #C7A833;
+  --seds-accessible-gold: #765600;
+  --seds-soft-gold: #FFF7CC;
+
+  --seds-enterprise-black: #050505;
+  --seds-enterprise-slate: #0F172A;
+
+  --seds-background: #F8F9FA;
+  --seds-surface: #FFFFFF;
+  --seds-text: #050505;
+  --seds-muted: #64748B;
+  --seds-border: #E5E7EB;
+  --seds-accent: #765600;
+
+  --seds-radius-sm: 8px;
+  --seds-radius-md: 12px;
+  --seds-radius-lg: 18px;
+  --seds-radius-xl: 24px;
+
+  --seds-success: #166534;
+  --seds-warning: #805700;
+  --seds-danger: #A21B19;
+  --seds-info: #174F91;
+}
+
+.dark {
+  --seds-background: #0B0D10;
+  --seds-surface: #15181D;
+  --seds-text: #F4F5F7;
+  --seds-muted: #B2BCCB;
+  --seds-border: #343C46;
+  --seds-accent: #FFC901;
+
+  --seds-success: #91D9AC;
+  --seds-warning: #F0CF3A;
+  --seds-danger: #FFAAA6;
+  --seds-info: #9BC8FA;
+}

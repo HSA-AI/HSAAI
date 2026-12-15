@@ -1,6 +1,6 @@
 # HSAAI Mobile App
 
-**Hayel Saeed Anam Artificial Intelligence — Mobile Application**
+**HSAAI — Hybrid Sovereign Agentic AI — Mobile Application**
 
 React Native Android app for the HSAAI Enterprise AI platform.
 
@@ -177,7 +177,7 @@ const KEYCLOAK_CONFIG = {
 
 ## License
 
-Enterprise Internal Use — HSA Group © 2026
+HSAAI — Sovereign Enterprise AI Platform
 
 ## Version
 

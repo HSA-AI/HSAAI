@@ -30,7 +30,7 @@ Usage:
     registry.register(model_version)
 
     # Promote to production
-    registry.promote("qwen3-hr-finetuned", "v1", ModelStatus.PRODUCTION, approved_by="data-scientist@hsa.com")
+    registry.promote("qwen3-hr-finetuned", "v1", ModelStatus.PRODUCTION, approved_by="data-scientist@example.invalid")
 
     # Get current production model
     prod = registry.get_production("qwen3-hr-finetuned")

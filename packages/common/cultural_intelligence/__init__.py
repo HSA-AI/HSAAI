@@ -73,7 +73,7 @@ class CulturalIntelligenceEngine:
         arabic_pref = arabic_comm / total_comm if total_comm > 0 else 0.5
 
         self._profile = CulturalProfile(
-            organization="HSA Group",
+            organization="Enterprise",
             values=["quality", "integrity", "community", "long_term_relationships"],
             communication_style=comm_style,
             decision_style=decision_style,

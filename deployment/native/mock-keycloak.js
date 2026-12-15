@@ -179,7 +179,7 @@ function loginPage(errorMsg, hidden) {
     </form>
     <div class="secure"><span class="dot"></span> Secure Authentication · TLS · Session Encryption</div>
   </div>
-  <div class="foot">Hayel Saeed Anam Artificial Intelligence · Internal Use Only</div>
+  <div class="foot">Hybrid Sovereign Agentic AI · Internal Use Only</div>
 </div></body></html>`;
 }
 

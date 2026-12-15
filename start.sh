@@ -15,7 +15,7 @@ NC='\033[0m'
 
 echo -e "${GREEN}╔══════════════════════════════════════════════════════════╗${NC}"
 echo -e "${GREEN}║  HSAAI v3.0 — Full Stack Deployment                      ║${NC}"
-echo -e "${GREEN}║  Hayel Saeed Anam Group (HSA Group)                      ║${NC}"
+echo -e "${GREEN}║  Hybrid Sovereign Agentic AI                      ║${NC}"
 echo -e "${GREEN}╚══════════════════════════════════════════════════════════╝${NC}"
 echo ""
 

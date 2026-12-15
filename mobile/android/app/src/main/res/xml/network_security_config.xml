@@ -13,7 +13,7 @@
   DER-encoded SubjectPublicKeyInfo (SPKI). Paste the result into the <pin>
   element below, replacing the placeholder hash.
 
-    openssl s_client -connect hsaai.hsa.com.ye:443 2>/dev/null \
+    openssl s_client -connect api.hsaai.invalid:443 2>/dev/null \
       | openssl x509 -pubkey -noout \
       | openssl pkey -pubin -outform der \
       | openssl dgst -sha256 -binary \
@@ -65,10 +65,10 @@
     NOTE: The hashes below are intentionally invalid placeholders (44-char
     base64) to make a missing-rotation failure noisy during CI rather than
     silently shipping a misconfigured pin. The build will pass but runtime
-    HTTPS calls to hsaai.hsa.com.ye will fail until real pins are inserted.
+    HTTPS calls to api.hsaai.invalid will fail until real pins are inserted.
   -->
   <domain-config>
-    <domain includeSubdomains="true">hsaai.hsa.com.ye</domain>
+    <domain includeSubdomains="true">api.hsaai.invalid</domain>
 
     <pin-set expiration="2026-12-31">
       <!-- Primary: leaf certificate SPKI hash — REPLACE_BEFORE_RELEASE -->
@@ -87,7 +87,7 @@
     Update pin hashes when Keycloak's TLS cert is rotated.
   -->
   <domain-config>
-    <domain includeSubdomains="true">auth.hsa.com.ye</domain>
+    <domain includeSubdomains="true">auth.hsaai.invalid</domain>
     <pin-set expiration="2026-12-31">
       <pin digest="SHA-256">E7EN9J9S6Mi3T0T3R1X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4=</pin>
       <pin digest="SHA-256">F8FO0K0T7Nj4U1U4S2X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6=</pin>

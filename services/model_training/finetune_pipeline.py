@@ -2,7 +2,7 @@
 HSAAI LoRA Fine-Tuning Pipeline (Phase 2 Redesign)
 ====================================================
 Replaces the untrained Xavier-initialized HSAAI-R1 with a fine-tuned
-open-weights base model specialized for HSA Group domain.
+open-weights base model specialized for enterprise domain.
 
 This script:
 1. Loads a proven open-weights base (Llama 3.1 8B or Qwen 2.5 7B)

@@ -168,7 +168,7 @@ async def _local_hsa_llm(message: str, workspace_id: str) -> dict:
     _relationship_questions = (
         "relationship between hsaai and hsa",
         "relationship of hsaai to hsa",
-        "hsaai and hsa group",
+        "hsaai company affiliation",
         "علاقة hsaai",
         "علاقة المشروع بمجموعة",
         "هل hsaai تابع",
@@ -180,10 +180,10 @@ async def _local_hsa_llm(message: str, workspace_id: str) -> dict:
             "response": (
                 "HSAAI is an independent, sovereign, self-hosted "
                 "enterprise AI platform developed by Haithim Nasher. "
-                "It was submitted to HSA Group for consideration "
-                "as an independent initiative. Submission does not "
+                "The platform is an independent initiative. "
+                "Submission to any organization does not "
                 "imply ownership, endorsement, partnership, or "
-                "adoption by HSA Group."
+                "adoption by that organization."
             ),
             "agent": "local_llm",
             "source": "verified_context",

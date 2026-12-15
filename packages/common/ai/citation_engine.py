@@ -511,7 +511,7 @@ class CitationEngine:
         lines: list[str] = ["المراجع:"]
         for c in citations:
             src = sources[c.index - 1] if c.index - 1 < len(sources) else {}
-            org = src.get("author") or src.get("organization") or src.get("tenant_id") or "شركة هايل سعيد أنم"
+            org = src.get("author") or src.get("organization") or src.get("tenant_id") or "مصدر غير محدد"
             year = src.get("year") or ""
             if not year and src.get("created_at"):
                 m = re.match(r"(\d{4})", str(src.get("created_at")))

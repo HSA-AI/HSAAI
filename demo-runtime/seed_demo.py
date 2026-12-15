@@ -3,7 +3,7 @@
 HSAAI Demo Seed — Rich Arabic enterprise demo data for the dockerless runtime.
 
 Populates (tenant: hsa-enterprise, workspace: hq-main):
-  - Knowledge Spaces / Collections / Documents (realistic HSA Group content)
+  - Knowledge Spaces / Collections / Documents (synthetic enterprise demonstration content)
   - Smart Response templates (professional Arabic answers for demo questions)
   - Chat message history (a realistic prior conversation)
   - Audit log entries

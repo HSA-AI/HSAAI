@@ -2,9 +2,9 @@
 
 ## 1. System Overview
 
-HSAAI is the Enterprise AI Platform for Hayel Saeed Anam Group (HSA Group).
+HSAAI is an independent sovereign enterprise AI platform.
 It provides AI assistants, agents, knowledge retrieval, and workflow automation
-to HSA Group employees across 6 business units.
+to authorized enterprise users across business units.
 
 ### 1.1 Design Principles
 1. **Simplicity first** — operable by a team of 2-5 engineers

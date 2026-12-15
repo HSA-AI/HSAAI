@@ -49,7 +49,7 @@ from feast.types import Float32, Int64, String
 employee = Entity(
     name="employee",
     join_keys=["employee_id"],
-    description="An employee in the HSA Group organization",
+    description="An employee in the enterprise organization",
 )
 
 tenant = Entity(

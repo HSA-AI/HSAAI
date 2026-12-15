@@ -18,7 +18,7 @@ export function SplashScreen() {
         <View style={styles.logoCircle}>
           <Text style={styles.logoText}>HSAAI</Text>
         </View>
-        <Text style={styles.title}>Hayel Saeed Anam</Text>
+        <Text style={styles.title}>Hybrid Sovereign Agentic AI</Text>
         <Text style={styles.subtitle}>Artificial Intelligence</Text>
         <ActivityIndicator size="large" color={colors.hsaYellow} style={styles.loader} />
         <Text style={styles.loadingText}>جارٍ التحميل...</Text>

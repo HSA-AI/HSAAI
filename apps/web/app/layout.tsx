@@ -5,8 +5,8 @@ import { FloatingAssistant } from "@/components/assistant/floating-assistant";
 import { RegisterServiceWorker } from "@/components/pwa/register-service-worker";
 
 export const metadata: Metadata = {
-  title: "HSAAI | منصة التشغيل الذكي المؤسسية — HSA Group",
-  description: "منصة الذكاء الاصطناعي المؤسسية الرسمية لمجموعة هائل سعيد أنعم — Hayel Saeed Anam Artificial Intelligence Platform",
+  title: "HSAAI — Hybrid Sovereign Agentic AI",
+  description: "منصة الذكاء الاصطناعي المؤسسي السيادي — Sovereign Enterprise AI Platform",
   manifest: "/manifest.webmanifest",
   applicationName: "HSAAI",
   appleWebApp: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/hsa-logo.jpg" },
+      { url: "/brand/hsaai_official_logo.png" },
       { url: "/brand/hsaai-assistant-circle-256.png", sizes: "256x256", type: "image/png" },
       { url: "/brand/hsaai-assistant-circle-512.png", sizes: "512x512", type: "image/png" },
     ],

@@ -1,0 +1,46 @@
+{
+  "train_base": 464,
+  "train_augmented_total": 1390,
+  "validation": {
+    "n": 50,
+    "raw_accuracy": 0.8,
+    "accuracy_with_rejection": 0.62,
+    "macro_f1_with_rejection": 0.5890196078431372,
+    "rejected": 16
+  },
+  "test": {
+    "n": 154,
+    "raw_accuracy": 0.7272727272727273,
+    "accuracy_with_rejection": 0.6493506493506493,
+    "macro_f1_with_rejection": 0.7041351766513056,
+    "rejected": 55
+  },
+  "test_general": {
+    "n": 69,
+    "raw_accuracy": 0.7681159420289855,
+    "accuracy_with_rejection": 0.6956521739130435,
+    "macro_f1_with_rejection": 0.7879917184265012,
+    "rejected": 19
+  },
+  "test_enterprise": {
+    "n": 78,
+    "raw_accuracy": 0.7435897435897436,
+    "accuracy_with_rejection": 0.5769230769230769,
+    "macro_f1_with_rejection": 0.6641025641025642,
+    "rejected": 29
+  },
+  "test_ood": {
+    "n": 7,
+    "raw_accuracy": 0.14285714285714285,
+    "accuracy_with_rejection": 1.0,
+    "macro_f1_with_rejection": 1.0,
+    "rejected": 7
+  },
+  "legacy_general_raw_accuracy_same_examples_assumed_preprocessing": 0.7391304347826086,
+  "parameters": 610130,
+  "vocab": 4672,
+  "classes": 50,
+  "temperature": 1.0,
+  "selected_epoch": 114,
+  "limitations": "All examples authored for this prototype; test phrases held out from training, not independently collected. Validation used for model selection and temperature. Rejection thresholds heuristic. Original training corpus and runtime absent."
+}

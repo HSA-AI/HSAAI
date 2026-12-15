@@ -175,7 +175,7 @@ class TestJWTSecurity:
             sub="user-123", iss="test", aud="test",
             exp=9999999999, iat=1, nbf=1,
             tenant_id="hsa-foods", roles=["admin"],
-            email="test@hsa.com",
+            email="test@example.invalid",
         )
         assert claims.sub == "user-123"
         assert claims.tenant_id == "hsa-foods"

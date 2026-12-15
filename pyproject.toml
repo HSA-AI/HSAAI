@@ -1,7 +1,7 @@
 [project]
 name = "hsaai"
 version = "4.0.0rc2"
-description = "HSAAI Enterprise AI Operating System — Hayel Saeed Anam Group"
+description = "HSAAI — Hybrid Sovereign Agentic AI — Sovereign Enterprise AI Platform"
 readme = "README.md"
 license = { text = "Enterprise Internal Use" }
 requires-python = ">=3.12"
@@ -19,9 +19,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://hsa.com.ye"
-Documentation = "https://github.com/hsa/hsaai/docs"
-Repository = "https://github.com/hsa/hsaai"
+Homepage = "https://github.com/HSA-AI/HSAAI"
+Documentation = "https://github.com/HSA-AI/HSAAI/tree/main/docs"
+Repository = "https://github.com/HSA-AI/HSAAI"
 
 [tool.ruff]
 line-length = 120

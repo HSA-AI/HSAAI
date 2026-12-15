@@ -2,18 +2,18 @@
  * HSAAI Brand Constants — aligned with the official design reference (index.html)
  */
 export const brand = {
-  companyNameAr: "مجموعة هائل سعيد أنعم",
-  companyNameEn: "Hayel Saeed Anam Group",
+  companyNameAr: "HSAAI",
+  companyNameEn: "HSAAI",
   platformName: "HSAAI",
-  platformFullNameEn: "Hayel Saeed Anam Artificial Intelligence Platform",
-  platformFullNameAr: "منصة التشغيل الذكي المؤسسية",
-  platformSubtitleAr: "منصة التشغيل الذكي المؤسسية — HSA Group",
-  taglineEn: "ENTERPRISE AI PLATFORM",
+  platformFullNameEn: "Hybrid Sovereign Agentic AI",
+  platformFullNameAr: "الذكاء الاصطناعي الوكيلي السيادي الهجين",
+  platformSubtitleAr: "منصة الذكاء الاصطناعي المؤسسي السيادي",
+  taglineEn: "SOVEREIGN ENTERPRISE AI PLATFORM",
   // FIX: serve from /brand/* (public middleware path) so the official logo
   // renders on the unauthenticated login page. Original root-level path was
   // behind auth and always failed on /login.
   logoPath: "/brand/hsaai_official_logo.png",
-  legacyLogoPath: "/brand/hsa-logo.jpg",
+  legacyLogoPath: "/brand/hsaai_official_logo.png",
   assistant: {
     name: "HSAAI Assistant",
     nameAr: "مساعد HSAAI المؤسسي",
@@ -30,14 +30,14 @@ export const brand = {
   },
   /** Official palette — single source of truth mirrors tailwind.config.ts */
   colors: {
-    gold: "#F4C430",
-    goldDark: "#A67C00",
-    goldSoft: "#FDF4E3",
-    black: "#111111",
-    blackSoft: "#1A1A1A",
-    bg: "#FAFAF9",
+    gold: "#FFC901",
+    goldDark: "#765600",
+    goldSoft: "#FFF7CC",
+    black: "#050505",
+    blackSoft: "#15181D",
+    bg: "#F8F9FA",
     white: "#FFFFFF",
-    border: "#E7E5E4",
+    border: "#E5E7EB",
     textSecondary: "#64748B",
   },
   /** Platform stats — from the official design reference (index.html) */
@@ -48,8 +48,8 @@ export const brand = {
     { value: 142, labelAr: "فحص ناجح", labelEn: "Passed Checks" },
   ],
   footer: {
-    line1Ar: "HSAAI — Hayel Saeed Anam Artificial Intelligence Platform",
-    line2Ar: "منصة ذكاء اصطناعي مؤسسية — مجموعة هائل سعيد أنعم",
-    copyright: "الشعار محفوظ © HSA Group · Information Technology",
+    line1Ar: "HSAAI — Hybrid Sovereign Agentic AI",
+    line2Ar: "منصة الذكاء الاصطناعي المؤسسي السيادي",
+    copyright: "HSAAI · Sovereign Enterprise AI Platform",
   },
 } as const;

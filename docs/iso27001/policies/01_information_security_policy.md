@@ -4,13 +4,13 @@
 **Version:** 1.0.0
 **Effective Date:** 2026-07-05
 **Owner:** Chief Information Security Officer (CISO)
-**Approved By:** HSA Group Board of Directors
+**Approved By:** Pending approval by the designated governing authority
 
 ---
 
 ## 1. Purpose
 
-This Information Security Policy establishes the framework for protecting information assets within the HSAAI Enterprise AI Platform operated by Hayel Saeed Anam Group (HSA Group). It ensures alignment with ISO/IEC 27001:2022, NIST CSF 2.0, and Saudi PDPL.
+This Information Security Policy establishes the framework for protecting information assets within the HSAAI Enterprise AI Platform designed for independent sovereign enterprise deployment. It ensures alignment with ISO/IEC 27001:2022, NIST CSF 2.0, and Saudi PDPL.
 
 ## 2. Scope
 

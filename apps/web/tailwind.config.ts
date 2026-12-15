@@ -4,14 +4,14 @@ import type { Config } from "tailwindcss";
  * HSAAI Design Tokens — Single Source of Truth
  * =============================================
  * Derived EXCLUSIVELY from the official design reference (index.html):
- *   Primary Gold   #EFB323   (main accent, active states, CTAs)
- *   Dark Gold      #A67C00   (hover, large numerals, accent text on white)
- *   Soft Gold      #FDF4E3   (badge/chip/active-item backgrounds)
- *   Main Black     #111111   (headings, primary text)
- *   Dark Black     #151515   (dark surfaces — footer, dark-mode panels)
- *   Main BG        #FAFAFA   (app background)
+ *   Primary Gold   #FFC901   (main accent, active states, CTAs)
+ *   Dark Gold      #765600   (hover, large numerals, accent text on white)
+ *   Soft Gold      #FFF7CC   (badge/chip/active-item backgrounds)
+ *   Main Black     #050505   (headings, primary text)
+ *   Dark Black     #15181D   (dark surfaces — footer, dark-mode panels)
+ *   Main BG        #F8F9FA   (app background)
  *   White          #FFFFFF   (cards, panels)
- *   Border         #E7E5E4   (all hairline borders)
+ *   Border         #E5E7EB   (all hairline borders)
  *   Secondary Text #64748B   (descriptions, hints, captions)
  *
  * Legacy token names (hsa-yellow, hsa-soft, hsa-gold, hsa-black) are kept as
@@ -86,24 +86,24 @@ const config: Config = {
       },
       colors: {
         /* ===== Official HSAAI palette (index.html) ===== */
-        "hsa-yellow": "#EFB323",      // Primary Gold
-        "hsa-gold": "#A67C00",
-        "hsa-gold-dark": "#8A6500",        // Dark Gold (hover / accent text)
-        "hsa-soft": "#FDF4E3",        // Soft Gold background
-        "hsa-black": "#111111",       // Main Black
-        "hsa-black-soft": "#151515",  // Dark Black (footer / dark surfaces)
-        "hsa-bg": "#FAFAFA",          // Main background
-        "hsa-white": "#FFFFFF",
-        "hsa-border": "#E7E5E4",      // Unified hairline border
-        "hsa-secondary": "#64748B",   // Secondary text
+        "hsa-yellow": "var(--seds-sovereign-gold)",      // Primary Gold
+        "hsa-gold": "var(--seds-accessible-gold)",
+        "hsa-gold-dark": "#684900",        // Dark Gold (hover / accent text)
+        "hsa-soft": "var(--seds-soft-gold)",        // Soft Gold background
+        "hsa-black": "var(--seds-enterprise-black)",       // Main Black
+        "hsa-black-soft": "#15181D",  // Dark Black (footer / dark surfaces)
+        "hsa-bg": "var(--seds-background)",          // Main background
+        "hsa-white": "var(--seds-surface)",
+        "hsa-border": "var(--seds-border)",      // Unified hairline border
+        "hsa-secondary": "var(--seds-muted)",   // Secondary text
         /* ===== Semantic aliases kept for compatibility ===== */
-        "enterprise-slate": "#151515",
-        "hsa-surface": "#FFFFFF",
-        "hsa-muted": "#64748B",
+        "enterprise-slate": "#15181D",
+        "hsa-surface": "var(--seds-surface)",
+        "hsa-muted": "var(--seds-muted)",
         /* Chart palette */
-        "chart-gold": "#EFB323",
-        "chart-gold-dark": "#A67C00",
-        "chart-ink": "#111111",
+        "chart-gold": "var(--seds-sovereign-gold)",
+        "chart-gold-dark": "var(--seds-accessible-gold)",
+        "chart-ink": "var(--seds-text)",
       },
       boxShadow: {
         // Subtle enterprise elevation (reference: card hover 0 8px 25px rgba(0,0,0,.12))

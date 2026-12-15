@@ -22,6 +22,14 @@ import { brand } from "@/lib/brand";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "";
 
+type EngineId = "hsaai_dialogue" | "hsaai_intent" | "hsaai_knowledge";
+
+const engineNames: Record<EngineId, string> = {
+  hsaai_dialogue: "HSAAI Dialogue",
+  hsaai_intent: "HSAAI Intent",
+  hsaai_knowledge: "HSAAI Knowledge",
+};
+
 type Role = "user" | "assistant";
 type Source = { filename?: string; chunk_index?: number; score?: number; doc_id?: string };
 type Message = { id: string; role: Role; text: string; agent?: string; sources?: Source[]; createdAt: string };
@@ -86,7 +94,7 @@ function makeConversation(workspaceId: string): Conversation {
       {
         id: uid("msg"),
         role: "assistant",
-        text: "مرحباً، أنا HSAAI — مساعد داخلي خاص بمجموعة هائل سعيد أنعم. اسألني عن الوثائق، السياسات، التقارير، الموارد البشرية، المالية، أو مؤشرات الإدارة. عند وجود مصادر مرفوعة سأذكرها بوضوح.",
+        text: "مرحباً، أنا HSAAI — مساعد الذكاء الاصطناعي المؤسسي السيادي. اسألني عن الوثائق، السياسات، التقارير، الموارد البشرية، المالية، أو مؤشرات الإدارة. عند وجود مصادر مرفوعة سأذكرها بوضوح.",
         agent: "supervisor",
         createdAt: new Date().toISOString(),
       },
@@ -112,6 +120,8 @@ export default function ChatPage() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState<string>("");
   const [input, setInput] = useState("");
+  const [engine, setEngine] = useState<EngineId>("hsaai_dialogue");
+  const [enterprise, setEnterprise] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -213,6 +223,11 @@ export default function ChatPage() {
     e?.preventDefault();
     const text = (forcedText || input).trim();
     if (!text || !active || loading) return;
+    const useLocal = engine === "hsaai_intent" || (engine === "hsaai_dialogue" && !enterprise);
+    if (useLocal && text.length > 300) {
+      setError("الحد الأقصى للمحرك العصبي المحلي 300 حرف · Local engine limit: 300 characters");
+      return;
+    }
 
     const userMsg: Message = { id: uid("msg"), role: "user", text, createdAt: new Date().toISOString() };
     updateActive((c) => ({
@@ -227,6 +242,56 @@ export default function ChatPage() {
     setError("");
 
     try {
+      if (useLocal || engine === "hsaai_knowledge") {
+        const knowledge = engine === "hsaai_knowledge";
+        const path = knowledge ? "/v1/rag/answer" : `/v1/local-engines/${engine}`;
+
+        const response = await fetch(`${API}${path}`, {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Workspace-ID": workspaceId,
+            ...authHeaders(),
+          },
+          body: JSON.stringify(knowledge
+            ? { query: text, cite_sources: true, include_context: false }
+            : { message: text }),
+        });
+
+        if (!response.ok)
+          throw new Error(`Engine request failed: ${response.status}`);
+
+        const data = await response.json();
+
+        const reply = knowledge
+          ? data.answer
+          : engine === "hsaai_intent"
+          ? data.result?.response
+          : data.result?.reply;
+
+        if (typeof reply !== "string" || !reply.trim())
+          throw new Error("Invalid engine response");
+
+        const sources: Source[] = knowledge && Array.isArray(data.sources)
+          ? data.sources : [];
+
+        updateActive((c) => ({
+          ...c,
+          updatedAt: new Date().toISOString(),
+          messages: [...c.messages, {
+            id: uid("msg"),
+            role: "assistant",
+            text: reply,
+            agent: engineNames[engine],
+            sources,
+            createdAt: new Date().toISOString(),
+          }],
+        }));
+
+        return;
+      }
+
       // FIX v2.1 (P0): Real streaming SSE via fetch + ReadableStream.
       // Previously this used non-streaming fetch().json() — users saw a static
       // spinner for the full LLM duration with no token-by-token rendering.
@@ -355,7 +420,7 @@ export default function ChatPage() {
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-hsa-soft text-hsa-gold"><Building2 size={20} /></span>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-hsa-black">HSAAI</p>
-            <p className="truncate text-xs text-hsa-secondary">Private ChatGPT for HSA Group</p>
+            <p className="truncate text-xs text-hsa-secondary">Sovereign Enterprise AI Platform</p>
           </div>
         </div>
         <button onClick={() => setSidebarOpen(false)} className="rounded-lg border border-hsa-border bg-white p-2 text-hsa-secondary hover:bg-hsa-soft lg:hidden" aria-label="إغلاق القائمة">
@@ -421,7 +486,7 @@ export default function ChatPage() {
             <Image unoptimized width={512} height={512} src={brand.assistant.iconPath} alt="HSAAI Assistant" className="hidden h-10 w-10 rounded-full object-cover sm:block" />
             <div className="min-w-0">
               <h1 className="truncate text-base font-bold text-hsa-black sm:text-lg">HSAAI Chat</h1>
-              <p className="line-clamp-1 text-micro text-hsa-secondary sm:text-xs">مساعد مؤسسي ذكي مخصص لأنظمة مجموعة هائل سعيد أنعم</p>
+              <p className="line-clamp-1 text-micro text-hsa-secondary sm:text-xs">منصة الذكاء الاصطناعي المؤسسي السيادي</p>
             </div>
           </div>
           <div className="hidden items-center gap-2 md:flex">
@@ -534,7 +599,7 @@ export default function ChatPage() {
                 <span className="flex items-center gap-1">
                   <span className="hsa-typing-dot" /><span className="hsa-typing-dot" /><span className="hsa-typing-dot" />
                 </span>
-                HSAAI يبحث في المعرفة الداخلية ويولّد الإجابة...
+                HSAAI يعالج طلبك... · Processing your request...
               </div>
             )}
 
@@ -544,6 +609,33 @@ export default function ChatPage() {
         </div>
 
         <footer className="border-t border-hsa-border bg-white p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] sm:p-4 lg:p-5">
+          <div className="mx-auto mb-2 flex max-w-4xl flex-wrap items-center gap-2">
+            <label htmlFor="hsaai-engine" className="text-xs text-hsa-secondary">
+              المحرك · Engine
+            </label>
+
+            <select id="hsaai-engine"
+              value={engine}
+              disabled={loading}
+              onChange={(e) => setEngine(e.target.value as EngineId)}
+              className="min-h-11 rounded-xl border border-hsa-border bg-hsa-bg px-3 text-sm text-hsa-black dark:text-white">
+
+              {Object.entries(engineNames).map(([id, name]) =>
+                <option key={id} value={id}>{name}</option>
+              )}
+            </select>
+
+            {engine === "hsaai_dialogue" &&
+              <label className="flex items-center gap-2 text-xs text-hsa-secondary">
+                <input type="checkbox"
+                  checked={enterprise}
+                  disabled={loading}
+                  onChange={(e) => setEnterprise(e.target.checked)} />
+                المسار المؤسسي الأصلي · Enterprise mode
+              </label>
+            }
+          </div>
+
           <form onSubmit={submit} className="mx-auto flex max-w-4xl items-end gap-2 rounded-2xl border border-hsa-border bg-hsa-bg p-2 shadow-hsa-card sm:gap-3 sm:p-3">
             {/* text-[16px] on mobile is intentional: iOS zooms into inputs with font-size < 16px (WCAG-friendly) */}
             <textarea
