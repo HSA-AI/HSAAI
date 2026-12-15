@@ -455,7 +455,7 @@ jobs:
           umask 077
           TOKEN_FILE="${RUNNER_TEMP}/hsaai-v5.token"
           trap 'rm -f "$TOKEN_FILE"' EXIT
-          python tests/model_quality_tests/get_ci_benchmark_token.py --output "$TOKEN_FILE"
+          HSAAI_CI_NEURAL_ROLE=1 python tests/model_quality_tests/get_ci_benchmark_token.py --output "$TOKEN_FILE"
           echo "::add-mask::$(cat "$TOKEN_FILE")"
           docker compose exec -T api-gateway python -c "$(cat tests/model_quality_tests/run_neural_gateway_integration.py)" < "$TOKEN_FILE"
 
