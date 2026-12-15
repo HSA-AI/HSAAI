@@ -166,7 +166,6 @@ def main() -> int:
         if os.environ.get("GITHUB_ACTIONS") != "true" or not run_id:
             raise SystemExit("STOP: Neural role assignment is CI-only")
 
-        import subprocess
 
         subprocess.run(
             [
