@@ -46,3 +46,8 @@ The automated checks above do not imply completion of:
 The final external archive checksum should be distributed as:
 
 `HSAAI_v4.zip.sha256`
+
+<!-- HSAAI-V5-SOURCE-RELEASE -->
+## HSAAI v5.0.0 — Sovereign Intelligence Edition
+
+See [v5.0.0 source release scope and validation notes](docs/releases/HSAAI_v5.0.0.md). Previous release records are retained.

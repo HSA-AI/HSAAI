@@ -797,3 +797,8 @@ Founded & Architected by **Haithim Nasher**
 [Official Repository](https://github.com/HSA-AI/HSAAI) ·
 [Founder](https://github.com/HaithimNasher) ·
 [Releases](https://github.com/HSA-AI/HSAAI/releases)
+
+<!-- HSAAI-V5-SOURCE-RELEASE -->
+## HSAAI v5.0.0 — Sovereign Intelligence Edition
+
+See [v5.0.0 source release scope and validation notes](docs/releases/HSAAI_v5.0.0.md). Previous release records are retained.
