@@ -1,6 +1,6 @@
 {
   "name": "hsaai-mobile",
-  "version": "3.0.0",
+  "version": "5.0.0",
   "description": "HSAAI — Hybrid Sovereign Agentic AI — Mobile App",
   "main": "index.ts",
   "scripts": {

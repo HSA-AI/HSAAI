@@ -1,6 +1,6 @@
 [project]
 name = "hsaai"
-version = "4.0.0rc2"
+version = "5.0.0"
 description = "HSAAI — Hybrid Sovereign Agentic AI — Sovereign Enterprise AI Platform"
 readme = "README.md"
 license = { text = "Enterprise Internal Use" }
