@@ -86,24 +86,24 @@ const config: Config = {
       },
       colors: {
         /* ===== Official HSAAI palette (index.html) ===== */
-        "hsa-yellow": "var(--seds-sovereign-gold)",      // Primary Gold
-        "hsa-gold": "var(--seds-accessible-gold)",
+        "hsa-yellow": "rgb(var(--seds-sovereign-gold-rgb) / <alpha-value>)",      // Primary Gold
+        "hsa-gold": "rgb(var(--seds-accessible-gold-rgb) / <alpha-value>)",
         "hsa-gold-dark": "#684900",        // Dark Gold (hover / accent text)
-        "hsa-soft": "var(--seds-soft-gold)",        // Soft Gold background
-        "hsa-black": "var(--seds-enterprise-black)",       // Main Black
+        "hsa-soft": "rgb(var(--seds-soft-gold-rgb) / <alpha-value>)",        // Soft Gold background
+        "hsa-black": "rgb(var(--seds-enterprise-black-rgb) / <alpha-value>)",       // Main Black
         "hsa-black-soft": "#15181D",  // Dark Black (footer / dark surfaces)
-        "hsa-bg": "var(--seds-background)",          // Main background
-        "hsa-white": "var(--seds-surface)",
-        "hsa-border": "var(--seds-border)",      // Unified hairline border
-        "hsa-secondary": "var(--seds-muted)",   // Secondary text
+        "hsa-bg": "rgb(var(--seds-background-rgb) / <alpha-value>)",          // Main background
+        "hsa-white": "rgb(var(--seds-surface-rgb) / <alpha-value>)",
+        "hsa-border": "rgb(var(--seds-border-rgb) / <alpha-value>)",      // Unified hairline border
+        "hsa-secondary": "rgb(var(--seds-muted-rgb) / <alpha-value>)",   // Secondary text
         /* ===== Semantic aliases kept for compatibility ===== */
         "enterprise-slate": "#15181D",
-        "hsa-surface": "var(--seds-surface)",
-        "hsa-muted": "var(--seds-muted)",
+        "hsa-surface": "rgb(var(--seds-surface-rgb) / <alpha-value>)",
+        "hsa-muted": "rgb(var(--seds-muted-rgb) / <alpha-value>)",
         /* Chart palette */
-        "chart-gold": "var(--seds-sovereign-gold)",
-        "chart-gold-dark": "var(--seds-accessible-gold)",
-        "chart-ink": "var(--seds-text)",
+        "chart-gold": "rgb(var(--seds-sovereign-gold-rgb) / <alpha-value>)",
+        "chart-gold-dark": "rgb(var(--seds-accessible-gold-rgb) / <alpha-value>)",
+        "chart-ink": "rgb(var(--seds-text-rgb) / <alpha-value>)",
       },
       boxShadow: {
         // Subtle enterprise elevation (reference: card hover 0 8px 25px rgba(0,0,0,.12))
