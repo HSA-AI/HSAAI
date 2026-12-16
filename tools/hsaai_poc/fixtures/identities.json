@@ -1,0 +1,91 @@
+[
+  {
+    "identity": "A_hr",
+    "tenant": "A",
+    "roles": [
+      "hr"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_finance",
+    "tenant": "A",
+    "roles": [
+      "finance"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_it",
+    "tenant": "A",
+    "roles": [
+      "it"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_legal",
+    "tenant": "A",
+    "roles": [
+      "legal"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_procurement",
+    "tenant": "A",
+    "roles": [
+      "procurement"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_operations",
+    "tenant": "A",
+    "roles": [
+      "operations"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_knowledge",
+    "tenant": "A",
+    "roles": [
+      "knowledge"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_executive",
+    "tenant": "A",
+    "roles": [
+      "executive"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_payroll",
+    "tenant": "A",
+    "roles": [
+      "payroll"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "B_hr",
+    "tenant": "B",
+    "roles": [
+      "hr"
+    ],
+    "synthetic": true
+  },
+  {
+    "identity": "A_hr_manager",
+    "tenant": "A",
+    "roles": [
+      "hr",
+      "approver"
+    ],
+    "synthetic": true
+  }
+]

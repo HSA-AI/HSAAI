@@ -1,0 +1,42 @@
+name: HSAAI PoC Component Validation
+on:
+  push:
+    branches: [validation/poc-8ff9754]
+    paths:
+      - 'tools/hsaai_poc/**'
+      - '.github/workflows/hsaai-poc-component-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  component-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: '8ff9754077ed9b49893cbb2c904844b836db3183'
+          path: source-baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install component dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Run adapter self-tests
+        run: python -B tools/hsaai_poc/test_adapter.py
+      - name: Run verified baseline models
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -B tools/hsaai_poc/adapter.py --repo source-baseline --out poc-evidence
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsaai-poc-component-evidence
+          path: poc-evidence/
+          if-no-files-found: warn
+          retention-days: 14
