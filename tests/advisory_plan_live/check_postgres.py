@@ -3,6 +3,7 @@ Synthetic fixtures only. Does not run the complete historical migration chain.
 """
 import importlib.util
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
@@ -17,7 +18,7 @@ from backend_core import advisory_orchestration as ao, enterprise_tools as et
 from backend_core.db.models import DepartmentAgent, AuditLog
 from common.security.request_policy import tenant_context, workspace_context
 
-CLAIMS={'sub':'ci-admin','tenant_id':'tenant-a','workspace_id':'workspace-a','roles':['hsaai_admin']}
+CLAIMS={'sub':'ci-admin','tenant_id':'tenant-a','workspace_id':'workspace-a','roles':['hsaai_admin'],'exp':int(time.time())+900}
 STEPS=[{'id':'budget','tool_id':'finance.budget_variance','arguments':{'budget':'100','actual':'120','kind':'expense','currency':'USD'},'depends_on':[]}]
 
 @contextmanager
@@ -66,8 +67,8 @@ def main():
                 except SQLAlchemyError: db.rollback();check('RLS rejects forged scope insert',True)
                 else: raise AssertionError('RLS accepted forged scope insert')
             barrier=Barrier(2);original=ao._authorize
-            def synchronized_authorize(db,s,c,o):
-                original(db,s,c,o);barrier.wait(timeout=15)
+            def synchronized_authorize(db,s,c,o,action):
+                original(db,s,c,o,action);barrier.wait(timeout=15)
             def claim():
                 with scope('tenant-a','workspace-a'):
                     try:

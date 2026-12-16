@@ -279,6 +279,18 @@ async def local_engine_infer(
     )
 
 
+@app.post("/v1/local-engines/unified/plan")
+async def unified_plan(request: Request, claims: dict = Depends(verify_session)):
+    try:
+        payload = await request.json()
+    except ValueError:
+        raise HTTPException(422, "Invalid JSON") from None
+    if not isinstance(payload, dict) or set(payload) - {"message", "synthetic_demo"}:
+        raise HTTPException(422, "Invalid unified plan request")
+    return await forward_json("POST", f"{BACKEND_URL}/v1/local-engines/unified/plan",
+                              payload=payload, headers=forward_headers(request, claims), timeout=180)
+
+
 @app.post("/v1/local-engines/unified/knowledge/search")
 async def pulse_knowledge_search(request: Request, claims: dict = Depends(verify_session)):
     try:

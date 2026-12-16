@@ -1,0 +1,24 @@
+# Optional isolated decision service; this overlay does not enable any pilot.
+services:
+  backend-core:
+    environment:
+      HSAAI_PILOT_OPA_URL: http://opa-pilot:8181
+      HSAAI_PILOT_ALLOWED_CLIENTS: ${HSAAI_PILOT_ALLOWED_CLIENTS:-hsaai-frontend}
+    networks:
+      - default
+      - hsaai_private
+      - pilot_policy_private
+  opa-pilot:
+    image: openpolicyagent/opa:0.68.0-static
+    command: [run, --server, '--addr=0.0.0.0:8181', '--authorization=basic', /policies]
+    volumes:
+      - ./infrastructure/opa/unified_pilot:/policies:ro
+    networks:
+      - pilot_policy_private
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+networks:
+  pilot_policy_private:
+    internal: true

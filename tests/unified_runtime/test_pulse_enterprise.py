@@ -69,7 +69,7 @@ class TestPulseEnterprise(unittest.TestCase):
             if auth=='Bearer user':return dict(CLAIMS,roles=['ai_user'])
             raise HTTPException(401,'test unauthenticated')
         endpoint='/v1/local-engines/unified/knowledge/search';client=TestClient(app);headers={'Authorization':TOKEN}
-        with patch('backend_core.security.rbac.verify_authorization',verify),patch.dict(os.environ,{'HSAAI_UNIFIED_PILOT':'1','HSAAI_PULSE_RAG_PILOT':'1'}),patch.object(lr,'search_evidence',return_value={'status':'no_evidence'}) as search:
+        with patch('backend_core.security.sovereign_pilot.authenticate',verify),patch('backend_core.security.sovereign_pilot.authorize'),patch.dict(os.environ,{'HSAAI_UNIFIED_PILOT':'1','HSAAI_PULSE_RAG_PILOT':'1'}),patch.object(lr,'search_evidence',return_value={'status':'no_evidence'}) as search:
             self.assertEqual(client.post(endpoint,json={'query':'q'}).status_code,401)
             self.assertEqual(client.post(endpoint,json={'query':'q'},headers={'Authorization':'Bearer user'}).status_code,403)
             self.assertEqual(client.post(endpoint,json={'query':'q','tenant_id':'b'},headers=headers).status_code,422)

@@ -57,6 +57,7 @@ class TestDAG(unittest.TestCase):
 
 class TestOrchestration(unittest.TestCase):
     def setUp(self):
+        policy=patch('backend_core.security.sovereign_pilot.authorize'); policy.start(); self.addCleanup(policy.stop)
         self.engine=create_engine('sqlite://',connect_args={'check_same_thread':False},poolclass=StaticPool)
         for model in (Ledger,DepartmentAgent,AuditLog): model.__table__.create(self.engine)
         self.sessions=sessionmaker(bind=self.engine)
@@ -188,7 +189,7 @@ class TestOrchestration(unittest.TestCase):
             if token!='Bearer test': raise HTTPException(401,'Unauthenticated')
             return CLAIMS
         base='/v1/local-engines/unified/orchestration/'
-        with patch('backend_core.security.rbac.verify_authorization',verify):
+        with patch('backend_core.security.sovereign_pilot.authenticate',verify),patch('backend_core.security.sovereign_pilot.authorize'):
             client=TestClient(app);h={'Authorization':'Bearer test'}
             self.assertEqual(client.post(base+'prepare',json={'steps':[step('a')]}).status_code,401)
             self.assertEqual(client.post(base+'prepare',json={'steps':[step('a')],'tenant_id':'b'},headers=h).status_code,422)

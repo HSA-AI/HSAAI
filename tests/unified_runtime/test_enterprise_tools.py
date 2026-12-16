@@ -58,6 +58,7 @@ class TestOriginalTools(unittest.TestCase):
 
 class TestToolAuthorization(unittest.TestCase):
     def setUp(self):
+        policy=patch('backend_core.security.sovereign_pilot.authorize'); policy.start(); self.addCleanup(policy.stop)
         self.engine=create_engine('sqlite://',connect_args={'check_same_thread':False},poolclass=StaticPool)
         DepartmentAgent.__table__.create(self.engine); AuditLog.__table__.create(self.engine)
         self.sessions=sessionmaker(bind=self.engine)
@@ -121,7 +122,7 @@ class TestToolAuthorization(unittest.TestCase):
             if token=='Bearer admin': return CLAIMS
             if token=='Bearer user': return dict(CLAIMS,roles=['ai_user'])
             raise HTTPException(401,'unauthenticated')
-        with patch('backend_core.security.rbac.verify_authorization',verify):
+        with patch('backend_core.security.sovereign_pilot.authenticate',verify),patch('backend_core.security.sovereign_pilot.authorize'):
             client=TestClient(app); endpoint='/v1/local-engines/unified/tools'; data={'tool_id':KEY,'arguments':FIN}; admin={'Authorization':'Bearer admin'}
             self.assertEqual(client.get(endpoint).status_code,401)
             self.assertEqual(client.get(endpoint,headers=admin).status_code,200)

@@ -1,0 +1,56 @@
+name: HSAAI Sovereign Pilot Keycloak and OPA Live Validation
+on:
+  push:
+    branches: [feature/alpha7-sovereign-security]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  keycloak-opa-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install isolated dependencies
+        run: python -m pip install sqlalchemy==2.0.50 fastapi==0.128.2 pydantic==2.13.5 pydantic-settings==2.14.1 httpx==0.28.1 'PyJWT[crypto]==2.13.0'
+      - name: Start Keycloak with synthetic realm and decision-only OPA
+        run: |
+          set -euo pipefail
+          docker run -d --name hsaai-pilot-keycloak -p 127.0.0.1:8080:8080 -v "$PWD/tests/sovereign_security_live/realm.json:/opt/keycloak/data/import/realm.json:ro" quay.io/keycloak/keycloak:25.0.6 start-dev --import-realm
+          mkdir -p "$RUNNER_TEMP/hsaai-pilot-policies"
+          cp infrastructure/opa/unified_pilot/* "$RUNNER_TEMP/hsaai-pilot-policies/"
+          python -c 'import json, pathlib, os; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"hsaai-pilot-policies/controls.json"; d=json.loads(p.read_text()); d["pilot_controls"]["blocked_tools"]["hr.payroll_preview"]=True; p.write_text(json.dumps(d))'
+          docker run --rm -v "$PWD/infrastructure/opa/unified_pilot:/policies:ro" openpolicyagent/opa:0.68.0-static check --strict /policies
+          docker run -d --name hsaai-pilot-opa -p 127.0.0.1:8181:8181 -v "$RUNNER_TEMP/hsaai-pilot-policies:/policies:ro" openpolicyagent/opa:0.68.0-static run --server --addr=0.0.0.0:8181 --authorization=basic /policies
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8080/realms/hsaai-pilot-ci/.well-known/openid-configuration >/dev/null && break; sleep 3; done
+          curl -fsS http://127.0.0.1:8080/realms/hsaai-pilot-ci/.well-known/openid-configuration >/dev/null
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8181/health && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8181/health
+      - name: Test real tokens and policy decisions through the actual pilot router
+        env:
+          PYTHONPATH: services:packages:services/model_training/hsaai_local_engines
+          KEYCLOAK_URL: http://127.0.0.1:8080
+          KEYCLOAK_REALM: hsaai-pilot-ci
+          KEYCLOAK_ISSUER: http://127.0.0.1:8080/realms/hsaai-pilot-ci
+          KEYCLOAK_AUDIENCE: hsaai-api
+          HSAAI_PILOT_ALLOWED_CLIENTS: ci-client,ci-no-audience
+          HSAAI_PILOT_OPA_URL: http://127.0.0.1:8181
+          HSAAI_UNIFIED_PILOT: '1'
+          HSAAI_AGENT_TOOLS_PILOT: '1'
+          HSAAI_ORCHESTRATION_PILOT: '1'
+        run: |
+          export HSAAI_ORCHESTRATION_HMAC_KEY=$(python -c 'import secrets; print(secrets.token_hex(32))')
+          python tests/sovereign_security_live/check_live.py
+      - name: Print service startup logs on failure
+        if: failure()
+        run: |
+          docker logs --tail 80 hsaai-pilot-opa || true
+          docker logs --tail 80 hsaai-pilot-keycloak || true
+      - name: Remove isolated containers
+        if: always()
+        run: docker rm -f hsaai-pilot-opa hsaai-pilot-keycloak || true

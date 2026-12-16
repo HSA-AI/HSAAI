@@ -45,10 +45,12 @@ def _scope_query(db, plan_id, scope):
                                  Ledger.tenant_id==tenant,Ledger.workspace_id==workspace)
 
 
-def _authorize(db, scope, claims, ordered):
+def _authorize(db, scope, claims, ordered, action):
     _,tenant,workspace=scope
     if not {TOOLS[s['tool_id']].agent for s in ordered} <= et.allowed_agents(db,claims,tenant,workspace):
         raise et.ToolDenied('Agent not available')
+    for item in ordered:
+        et.enforce_policy(claims, action, item['tool_id'])
 
 
 def _audit(db, scope, plan_id, status):
@@ -92,7 +94,7 @@ def prepare(steps, claims):
     actor,tenant,workspace=scope
     try:
         with et.SessionLocal() as db:
-            _authorize(db,scope,claims,ordered)
+            _authorize(db,scope,claims,ordered,'orchestration.prepare')
             db.add(Ledger(plan_id=plan_id,tenant_id=tenant,workspace_id=workspace,actor=actor,
                           fingerprint=fingerprint,expires_at=expiry,status='awaiting_confirmation',
                           step_count=len(ordered),completed_count=0))
@@ -116,7 +118,7 @@ def _claim(plan_id,scope,ordered,claims):
                 raise PlanConflict('Plan expired or already consumed')
             if not hmac.compare_digest(row.fingerprint,fingerprint):
                 raise PlanConflict('Reviewed plan differs')
-            _authorize(db,scope,claims,ordered)
+            _authorize(db,scope,claims,ordered,'orchestration.execute')
             # Compare-and-set committed before any computation; concurrent/replayed calls cannot win twice.
             changed=query.filter(Ledger.status=='awaiting_confirmation',Ledger.fingerprint==fingerprint,
                                  Ledger.expires_at>int(time.time())).update(
@@ -130,7 +132,7 @@ def _claim(plan_id,scope,ordered,claims):
 def _finish(plan_id,scope,status,count,*,claims=None,ordered=None):
     try:
         with et.SessionLocal() as db:
-            if claims is not None: _authorize(db,scope,claims,ordered)
+            if claims is not None: _authorize(db,scope,claims,ordered,'orchestration.execute')
             changed=_scope_query(db,plan_id,scope).filter(Ledger.status=='running').update(
                 {Ledger.status:status,Ledger.completed_count:count,Ledger.updated_at:func.now()},synchronize_session=False)
             if changed!=1: raise et.ToolUnavailable('Plan state unavailable')
@@ -146,7 +148,10 @@ def execute(plan_id,steps,confirmed,claims):
     _claim(plan_id,scope,ordered,claims)
     try:
         # Each tool retains its own pre/post authorization and audit checks.
-        results,count=execute_steps(ordered,lambda tool,args: et.execute_preview(tool,args,claims))
+        def invoke(tool,args):
+            et.enforce_policy(claims,'orchestration.execute',tool)
+            return et.execute_preview(tool,args,claims)
+        results,count=execute_steps(ordered,invoke)
         status='completed' if count==len(ordered) else 'partial' if count else 'failed'
         _finish(plan_id,scope,status,count,claims=claims,ordered=ordered)
     except (et.ToolDenied,et.ToolUnavailable):

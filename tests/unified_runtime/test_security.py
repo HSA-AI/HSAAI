@@ -57,7 +57,7 @@ class TestSecurity(unittest.TestCase):
         async def verify(token):
             if token!='Bearer test': raise HTTPException(401,'test unauthenticated')
             return CLAIMS
-        with patch('backend_core.security.rbac.verify_authorization',verify),patch.dict(os.environ,{'HSAAI_UNIFIED_PILOT':'1'}),patch.object(lr,'SessionLocal') as session:
+        with patch('backend_core.security.sovereign_pilot.authenticate',verify),patch('backend_core.security.sovereign_pilot.authorize'),patch.dict(os.environ,{'HSAAI_UNIFIED_PILOT':'1'}),patch.object(lr,'SessionLocal') as session:
             # Real database scope behavior tested separately; endpoint uses existing catalog service.
             session.return_value.__enter__.return_value=None
             client=TestClient(app); endpoint='/v1/local-engines/unified/plan'; payload={'message':'تحليل الميزانية ومراجعة عقد'}

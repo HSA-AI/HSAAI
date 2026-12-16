@@ -9,10 +9,20 @@ from backend_core.department_agents.service import list_agents, user_can_use_age
 from common.security.request_policy import verified_scope
 from unified_runtime.runtime import Runtime, RuntimeUnavailable
 from unified_runtime.tools import validate_tool, describe_tools
+from backend_core.security import sovereign_pilot as policy
 
 
 class ToolDenied(RuntimeError): pass
 class ToolUnavailable(RuntimeError): pass
+
+
+def enforce_policy(claims, action, tool_id=None):
+    try:
+        policy.authorize(claims, action, tool_id=tool_id)
+    except policy.PolicyDenied:
+        raise ToolDenied("Policy denied") from None
+    except policy.PolicyUnavailable:
+        raise ToolUnavailable("Policy unavailable") from None
 
 
 def identity(claims):
@@ -60,6 +70,7 @@ def execute_preview(tool_id, arguments, claims):
         with SessionLocal() as db:
             if tool.agent not in allowed_agents(db,claims,tenant,workspace):
                 raise ToolDenied('Agent not available')
+        enforce_policy(claims, 'tools.preview', tool_id)
         try:
             result=Runtime(os.getenv('HSAAI_UNIFIED_BUNDLE','')).invoke_tool(tool_id,clean)
         except (RuntimeUnavailable,OSError,ValueError) as exc:
@@ -73,6 +84,11 @@ def execute_preview(tool_id, arguments, claims):
             if tool.agent not in allowed_agents(db,claims,tenant,workspace):
                 audit(db,actor,tenant,workspace,tool_id,'scope_changed')
                 raise ToolDenied('Agent not available')
+            try:
+                enforce_policy(claims, 'tools.preview', tool_id)
+            except (ToolDenied, ToolUnavailable):
+                audit(db,actor,tenant,workspace,tool_id,'policy_changed')
+                raise
             audit(db,actor,tenant,workspace,tool_id,'completed')
         return {'mode':'read_only_tool_pilot','tool_id':tool_id,'agent':tool.agent,
                 'result':result,'computation_completed':True,'business_action_executed':False,

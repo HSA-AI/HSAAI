@@ -2,20 +2,18 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Header
 from pydantic import BaseModel, Field
 from backend_core.security.rbac import require_permission
+from backend_core.security import sovereign_pilot as policy
 from backend_core.local_engines import dialogue, intent
 
 router = APIRouter(
     prefix="/v1/local-engines",
     tags=["HSAAI Engines"],
-    dependencies=[
-        Depends(require_permission("chat:write"))
-    ]
 )
 
 class EngineRequest(BaseModel):
     message: str = Field(min_length=1, max_length=300)
 
-@router.post("/{engine_id}")
+@router.post("/{engine_id}", dependencies=[Depends(require_permission("chat:write"))])
 def infer(
     engine_id: Literal["hsaai_dialogue", "hsaai_intent"],
     payload: EngineRequest
@@ -53,11 +51,12 @@ from unified_runtime.runtime import Runtime, RuntimeUnavailable
 _pilot_slots = BoundedSemaphore(1)
 
 class UnifiedPlanRequest(BaseModel):
+    model_config = {"extra": "forbid"}
     message: str = Field(min_length=1, max_length=2000)
     synthetic_demo: bool = False
 
 @router.post("/unified/plan")
-def unified_plan(payload: UnifiedPlanRequest, claims: dict = Depends(require_permission("agents:admin"))):
+def unified_plan(payload: UnifiedPlanRequest, claims: dict = Depends(policy.require_pilot("plan"))):
     if os.getenv("HSAAI_UNIFIED_PILOT", "0") != "1":
         raise HTTPException(503, "Unified pilot disabled")
     if "hsaai_admin" not in (claims.get("roles") or []):
@@ -73,7 +72,9 @@ def unified_plan(payload: UnifiedPlanRequest, claims: dict = Depends(require_per
             allowed = {a.key for a in list_agents(db, tenant, workspace) if user_can_use_agent(claims, a)}
         from unified_runtime.registry import CATALOG_KEYS
         allowed.intersection_update(CATALOG_KEYS.values())
-        return Runtime(os.getenv("HSAAI_UNIFIED_BUNDLE", "")).plan(payload.message, allowed_agents=allowed, demo=payload.synthetic_demo)
+        result = Runtime(os.getenv("HSAAI_UNIFIED_BUNDLE", "")).plan(payload.message, allowed_agents=allowed, demo=payload.synthetic_demo)
+        policy.check_http(claims, "plan")
+        return result
     except (RuntimeUnavailable, OSError):
         raise HTTPException(503, "Unified neural inference unavailable") from None
     except ValueError:
@@ -92,13 +93,13 @@ class PulseSearchRequest(BaseModel):
 
 @router.post('/unified/knowledge/search')
 def pulse_search(payload: PulseSearchRequest, authorization: str | None = Header(default=None),
-                 claims: dict = Depends(require_permission('knowledge:read'))):
+                 claims: dict = Depends(policy.require_pilot('knowledge.search'))):
     return _pulse_search(payload, authorization, claims, graph=False)
 
 
-@router.post('/unified/knowledge/graph/search', dependencies=[Depends(require_permission('knowledge:read'))])
+@router.post('/unified/knowledge/graph/search')
 def pulse_graph_search(payload: PulseSearchRequest, authorization: str | None = Header(default=None),
-                       claims: dict = Depends(require_permission('graph:read'))):
+                       claims: dict = Depends(policy.require_pilot('knowledge.graph.search'))):
     # The graph pilot requires both graph and knowledge permissions. Admin is still mandatory.
     return _pulse_search(payload, authorization, claims, graph=True)
 
@@ -119,8 +120,10 @@ def _pulse_search(payload, authorization, claims, *, graph):
     if not _pilot_slots.acquire(blocking=False):
         raise HTTPException(429, 'Unified pilot busy')
     try:
-        return search_evidence(payload.query, payload.top_k, claims, authorization,
+        result = search_evidence(payload.query, payload.top_k, claims, authorization,
                                Runtime(os.getenv('HSAAI_UNIFIED_BUNDLE', '')), **({'graph': True} if graph else {}))
+        policy.check_http(claims, 'knowledge.graph.search' if graph else 'knowledge.search')
+        return result
     except (RuntimeUnavailable, EvidenceUnavailable, OSError):
         raise HTTPException(503, 'Pulse evidence unavailable') from None
     except ValueError:
@@ -137,16 +140,18 @@ class ToolPreviewRequest(BaseModel):
     arguments: dict[str, str | int] = Field(max_length=8)
 
 @router.get('/unified/tools')
-def tool_catalog(claims: dict = Depends(require_permission('agents:execute'))):
+def tool_catalog(claims: dict = Depends(policy.require_pilot('tools.catalog'))):
     try:
-        return enterprise_tools.catalog(claims)
+        result = enterprise_tools.catalog(claims)
+        policy.check_http(claims, 'tools.catalog')
+        return result
     except enterprise_tools.ToolDenied:
         raise HTTPException(403,'Tool access denied') from None
     except enterprise_tools.ToolUnavailable:
         raise HTTPException(503,'Tool catalog unavailable') from None
 
 @router.post('/unified/tools/preview')
-def tool_preview(payload: ToolPreviewRequest, claims: dict = Depends(require_permission('agents:execute'))):
+def tool_preview(payload: ToolPreviewRequest, claims: dict = Depends(policy.require_pilot('tools.preview'))):
     if not _pilot_slots.acquire(blocking=False):
         raise HTTPException(429,'Unified pilot busy')
     try:
@@ -195,13 +200,15 @@ def _orchestration_call(fn,*args):
         raise HTTPException(422,'Invalid plan') from None
 
 
-@router.post('/unified/orchestration/prepare',dependencies=[Depends(require_permission('agents:execute'))])
-def advisory_prepare(payload: AdvisoryPlanRequest,claims: dict=Depends(require_permission('workflows:execute'))):
-    return _orchestration_call(orchestration.prepare,[s.model_dump() for s in payload.steps],claims)
+@router.post('/unified/orchestration/prepare')
+def advisory_prepare(payload: AdvisoryPlanRequest,claims: dict=Depends(policy.require_pilot('orchestration.prepare'))):
+    result = _orchestration_call(orchestration.prepare,[s.model_dump() for s in payload.steps],claims)
+    policy.check_http(claims, 'orchestration.prepare')
+    return result
 
 
-@router.post('/unified/orchestration/execute',dependencies=[Depends(require_permission('agents:execute'))])
-def advisory_execute(payload: AdvisoryExecuteRequest,claims: dict=Depends(require_permission('workflows:execute'))):
+@router.post('/unified/orchestration/execute')
+def advisory_execute(payload: AdvisoryExecuteRequest,claims: dict=Depends(policy.require_pilot('orchestration.execute'))):
     if not _pilot_slots.acquire(blocking=False):
         raise HTTPException(429,'Unified pilot busy')
     try:
@@ -210,20 +217,24 @@ def advisory_execute(payload: AdvisoryExecuteRequest,claims: dict=Depends(requir
         _pilot_slots.release()
 
 
-@router.get('/unified/orchestration/status/{plan_id}',dependencies=[Depends(require_permission('agents:execute'))])
-def advisory_status(plan_id: str,claims: dict=Depends(require_permission('workflows:execute'))):
-    return _orchestration_call(orchestration.status,plan_id,claims)
+@router.get('/unified/orchestration/status/{plan_id}')
+def advisory_status(plan_id: str,claims: dict=Depends(policy.require_pilot('orchestration.status'))):
+    result = _orchestration_call(orchestration.status,plan_id,claims)
+    policy.check_http(claims, 'orchestration.status')
+    return result
 
 
 class AdvisorySuggestRequest(BaseModel):
     model_config = ConfigDict(extra='forbid',strict=True)
     message: str = Field(min_length=1,max_length=2000)
 
-@router.post('/unified/orchestration/suggest',dependencies=[Depends(require_permission('agents:execute'))])
-def advisory_suggest(payload: AdvisorySuggestRequest,claims: dict=Depends(require_permission('workflows:execute'))):
+@router.post('/unified/orchestration/suggest')
+def advisory_suggest(payload: AdvisorySuggestRequest,claims: dict=Depends(policy.require_pilot('orchestration.suggest'))):
     if not _pilot_slots.acquire(blocking=False):
         raise HTTPException(429,'Unified pilot busy')
     try:
-        return _orchestration_call(orchestration.suggest,payload.message,claims)
+        result = _orchestration_call(orchestration.suggest,payload.message,claims)
+        policy.check_http(claims, 'orchestration.suggest')
+        return result
     finally:
         _pilot_slots.release()
