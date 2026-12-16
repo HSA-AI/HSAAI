@@ -1,0 +1,76 @@
+name: HSAAI V6 Security Remediation
+
+on:
+  push:
+    branches:
+      - update/identity-ai-engines
+    paths:
+      - '.github/workflows/hsaai-v6-security.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  remediation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: apps/web
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Safe dependency remediation
+        run: |
+          npm audit fix --omit=dev \
+            --package-lock-only \
+            --ignore-scripts || true
+
+      - name: Remaining security issues
+        run: |
+          npm audit --omit=dev --json \
+            > audit-after.json || true
+
+          node -e '
+          const a = require("./audit-after.json");
+          console.log(a.metadata);
+          for (const [name,v] of Object.entries(a.vulnerabilities || {}))
+            console.log(name, v.severity, v.fixAvailable);
+          '
+
+      - name: Generate patch
+        run: |
+          git diff -- package.json package-lock.json \
+            > security-v6.patch
+
+      - name: Upload security evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: HSAAI-V6-Security-Remediation
+          path: |
+            apps/web/security-v6.patch
+            apps/web/audit-after.json
+            apps/web/package.json
+            apps/web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript validation
+        run: npx --no-install tsc --noEmit
+
+      - name: Production build
+        run: npm run build
+
+      - name: Security acceptance
+        run: npm audit --omit=dev --audit-level=high
+
