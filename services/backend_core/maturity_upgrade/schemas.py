@@ -2,7 +2,7 @@ from __future__ import annotations
 from pydantic import BaseModel, Field
 from typing import Any, Literal
 
-AgentKey = Literal["supervisor", "hr", "finance", "it", "legal", "executive"]
+AgentKey = Literal["supervisor", "hr", "finance", "it", "legal", "executive", "procurement", "operations", "knowledge"]
 WorkflowTemplateKey = Literal["purchase_request", "document_review", "leave_request", "support_ticket"]
 
 class AgentRouteRequest(BaseModel):

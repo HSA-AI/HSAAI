@@ -72,13 +72,15 @@ def _agent_from_model(model: DepartmentAgent) -> ResolvedAgent:
 
 def list_agents(db: Session | None = None, tenant_id: str = "default", workspace_id: str = "default") -> list[ResolvedAgent]:
     agents: list[ResolvedAgent] = []
+    configured_keys: set[str] = set()
     if db is not None:
         rows = db.query(DepartmentAgent).filter(
             DepartmentAgent.tenant_id == tenant_id,
             DepartmentAgent.workspace_id == workspace_id,
         ).order_by(DepartmentAgent.priority.asc()).all()
+        configured_keys.update(row.key for row in rows)
         agents.extend([_agent_from_model(row) for row in rows if row.enabled])
-    existing = {a.key for a in agents}
+    existing = {a.key for a in agents} | configured_keys
     for item in DEFAULT_DEPARTMENT_AGENTS:
         if item["key"] not in existing:
             agents.append(_agent_from_default(item))

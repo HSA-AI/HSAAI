@@ -42,8 +42,9 @@ def route_agent(payload: AgentRouteRequest, claims: dict = Depends(get_current_c
     db = SessionLocal(); tenant, workspace = _scope(claims)
     try:
         payload.tenant_id = tenant; payload.workspace_id = workspace
-        payload.roles = payload.roles or claims.get("roles", [])
-        payload.user_id = payload.user_id or claims.get("sub", "system")
+        payload.roles = list(claims.get("roles") or [])
+        payload.user_id = claims.get("sub") or "system"
+        payload.department = claims.get("department") or claims.get("workspace_id")
         return agent_orchestrator.route(db, payload)
     finally:
         db.close()

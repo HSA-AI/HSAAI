@@ -88,7 +88,7 @@ def create_agent(payload: DepartmentAgentCreate, db: Session = Depends(get_db), 
 
 @router.patch("/{agent_id}", dependencies=[Depends(require_permission("agents:admin"))])
 def update_agent(agent_id: int, payload: DepartmentAgentUpdate, db: Session = Depends(get_db), claims: dict = Depends(get_current_claims)):
-    row = db.query(DepartmentAgent).filter(DepartmentAgent.id == agent_id).first()
+    row = db.query(DepartmentAgent).filter(DepartmentAgent.id == agent_id, DepartmentAgent.tenant_id == claims.get("tenant_id", "default"), DepartmentAgent.workspace_id == claims.get("workspace_id", "default")).first()
     if not row:
         raise HTTPException(status_code=404, detail="Agent not found")
     updates = payload.model_dump(exclude_unset=True)
@@ -105,8 +105,8 @@ def update_agent(agent_id: int, payload: DepartmentAgentUpdate, db: Session = De
     return _out(row)
 
 @router.delete("/{agent_id}", dependencies=[Depends(require_permission("agents:admin"))])
-def delete_agent(agent_id: int, db: Session = Depends(get_db)):
-    row = db.query(DepartmentAgent).filter(DepartmentAgent.id == agent_id).first()
+def delete_agent(agent_id: int, db: Session = Depends(get_db), claims: dict = Depends(get_current_claims)):
+    row = db.query(DepartmentAgent).filter(DepartmentAgent.id == agent_id, DepartmentAgent.tenant_id == claims.get("tenant_id", "default"), DepartmentAgent.workspace_id == claims.get("workspace_id", "default")).first()
     if not row:
         raise HTTPException(status_code=404, detail="Agent not found")
     db.delete(row)
@@ -116,11 +116,8 @@ def delete_agent(agent_id: int, db: Session = Depends(get_db)):
 @router.post("/route", dependencies=[Depends(require_permission("agents:read"))])
 def route_message(payload: AgentRouteRequest, db: Session = Depends(get_db), claims: dict = Depends(get_current_claims)):
     merged_claims = dict(claims)
-    if payload.user_roles:
-        merged_claims["roles"] = payload.user_roles
-    if payload.department:
-        merged_claims["department"] = payload.department
-    agent = resolve_department_agent(payload.message, merged_claims, db, tenant_id=payload.tenant_id or claims.get("tenant_id", "default"), workspace_id=payload.workspace_id or claims.get("workspace_id", "default"))
+    # Client-supplied roles, department and scope are never authoritative.
+    agent = resolve_department_agent(payload.message, merged_claims, db, tenant_id=claims.get("tenant_id", "default"), workspace_id=claims.get("workspace_id", "default"))
     return {
         "matched": agent.key != "general" and not agent.reason.startswith("blocked"),
         "agent_key": agent.key,

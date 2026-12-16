@@ -24,6 +24,13 @@ AGENTS: dict[str, AgentProfile] = {
     "executive": AgentProfile("executive", "Executive Agent", "Executive", ["hsaai_admin", "department_manager", "auditor"], ["sap_s4hana", "powerbi", "data_warehouse"], ["executive summaries", "kpis", "performance"], ["تقرير تنفيذي", "مؤشرات", "أداء", "إيرادات", "ملخص"]),
 }
 
+# Extend the existing supervisor registry using the canonical department catalog.
+# No new external connector permissions are granted by these profiles.
+from backend_core.department_agents.catalog import DEFAULT_DEPARTMENT_AGENTS
+for item in DEFAULT_DEPARTMENT_AGENTS:
+    if item['key'] not in AGENTS:
+        AGENTS[item['key']] = AgentProfile(item['key'], item['name'], item['department'], item['allowed_roles'], [], item['knowledge_scopes'], item['keywords'])
+
 SUPERVISOR_POLICY = {
     "name": "Supervisor Agent",
     "routing_strategy": "keyword_score + department_hint + role_guard",
@@ -41,7 +48,7 @@ class AdvancedAgentOrchestrator:
             scores[key] = score
         selected = max(scores, key=lambda k: scores[k]) if max(scores.values() or [0]) > 0 else "it"
         profile = AGENTS[selected]
-        allowed = "hsaai_admin" in payload.roles or bool(set(payload.roles).intersection(profile.roles_required)) or not payload.roles
+        allowed = "hsaai_admin" in payload.roles or bool(set(payload.roles).intersection(profile.roles_required))
         decision = f"Supervisor selected {profile.name} using scores={scores}."
         plan = [
             "تحليل نية المستخدم وسياق القسم",

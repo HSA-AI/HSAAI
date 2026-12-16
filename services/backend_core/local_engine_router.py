@@ -40,3 +40,43 @@ def infer(
         "engine_id": engine_id,
         "result": result
     }
+
+
+# Separate opt-in research endpoint: existing model IDs and response contracts are unchanged.
+import os
+from threading import BoundedSemaphore
+from backend_core.db.database import SessionLocal
+from backend_core.department_agents.service import list_agents, user_can_use_agent
+from common.security.request_policy import verified_scope
+from unified_runtime.runtime import Runtime, RuntimeUnavailable
+
+_pilot_slots = BoundedSemaphore(1)
+
+class UnifiedPlanRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+    synthetic_demo: bool = False
+
+@router.post("/unified/plan")
+def unified_plan(payload: UnifiedPlanRequest, claims: dict = Depends(require_permission("agents:admin"))):
+    if os.getenv("HSAAI_UNIFIED_PILOT", "0") != "1":
+        raise HTTPException(503, "Unified pilot disabled")
+    if "hsaai_admin" not in (claims.get("roles") or []):
+        raise HTTPException(403, "Pilot restricted to platform administrators")
+    try:
+        tenant, workspace = verified_scope(claims)
+    except ValueError:
+        raise HTTPException(403, "Verified scope required") from None
+    if not _pilot_slots.acquire(blocking=False):
+        raise HTTPException(429, "Unified pilot busy")
+    try:
+        with SessionLocal() as db:
+            allowed = {a.key for a in list_agents(db, tenant, workspace) if user_can_use_agent(claims, a)}
+        from unified_runtime.registry import CATALOG_KEYS
+        allowed.intersection_update(CATALOG_KEYS.values())
+        return Runtime(os.getenv("HSAAI_UNIFIED_BUNDLE", "")).plan(payload.message, allowed_agents=allowed, demo=payload.synthetic_demo)
+    except (RuntimeUnavailable, OSError):
+        raise HTTPException(503, "Unified neural inference unavailable") from None
+    except ValueError:
+        raise HTTPException(422, "Invalid pilot request") from None
+    finally:
+        _pilot_slots.release()
