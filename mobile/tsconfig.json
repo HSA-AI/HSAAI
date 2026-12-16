@@ -22,7 +22,8 @@
       "@store/*": ["./src/store/*"],
       "@db/*": ["./src/db/*"],
       "@theme/*": ["./src/theme/*"],
-      "@utils/*": ["./src/utils/*"]
+      "@utils/*": ["./src/utils/*"],
+      "@security/*": ["./src/security/*"]
     }
   },
   "include": ["src/**/*", "index.ts"],

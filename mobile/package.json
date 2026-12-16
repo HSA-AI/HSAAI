@@ -36,7 +36,12 @@
     "react-native-sqlite-storage": "^6.0.1",
     "react-native-vector-icons": "^10.1.0",
     "react-query": "^3.39.3",
-    "zustand": "^4.5.2"
+    "zustand": "^4.5.2",
+    "expo-crypto": "~13.0.2",
+    "expo-document-picker": "~12.0.2",
+    "expo-image-picker": "~15.0.7",
+    "expo-speech": "~12.0.2",
+    "@noble/hashes": "1.8.0"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

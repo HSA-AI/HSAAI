@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { HSAHeader, ChatBubble } from '@components/index';
+import type { ChatMessage } from '@api/chat';
 import { useChatStore } from '@store/chatStore';
 import { colors } from '@theme/colors';
 import { typography } from '@theme/typography';
@@ -37,7 +38,7 @@ export function ChatScreen() {
   } = useChatStore();
 
   const [input, setInput] = useState('');
-  const flatListRef = useRef<FlatList>(null);
+  const flatListRef = useRef<FlatList<ChatMessage>>(null);
 
   useEffect(() => {
     loadConversations();
@@ -67,7 +68,7 @@ export function ChatScreen() {
     await sendMessage(prompt);
   };
 
-  const renderMessage = ({ item }) => (
+  const renderMessage = ({ item }: { item: ChatMessage }) => (
     <ChatBubble
       role={item.role}
       content={item.content}

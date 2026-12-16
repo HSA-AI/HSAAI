@@ -25,6 +25,13 @@ const PRIORITY_COLORS = {
   high: COLORS.danger, critical: COLORS.danger,
 };
 
+function priorityColor(priority: unknown): string {
+  switch (priority) {
+    case 'low': case 'medium': case 'high': case 'critical': return PRIORITY_COLORS[priority];
+    default: return COLORS.textMuted;
+  }
+}
+
 export default function TaskCenterScreen() {
   const { t } = useTranslation();
   const [tasks, setTasks] = useState<any[]>([]);
@@ -55,7 +62,7 @@ export default function TaskCenterScreen() {
   const renderTask = ({ item }: { item: any }) => (
     <TouchableOpacity style={styles.taskCard} onPress={() => {/* navigate to detail */}}>
       <View style={styles.taskHeader}>
-        <View style={[styles.priorityBadge, { backgroundColor: PRIORITY_COLORS[item.priority] || COLORS.textMuted }]}>
+        <View style={[styles.priorityBadge, { backgroundColor: priorityColor(item.priority) }]}>
           <Text style={styles.priorityText}>{t(`priority.${item.priority}`)}</Text>
         </View>
         <Text style={styles.taskType}>{t(`taskType.${item.type}`)}</Text>

@@ -11,6 +11,7 @@ interface HSAInputProps {
   placeholder?: string;
   secureTextEntry?: boolean;
   error?: string;
+  autoCorrect?: boolean;
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
   keyboardType?: 'default' | 'email-address' | 'numeric' | 'phone-pad';
   multiline?: boolean;
@@ -24,6 +25,7 @@ export function HSAInput({
   placeholder,
   secureTextEntry = false,
   error,
+  autoCorrect,
   autoCapitalize = 'none',
   keyboardType = 'default',
   multiline = false,
@@ -36,7 +38,7 @@ export function HSAInput({
         style={[
           styles.input,
           multiline && styles.multiline,
-          error && styles.inputError,
+          Boolean(error) && styles.inputError,
         ]}
         value={value}
         onChangeText={onChangeText}
@@ -44,6 +46,7 @@ export function HSAInput({
         placeholderTextColor={colors.textLight}
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
+        autoCorrect={autoCorrect}
         keyboardType={keyboardType}
         multiline={multiline}
         numberOfLines={numberOfLines}

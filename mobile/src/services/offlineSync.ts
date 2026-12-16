@@ -8,6 +8,7 @@ import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // FIX F-05: client is a default export — was using named import causing TS2305.
 import client from '../api/client';
+import { useSettingsStore } from '../store/settingsStore';
 
 const PENDING_OPS_KEY = '@hsaai/pending_ops';
 const LAST_SYNC_KEY = '@hsaai/last_sync';
@@ -30,11 +31,11 @@ class OfflineSyncService {
     // Subscribe to network state changes
     this.unsubscribe = NetInfo.addEventListener(state => {
       if (state.isConnected && state.isInternetReachable) {
-        this.sync();
+        this.sync(true);
       }
     });
     // Initial sync attempt
-    setTimeout(() => this.sync(), 2000);
+    setTimeout(() => this.sync(true), 2000);
   }
 
   stop() {
@@ -75,10 +76,11 @@ class OfflineSyncService {
     return pending.length;
   }
 
-  async sync() {
+  async sync(automatic = false) {
     if (this.isSyncing) return;
     const netState = await NetInfo.fetch();
-    if (!netState.isConnected) return;
+    const { autoSync, wifiOnly } = useSettingsStore.getState();
+    if (this.isSyncing || (automatic && !autoSync) || !netState.isConnected || (wifiOnly && netState.type !== 'wifi')) return;
 
     this.isSyncing = true;
     this.notify({ pending: await this.getPendingCount(), syncing: true });

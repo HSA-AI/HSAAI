@@ -1,0 +1,39 @@
+name: HSAAI Mobile Type Repair Validation
+on:
+  push:
+    branches: ['feature/alpha7-workspace']
+    paths: ['.github/workflows/mobile-type-repair.yml']
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: git diff --exit-code -- package.json && git diff --check -- package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lockfile
+          path: mobile/package-lock.json
+          retention-days: 3
+      - name: Check translation key parity
+        run: |
+          node - <<'JS'
+          const assert = require('node:assert/strict');
+          const en = require('./src/i18n/locales/en.json');
+          const ar = require('./src/i18n/locales/ar.json');
+          function keys(o, p='') { return Object.entries(o).flatMap(([k,v])=>typeof v==='object' ? keys(v,p+k+'.') : [p+k]).sort(); }
+          assert.deepEqual(keys(ar), keys(en));
+          console.log('Translation key parity:', keys(ar).length);
+          JS
+      - run: npm run type-check

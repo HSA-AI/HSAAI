@@ -16,6 +16,7 @@ module.exports = function (api) {
             '@db': './src/db',
             '@theme': './src/theme',
             '@utils': './src/utils',
+            '@security': './src/security',
           },
         },
       ],

@@ -52,25 +52,25 @@ export default function ProfileScreen({ navigation }: any) {
           <Ionicons name="person" size={48} color={COLORS.primary} />
         </View>
         <View style={styles.userInfo}>
-          <Text style={styles.userName}>{user?.name || t('profile.guest')}</Text>
+          <Text style={styles.userName}>{user?.displayName || user?.username || t('profile.guest')}</Text>
           <Text style={styles.userEmail}>{user?.email || ''}</Text>
           <View style={styles.roleBadge}>
-            <Text style={styles.roleText}>{user?.role || 'employee'}</Text>
+            <Text style={styles.roleText}>{user?.roles.join(', ') || '—'}</Text>
           </View>
         </View>
       </View>
 
       <View style={styles.statsRow}>
         <View style={styles.statItem}>
-          <Text style={styles.statValue}>{user?.stats?.tasksCompleted || 0}</Text>
+          <Text style={styles.statValue}>{'—'}</Text>
           <Text style={styles.statLabel}>{t('profile.tasksCompleted')}</Text>
         </View>
         <View style={styles.statItem}>
-          <Text style={styles.statValue}>{user?.stats?.agentsRun || 0}</Text>
+          <Text style={styles.statValue}>{'—'}</Text>
           <Text style={styles.statLabel}>{t('profile.agentsRun')}</Text>
         </View>
         <View style={styles.statItem}>
-          <Text style={styles.statValue}>{user?.stats?.documents || 0}</Text>
+          <Text style={styles.statValue}>{'—'}</Text>
           <Text style={styles.statLabel}>{t('profile.documents')}</Text>
         </View>
       </View>

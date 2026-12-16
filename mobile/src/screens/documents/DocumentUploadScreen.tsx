@@ -7,7 +7,7 @@
 import React, { useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, ActivityIndicator,
-  Alert, ProgressViewIOS, ProgressBarAndroid, Platform,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
@@ -61,7 +61,7 @@ export default function DocumentUploadScreen() {
   const pickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      multiple: true,
+      allowsMultipleSelection: true,
       quality: 0.8,
     });
     if (!result.canceled && result.assets) {
@@ -135,11 +135,10 @@ export default function DocumentUploadScreen() {
       {uploading && (
         <View style={styles.progressContainer}>
           <Text style={styles.progressText}>{t('documents.uploading')} {progress}%</Text>
-          {Platform.OS === 'ios' ? (
-            <ProgressViewIOS progress={progress / 100} />
-          ) : (
-            <ProgressBarAndroid progress={progress / 100} styleAttr="Horizontal" />
-          )}
+          <View style={styles.progressTrack} accessibilityRole="progressbar"
+            accessibilityValue={{ min: 0, max: 100, now: Math.max(0, Math.min(100, progress)) }}>
+            <View style={[styles.progressFill, { width: `${Math.max(0, Math.min(100, progress))}%` }]} />
+          </View>
         </View>
       )}
 
@@ -175,6 +174,8 @@ const styles = StyleSheet.create({
   },
   buttonLabel: { color: COLORS.text, marginTop: 8, fontSize: 12, textAlign: 'center' },
   progressContainer: { marginBottom: 20 },
+  progressTrack: { height: 6, backgroundColor: COLORS.surface, borderRadius: 3, overflow: 'hidden' },
+  progressFill: { height: 6, backgroundColor: COLORS.primary },
   progressText: { color: COLORS.text, marginBottom: 8 },
   historyContainer: { flex: 1 },
   historyTitle: { color: COLORS.textMuted, fontSize: 14, marginBottom: 12 },

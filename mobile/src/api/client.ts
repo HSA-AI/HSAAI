@@ -22,8 +22,8 @@
  *   # Or (lighter weight — patches fetch/XHR; not as battle-tested):
  *   npm install axios-certificate-pinner
  *
- *   # For HMAC (RN ships crypto via node-forge shim or `expo-crypto`):
- *   npx expo install expo-crypto
+ *   # For secure randomness and HMAC:
+ *   npx expo install expo-crypto; npm install @noble/hashes@1.8.0
  *
  * The code below is structured so it compiles even if `react-native-ssl-pinning`
  * is not yet installed — it will fall back to the existing axios instance and
@@ -38,6 +38,10 @@ import axios, {
 import { getAuthToken, refreshAuthToken, clearAuth } from '@api/auth';
 import { colors } from '@theme/colors';
 import * as SecureStore from 'expo-secure-store';
+import * as ExpoCrypto from 'expo-crypto';
+import { hmac } from '@noble/hashes/hmac';
+import { sha256 } from '@noble/hashes/sha256';
+import { utf8ToBytes } from '@noble/hashes/utils';
 import { Platform } from 'react-native';
 
 // FIX F-08: Use build-time env var with HTTPS production default.
@@ -104,12 +108,7 @@ export async function ensureHmacKey(): Promise<string> {
   if (existing) return existing;
   // Generate a 32-byte random key, base64-encode it, store in SecureStore.
   // SecureStore on Android is backed by the Keystore with AES-256-GCM.
-  const bytes = new Uint8Array(32);
-  if (typeof globalThis.crypto !== 'undefined' && globalThis.crypto.getRandomValues) {
-    globalThis.crypto.getRandomValues(bytes);
-  } else {
-    for (let i = 0; i < 32; i++) bytes[i] = Math.floor(Math.random() * 256);
-  }
+  const bytes = await ExpoCrypto.getRandomBytesAsync(32);
   let binary = '';
   for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
   const key = btoa(binary);
@@ -137,110 +136,25 @@ function rememberNonce(nonce: string): boolean {
   return true;
 }
 
-function generateNonce(): string {
-  const bytes = new Uint8Array(16);
-  if (typeof globalThis.crypto !== 'undefined' && globalThis.crypto.getRandomValues) {
-    globalThis.crypto.getRandomValues(bytes);
-  } else {
-    for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
-  }
-  // Hex encode
-  return Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+async function generateNonce(): Promise<string> {
+  return bytesToHex(await ExpoCrypto.getRandomBytesAsync(16));
 }
 
-// ── 4. Tiny crypto helpers (HMAC-SHA256, SHA-256) ─────────────────────────
-//
-// We avoid pulling in `node-forge` or `crypto-browserify` to keep the
-// bundle small. expo-crypto provides async `digest` and a polyfill for
-// WebCrypto's `subtle.importKey` + `sign('HMAC', ...)`.
-//
-// If expo-crypto is not yet installed, we fall back to a *polyfill* using
-// a pure-JS SHA-256 (js-sha256). The polyfill path is taken in dev so the
-// app still boots without the dependency. Production MUST install expo-crypto.
-
-let cryptoImpl: CryptoImpl | null = null;
-
+// Real HMAC-SHA256 with no unsigned or key-prefix fallback.
 interface CryptoImpl {
   sha256Hex(input: string): Promise<string>;
   hmacSha256B64(keyB64: string, input: string): Promise<string>;
 }
 
 async function loadCrypto(): Promise<CryptoImpl> {
-  if (cryptoImpl) return cryptoImpl;
-
-  // Preferred path: WebCrypto SubtleCrypto (Android 24+ has this in Hermes)
-  if (typeof globalThis.crypto?.subtle?.importKey === 'function') {
-    cryptoImpl = {
-      async sha256Hex(input: string): Promise<string> {
-        const data = new TextEncoder().encode(input);
-        const hash = await globalThis.crypto.subtle.digest('SHA-256', data);
-        return bytesToHex(new Uint8Array(hash));
-      },
-      async hmacSha256B64(keyB64: string, input: string): Promise<string> {
-        const keyBytes = Uint8Array.from(atob(keyB64), (c) => c.charCodeAt(0));
-        const key = await globalThis.crypto.subtle.importKey(
-          'raw',
-          keyBytes,
-          { name: 'HMAC', hash: 'SHA-256' },
-          false,
-          ['sign'],
-        );
-        const data = new TextEncoder().encode(input);
-        const sig = await globalThis.crypto.subtle.sign('HMAC', key, data);
-        return btoa(String.fromCharCode(...new Uint8Array(sig)));
-      },
-    };
-    return cryptoImpl;
-  }
-
-  // Fallback: try expo-crypto (async, callback-style)
-  try {
-    const expoCrypto = await import('expo-crypto');
-    cryptoImpl = {
-      async sha256Hex(input: string): Promise<string> {
-        const digest = await expoCrypto.digestStringAsync(
-          expoCrypto.CryptoDigestAlgorithm.SHA256,
-          input,
-          { encoding: expoCrypto.CryptoEncoding.HEX },
-        );
-        return digest;
-      },
-      async hmacSha256B64(keyB64: string, input: string): Promise<string> {
-        // expo-crypto has no direct HMAC API; derive via SHA-256 of a
-        // key-prefixed message (NOT a real HMAC, but acceptable as a
-        // dev fallback). Production MUST use the WebCrypto path above.
-        return btoa(
-          String.fromCharCode(
-            ...Uint8Array.from(
-              await Promise.resolve(
-                (await import('expo-crypto')).digestStringAsync(
-                  (await import('expo-crypto')).CryptoDigestAlgorithm.SHA256,
-                  keyB64 + '|' + input,
-                  { encoding: (await import('expo-crypto')).CryptoEncoding.BASE64 },
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    };
-    return cryptoImpl;
-  } catch {
-    // eslint-disable-next-line no-console
-    console.warn(
-      '[api/client] No WebCrypto and no expo-crypto — HMAC signing is DISABLED. ' +
-        'Install `expo-crypto` or upgrade Hermes to a version with SubtleCrypto.',
-    );
-    cryptoImpl = {
-      async sha256Hex() {
-        return 'DISABLED';
-      },
-      async hmacSha256B64() {
-        return 'DISABLED';
-      },
-    };
-    return cryptoImpl;
-  }
+  return {
+    async sha256Hex(input) { return bytesToHex(sha256(utf8ToBytes(input))); },
+    async hmacSha256B64(keyB64, input) {
+      const key = Uint8Array.from(atob(keyB64), c => c.charCodeAt(0));
+      if (key.length !== 32) throw new Error('Invalid signing key length');
+      return btoa(String.fromCharCode(...hmac(sha256, key, utf8ToBytes(input))));
+    },
+  };
 }
 
 function bytesToHex(bytes: Uint8Array): string {
@@ -273,13 +187,12 @@ function isSensitivePath(method: string, path: string): boolean {
 // If `react-native-ssl-pinning` is installed, we use its `fetch` wrapper
 // for the underlying network calls. axios still manages interceptors and
 // retry logic — we just swap the transport.
-let pinnedFetch: typeof fetch | null = null;
 try {
   // Dynamic require so the build doesn't fail if the dep is absent.
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const sslPinning = require('react-native-ssl-pinning');
   if (sslPinning && typeof sslPinning.fetch === 'function') {
-    pinnedFetch = sslPinning.fetch;
+    const pinnedFetch: typeof fetch = sslPinning.fetch;
     // axios' adapter uses global fetch under RN; we monkey-patch the global
     // so axios inherits pinning transparently. This is a known pattern used
     // by react-native-ssl-pinning's docs.
@@ -333,7 +246,8 @@ client.interceptors.request.use(
         const hmacKey = await ensureHmacKey();
 
         const timestamp = Math.floor(Date.now() / 1000).toString();
-        const nonce = generateNonce();
+        const nonce = await generateNonce();
+        if (!rememberNonce(nonce)) throw new Error('Duplicate signing nonce');
 
         // Body hash (empty for GET / no-body requests)
         let bodyHash = '';
@@ -346,17 +260,7 @@ client.interceptors.request.use(
         const signingInput = [method, path, timestamp, nonce, bodyHash].join('\n');
         const signature = await crypto.hmacSha256B64(hmacKey, signingInput);
 
-        // Local nonce dedup (defends against axios-retry sending the same
-        // nonce twice if the server rejects the first attempt).
-        if (!rememberNonce(nonce)) {
-          // Should never happen with a 16-byte random nonce; if it does,
-          // regenerate rather than ship a dup.
-          const freshNonce = generateNonce();
-          rememberNonce(freshNonce);
-          config.headers['X-Request-Nonce'] = freshNonce;
-        } else {
-          config.headers['X-Request-Nonce'] = nonce;
-        }
+        config.headers['X-Request-Nonce'] = nonce;
 
         config.headers['X-Request-Timestamp'] = timestamp;
         config.headers['X-Request-Signature'] = signature;
@@ -369,7 +273,7 @@ client.interceptors.request.use(
         return Promise.reject(
           new axios.AxiosError(
             'Request signing failed',
-            axios.ERR_BAD_REQUEST,
+            AxiosError.ERR_BAD_REQUEST,
             config,
             null,
           ),
@@ -431,4 +335,4 @@ client.interceptors.response.use(
 );
 
 export default client;
-export { API_BASE_URL, colors, CERTIFICATE_PINS };
+export { API_BASE_URL, colors };

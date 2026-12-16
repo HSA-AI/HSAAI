@@ -19,7 +19,7 @@ const COLORS = {
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
-  const { darkMode, setDarkMode, autoSync, setAutoSync, wifiOnly, setWifiOnly } = useSettingsStore();
+  const { theme, setDarkMode, autoSync, setAutoSync, wifiOnly, setWifiOnly } = useSettingsStore();
 
   const clearCache = () => {
     Alert.alert(
@@ -69,7 +69,7 @@ export default function SettingsScreen() {
             <Text style={styles.optionLabel}>{t('settings.darkMode')}</Text>
           </View>
           <Switch
-            value={darkMode}
+            value={theme === 'dark'}
             onValueChange={setDarkMode}
             trackColor={{ false: COLORS.surface, true: COLORS.primary }}
           />

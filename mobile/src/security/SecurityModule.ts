@@ -109,24 +109,24 @@ export async function getSecurityPosture(): Promise<SecurityPosture> {
   const isRooted = await isDeviceRooted();
   if (isRooted) reasons.push('rooted_device');
 
-  const isDebuggerConnected = await isDebuggerConnected();
-  if (isDebuggerConnected) reasons.push('debugger_attached');
+  const debuggerAttached = await isDebuggerConnected();
+  if (debuggerAttached) reasons.push('debugger_attached');
 
   const isEmulator = await isRunningOnEmulator();
   if (isEmulator) reasons.push('emulator');
 
-  const isFridaPresent = await isFridaPresent();
-  if (isFridaPresent) reasons.push('frida_instrumentation');
+  const fridaDetected = await isFridaPresent();
+  if (fridaDetected) reasons.push('frida_instrumentation');
 
   const isTampered = await verifyAppSignature(EXPECTED_SIGNATURE_SHA256);
   if (!isTampered) reasons.push('signature_mismatch');
 
   return {
     isRooted,
-    isDebuggerConnected,
+    isDebuggerConnected: debuggerAttached,
     isEmulator,
     isTampered,
-    isFridaPresent,
+    isFridaPresent: fridaDetected,
     isCompromised: reasons.length > 0,
     reasons,
   };

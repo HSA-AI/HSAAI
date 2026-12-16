@@ -1,0 +1,196 @@
+{
+  "common": {
+    "ok": "موافق",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "close": "إغلاق",
+    "loading": "جارٍ التحميل...",
+    "error": "خطأ",
+    "success": "نجاح",
+    "retry": "إعادة المحاولة",
+    "logout": "تسجيل الخروج",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "yes": "نعم",
+    "no": "لا"
+  },
+  "nav": {
+    "chat": "المحادثة",
+    "dashboard": "لوحة المعلومات",
+    "tasks": "المهام",
+    "knowledge": "المعرفة",
+    "agents": "الوكلاء",
+    "notifications": "الإشعارات",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات"
+  },
+  "auth": {
+    "welcome": "مرحبًا بك في HSAAI",
+    "subtitle": "منصة الذكاء الاصطناعي المؤسسي السيادي",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "login": "تسجيل الدخول",
+    "biometric": "الدخول بالبصمة",
+    "biometricPrompt": "المس المستشعر لتسجيل الدخول",
+    "logoutConfirm": "هل تريد تسجيل الخروج؟",
+    "sessionExpired": "انتهت الجلسة، يرجى تسجيل الدخول مجددًا"
+  },
+  "chat": {
+    "title": "المحادثة",
+    "placeholder": "اكتب رسالتك...",
+    "send": "إرسال",
+    "voice": "رسالة صوتية",
+    "attach": "إرفاق ملف",
+    "typing": "يكتب...",
+    "online": "متصل",
+    "offline": "غير متصل",
+    "clearHistory": "مسح المحادثة",
+    "historyCleared": "تم مسح المحادثة"
+  },
+  "voice": {
+    "title": "المحادثة الصوتية",
+    "subtitle": "اضغط الميكروفون للبدء",
+    "start": "ابدأ التحدث",
+    "stop": "إيقاف",
+    "stopSpeaking": "إيقاف النطق",
+    "transcript": "النص المفرغ",
+    "hint": "تحدث بوضوح وبصورة طبيعية",
+    "micPermissionTitle": "إذن الميكروفون",
+    "micPermissionMessage": "يحتاج التطبيق إلى إذن الميكروفون للمحادثة الصوتية",
+    "permissionError": "تعذر الحصول على إذن الميكروفون"
+  },
+  "documents": {
+    "title": "رفع المستندات",
+    "pickDocument": "اختيار ملف",
+    "takePhoto": "التقاط صورة",
+    "pickImage": "من المعرض",
+    "uploading": "جارٍ الرفع",
+    "uploaded": "تم الرفع",
+    "pickError": "تعذر اختيار الملف",
+    "cameraPermission": "يلزم إذن الكاميرا",
+    "history": "السجل"
+  },
+  "tasks": {
+    "title": "المهام",
+    "all": "الكل",
+    "pending": "قيد الانتظار",
+    "in_progress": "قيد التنفيذ",
+    "completed": "مكتملة",
+    "empty": "لا توجد مهام",
+    "noDueDate": "لا يوجد موعد نهائي",
+    "unassigned": "غير مسندة"
+  },
+  "priority": {
+    "low": "منخفضة",
+    "medium": "متوسطة",
+    "high": "عالية",
+    "critical": "حرجة"
+  },
+  "taskType": {
+    "agent": "وكيل",
+    "workflow": "سير عمل",
+    "approval": "موافقة",
+    "review": "مراجعة",
+    "analysis": "تحليل"
+  },
+  "dashboard": {
+    "title": "لوحة المعلومات",
+    "greeting": "مرحبًا {{name}}",
+    "quickActions": "إجراءات سريعة",
+    "recentActivity": "النشاط الأخير",
+    "stats": {
+      "tasksCompleted": "المهام المكتملة",
+      "agentsRun": "تشغيل الوكلاء",
+      "documentsProcessed": "المستندات المعالجة",
+      "costSaved": "التكاليف الموفرة"
+    }
+  },
+  "profile": {
+    "guest": "ضيف",
+    "tasksCompleted": "المهام المكتملة",
+    "agentsRun": "تشغيل الوكلاء",
+    "documents": "المستندات",
+    "preferences": "التفضيلات",
+    "notifications": "الإشعارات",
+    "biometric": "البصمة",
+    "language": "اللغة",
+    "account": "الحساب",
+    "editProfile": "تعديل الملف الشخصي",
+    "security": "الأمان",
+    "billing": "الفوترة",
+    "apiKeys": "مفاتيح API",
+    "help": "المساعدة",
+    "about": "حول",
+    "logoutTitle": "تسجيل الخروج",
+    "logoutConfirm": "هل تريد تسجيل الخروج؟"
+  },
+  "settings": {
+    "language": "اللغة",
+    "appearance": "المظهر",
+    "darkMode": "الوضع الداكن",
+    "sync": "المزامنة",
+    "autoSync": "المزامنة التلقائية",
+    "wifiOnly": "Wi-Fi فقط",
+    "data": "البيانات",
+    "clearCache": "مسح ذاكرة التخزين المؤقت",
+    "clearCacheConfirm": "هل تريد مسح ذاكرة التخزين المؤقت؟",
+    "cacheCleared": "تم مسح ذاكرة التخزين المؤقت",
+    "downloadOffline": "تنزيل للاستخدام دون اتصال",
+    "about": "حول",
+    "version": "الإصدار",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام"
+  },
+  "approvals": {
+    "title": "الموافقات",
+    "pending": "قيد الانتظار",
+    "approved": "معتمدة",
+    "rejected": "مرفوضة",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "approveConfirm": "هل تريد الموافقة؟",
+    "rejectConfirm": "هل تريد الرفض؟",
+    "reason": "السبب",
+    "severity": "الخطورة"
+  },
+  "knowledge": {
+    "title": "قاعدة المعرفة",
+    "search": "البحث في المعرفة...",
+    "results": "النتائج",
+    "noResults": "لا توجد نتائج",
+    "categories": "الفئات",
+    "recent": "الأحدث",
+    "popular": "الشائعة"
+  },
+  "agents": {
+    "title": "الوكلاء",
+    "run": "تشغيل",
+    "stop": "إيقاف",
+    "running": "قيد التشغيل",
+    "idle": "خامل",
+    "error": "خطأ",
+    "capabilities": "القدرات",
+    "lastRun": "آخر تشغيل"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "markAllRead": "تحديد الكل كمقروء",
+    "noNotifications": "لا توجد إشعارات",
+    "taskAssigned": "تم إسناد مهمة",
+    "approvalNeeded": "مطلوب موافقة",
+    "agentCompleted": "أكمل الوكيل المهمة",
+    "documentReady": "المستند جاهز"
+  },
+  "offline": {
+    "title": "وضع عدم الاتصال",
+    "message": "أنت غير متصل. قد لا تتوفر بعض الميزات.",
+    "syncing": "جارٍ المزامنة...",
+    "syncComplete": "اكتملت المزامنة",
+    "syncFailed": "فشلت المزامنة",
+    "pendingChanges": "تغييرات معلقة"
+  }
+}

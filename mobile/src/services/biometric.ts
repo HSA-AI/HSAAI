@@ -58,7 +58,7 @@ class BiometricService {
 
       if (result.success) {
         const token = await SecureStore.getItemAsync(BIOMETRIC_TOKEN_KEY);
-        return { success: true, token };
+        return { success: true, token: token ?? undefined };
       } else {
         return {
           success: false,
@@ -77,7 +77,7 @@ class BiometricService {
     if (!enabled) return { success: false };
 
     const result = await this.authenticate('Log in to HSAAI');
-    return result;
+    return result.success && result.token ? result : { success: false };
   }
 }
 
