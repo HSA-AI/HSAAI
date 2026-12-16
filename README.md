@@ -802,3 +802,31 @@ Founded & Architected by **Haithim Nasher**
 ## HSAAI v5.0.0 — Sovereign Intelligence Edition
 
 See [v5.0.0 source release scope and validation notes](docs/releases/HSAAI_v5.0.0.md). Previous release records are retained.
+
+## Recognition & Milestones
+
+### National Innovation Competition 2026 — Yemen
+
+**Officially Qualified — Season 7**
+
+HSAAI — Hybrid Sovereign Agentic AI has officially qualified for the seventh season of the annual national competition for creative and innovative projects in Yemen.
+
+- **Authority:** General Authority for Science, Research, Technology and Innovation — Yemen
+- **Announcement Date:** December 13, 2026
+- **Official Listing:** No. 7 of 68 qualified projects
+- **Founder & Lead Architect:** Haithim Nasher
+
+[Official Government Announcement](https://hasti.gov.ye/posts-news/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D9%85%D8%AA%D8%A3%D9%87%D9%84%D8%A9-%D9%84%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9-%D9%84%D8%B1%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1%D9%8A%D8%A9/)
+
+### الاعتراف والإنجازات
+
+تأهلت منصة HSAAI رسميًا للموسم السابع من المسابقة السنوية لرواد المشاريع الإبداعية والابتكارية في الجمهورية اليمنية، وفق الإعلان الصادر عن الهيئة العامة للعلوم والبحوث والتكنولوجيا والابتكار بتاريخ 13 ديسمبر 2026.
+
+- **الجهة الرسمية:** الهيئة العامة للعلوم والبحوث والتكنولوجيا والابتكار
+- **تاريخ الإعلان:** 13 ديسمبر 2026
+- **رقم المشروع في القائمة الرسمية:** 7 من أصل 68 مشروعًا متأهلًا
+- **المؤسس والمعماري الرئيسي:** م. هيثم ناشر
+
+[الإعلان الحكومي الرسمي](https://hasti.gov.ye/posts-news/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D9%85%D8%AA%D8%A3%D9%87%D9%84%D8%A9-%D9%84%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9-%D9%84%D8%B1%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1%D9%8A%D8%A9/)
+
+> Listing number indicates official list order, not final competition ranking.
