@@ -10,7 +10,7 @@ DATABASE FIX:
 - Added string length constraints
 """
 from sqlalchemy import (
-    Column, Integer, String, Text, DateTime, Boolean, Float,
+    Column, Integer, BigInteger, String, Text, DateTime, Boolean, Float,
     JSON, ForeignKey, ForeignKeyConstraint, Index, UniqueConstraint
 )
 from sqlalchemy.sql import func
@@ -450,3 +450,20 @@ class WorkflowExecution(Base):
     steps_completed = Column(Integer, default=0)
     error = Column(Text)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class AdvisoryPlanExecution(Base):
+    """Alpha 7.4: durable one-use confirmation and execution metadata, no payloads."""
+    __tablename__ = 'advisory_plan_executions'
+    __table_args__ = (Index('ix_advisory_plan_scope_actor','tenant_id','workspace_id','actor'),)
+    plan_id = Column(String(32), primary_key=True)
+    tenant_id = Column(String(64), nullable=False)
+    workspace_id = Column(String(64), nullable=False)
+    actor = Column(String(128), nullable=False)
+    fingerprint = Column(String(64), nullable=False)
+    expires_at = Column(BigInteger, nullable=False)
+    status = Column(String(32), nullable=False)
+    step_count = Column(Integer, nullable=False)
+    completed_count = Column(Integer, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)

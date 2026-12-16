@@ -321,6 +321,40 @@ async def tool_preview(request: Request, claims: dict = Depends(verify_session))
                               payload=payload, headers=forward_headers(request, claims), timeout=60)
 
 
+@app.post("/v1/local-engines/unified/orchestration/suggest")
+async def advisory_suggest(request: Request, claims: dict = Depends(verify_session)):
+    return await _forward_advisory(request, claims, "suggest", {"message"}, 180)
+
+
+@app.post("/v1/local-engines/unified/orchestration/prepare")
+async def advisory_prepare(request: Request, claims: dict = Depends(verify_session)):
+    return await _forward_advisory(request, claims, "prepare", {"steps"}, 30)
+
+
+@app.post("/v1/local-engines/unified/orchestration/execute")
+async def advisory_execute(request: Request, claims: dict = Depends(verify_session)):
+    return await _forward_advisory(request, claims, "execute", {"steps", "plan_id", "confirmed"}, 180)
+
+
+async def _forward_advisory(request, claims, operation, fields, timeout):
+    try:
+        payload = await request.json()
+    except ValueError:
+        raise HTTPException(422, "Invalid JSON") from None
+    if not isinstance(payload, dict) or set(payload) != fields:
+        raise HTTPException(422, "Invalid advisory request")
+    return await forward_json("POST", f"{BACKEND_URL}/v1/local-engines/unified/orchestration/{operation}",
+                              payload=payload, headers=forward_headers(request, claims), timeout=timeout)
+
+
+@app.get("/v1/local-engines/unified/orchestration/status/{plan_id}")
+async def advisory_status(plan_id: str, request: Request, claims: dict = Depends(verify_session)):
+    if len(plan_id) != 32 or any(c not in "0123456789abcdef" for c in plan_id):
+        raise HTTPException(422, "Invalid plan ID")
+    return await forward_json("GET", f"{BACKEND_URL}/v1/local-engines/unified/orchestration/status/{plan_id}",
+                              headers=forward_headers(request, claims), timeout=30)
+
+
 @app.post("/v1/llm/generate")
 async def llm_generate_alias(request: Request, claims: dict = Depends(verify_session)):
     payload = await request.json()

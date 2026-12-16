@@ -159,3 +159,71 @@ def tool_preview(payload: ToolPreviewRequest, claims: dict = Depends(require_per
         raise HTTPException(422,'Invalid tool or arguments') from None
     finally:
         _pilot_slots.release()
+
+
+from backend_core import advisory_orchestration as orchestration
+from typing import Annotated
+
+class AdvisoryStep(BaseModel):
+    model_config = ConfigDict(extra='forbid',strict=True)
+    id: str = Field(min_length=1,max_length=32)
+    tool_id: str = Field(min_length=1,max_length=80)
+    arguments: dict[str,str | int] = Field(max_length=8)
+    depends_on: list[Annotated[str,Field(max_length=32)]] = Field(max_length=3)
+
+class AdvisoryPlanRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid',strict=True)
+    steps: list[AdvisoryStep] = Field(min_length=1,max_length=4)
+
+class AdvisoryExecuteRequest(AdvisoryPlanRequest):
+    plan_id: str = Field(min_length=32,max_length=32)
+    confirmed: bool
+
+
+def _orchestration_call(fn,*args):
+    try:
+        return fn(*args)
+    except orchestration.PlanMissing:
+        raise HTTPException(404,'Plan not found') from None
+    except orchestration.PlanConflict:
+        raise HTTPException(409,'Plan expired, changed or already consumed') from None
+    except enterprise_tools.ToolDenied:
+        raise HTTPException(403,'Plan access denied') from None
+    except enterprise_tools.ToolUnavailable:
+        raise HTTPException(503,'Plan runtime unavailable') from None
+    except ValueError:
+        raise HTTPException(422,'Invalid plan') from None
+
+
+@router.post('/unified/orchestration/prepare',dependencies=[Depends(require_permission('agents:execute'))])
+def advisory_prepare(payload: AdvisoryPlanRequest,claims: dict=Depends(require_permission('workflows:execute'))):
+    return _orchestration_call(orchestration.prepare,[s.model_dump() for s in payload.steps],claims)
+
+
+@router.post('/unified/orchestration/execute',dependencies=[Depends(require_permission('agents:execute'))])
+def advisory_execute(payload: AdvisoryExecuteRequest,claims: dict=Depends(require_permission('workflows:execute'))):
+    if not _pilot_slots.acquire(blocking=False):
+        raise HTTPException(429,'Unified pilot busy')
+    try:
+        return _orchestration_call(orchestration.execute,payload.plan_id,[s.model_dump() for s in payload.steps],payload.confirmed,claims)
+    finally:
+        _pilot_slots.release()
+
+
+@router.get('/unified/orchestration/status/{plan_id}',dependencies=[Depends(require_permission('agents:execute'))])
+def advisory_status(plan_id: str,claims: dict=Depends(require_permission('workflows:execute'))):
+    return _orchestration_call(orchestration.status,plan_id,claims)
+
+
+class AdvisorySuggestRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid',strict=True)
+    message: str = Field(min_length=1,max_length=2000)
+
+@router.post('/unified/orchestration/suggest',dependencies=[Depends(require_permission('agents:execute'))])
+def advisory_suggest(payload: AdvisorySuggestRequest,claims: dict=Depends(require_permission('workflows:execute'))):
+    if not _pilot_slots.acquire(blocking=False):
+        raise HTTPException(429,'Unified pilot busy')
+    try:
+        return _orchestration_call(orchestration.suggest,payload.message,claims)
+    finally:
+        _pilot_slots.release()
