@@ -279,6 +279,18 @@ async def local_engine_infer(
     )
 
 
+@app.post("/v1/local-engines/unified/knowledge/search")
+async def pulse_knowledge_search(request: Request, claims: dict = Depends(verify_session)):
+    try:
+        payload = await request.json()
+    except ValueError:
+        raise HTTPException(422, "Invalid JSON") from None
+    if not isinstance(payload, dict) or set(payload) - {"query", "top_k"}:
+        raise HTTPException(422, "Invalid Pulse request")
+    return await forward_json("POST", f"{BACKEND_URL}/v1/local-engines/unified/knowledge/search",
+                              payload=payload, headers=forward_headers(request, claims), timeout=150)
+
+
 @app.post("/v1/llm/generate")
 async def llm_generate_alias(request: Request, claims: dict = Depends(verify_session)):
     payload = await request.json()

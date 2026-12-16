@@ -24,6 +24,18 @@ class Runtime:
             raise ValueError('Invalid component or text')
         if component == 'KNOW-Pulse' and demo is not True:
             raise ValueError('Pulse pilot supports synthetic reference scope only')
+        return self._run(component, {'text': text})
+
+    def rank_evidence(self, query, texts):
+        """Score only caller-authorized candidates; never retrieve from the demo corpus."""
+        if not isinstance(query, str) or not 1 <= len(query.strip()) <= 2000:
+            raise ValueError('Invalid query')
+        if not isinstance(texts, list) or not 1 <= len(texts) <= 12 or any(
+                not isinstance(t, str) or not 1 <= len(t.strip()) <= 6000 for t in texts):
+            raise ValueError('Invalid evidence candidates')
+        return self._run('KNOW-Pulse', {'text': query, 'candidates': texts})
+
+    def _run(self, component, payload):
         import io
         with tempfile.TemporaryDirectory(prefix='hsaai-infer-') as tmp, zipfile.ZipFile(io.BytesIO(self.raw)) as z:
             root=Path(tmp); manifest=json.loads(z.read('manifest.json'))[component]
@@ -39,7 +51,7 @@ class Runtime:
             # Do not forward application environment, credentials, PYTHONPATH, or user input as shell commands.
             env={'PATH':os.defpath,'HOME':tmp,'LANG':'C.UTF-8','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1'}
             try:
-                p=subprocess.run([sys.executable,'-I',str(WORKER),component,tmp],input=json.dumps({'text':text}),text=True,capture_output=True,timeout=30,env=env,cwd=tmp)
+                p=subprocess.run([sys.executable,'-I',str(WORKER),component,tmp],input=json.dumps(payload),text=True,capture_output=True,timeout=30,env=env,cwd=tmp)
                 if p.returncode: raise RuntimeUnavailable('Component inference failed: '+component)
                 result=json.loads(p.stdout)
                 if not isinstance(result,dict): raise RuntimeUnavailable('Invalid component response')

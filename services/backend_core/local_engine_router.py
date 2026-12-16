@@ -1,5 +1,5 @@
 from typing import Literal
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Header
 from pydantic import BaseModel, Field
 from backend_core.security.rbac import require_permission
 from backend_core.local_engines import dialogue, intent
@@ -78,5 +78,39 @@ def unified_plan(payload: UnifiedPlanRequest, claims: dict = Depends(require_per
         raise HTTPException(503, "Unified neural inference unavailable") from None
     except ValueError:
         raise HTTPException(422, "Invalid pilot request") from None
+    finally:
+        _pilot_slots.release()
+
+
+from backend_core.pulse_enterprise import search_evidence, EvidenceUnavailable
+from pydantic import ConfigDict
+
+class PulseSearchRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    query: str = Field(min_length=1, max_length=2000)
+    top_k: int = Field(default=3, ge=1, le=5, strict=True)
+
+@router.post('/unified/knowledge/search')
+def pulse_search(payload: PulseSearchRequest, authorization: str | None = Header(default=None),
+                 claims: dict = Depends(require_permission('knowledge:read'))):
+    if os.getenv('HSAAI_UNIFIED_PILOT', '0') != '1' or os.getenv('HSAAI_PULSE_RAG_PILOT', '0') != '1':
+        raise HTTPException(503, 'Pulse RAG pilot disabled')
+    if 'hsaai_admin' not in (claims.get('roles') or []):
+        raise HTTPException(403, 'Pilot restricted to platform administrators')
+    try:
+        verified_scope(claims)
+        if not claims.get('sub') or not authorization:
+            raise ValueError('Missing identity')
+    except ValueError:
+        raise HTTPException(403, 'Verified identity and scope required') from None
+    if not _pilot_slots.acquire(blocking=False):
+        raise HTTPException(429, 'Unified pilot busy')
+    try:
+        return search_evidence(payload.query, payload.top_k, claims, authorization,
+                               Runtime(os.getenv('HSAAI_UNIFIED_BUNDLE', '')))
+    except (RuntimeUnavailable, EvidenceUnavailable, OSError):
+        raise HTTPException(503, 'Pulse evidence unavailable') from None
+    except ValueError:
+        raise HTTPException(422, 'Invalid pilot request') from None
     finally:
         _pilot_slots.release()
