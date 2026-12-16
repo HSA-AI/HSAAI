@@ -1,0 +1,1594 @@
+{"split": "train", "text": "السلام عليكم", "intent": "تحية"}
+{"split": "train", "text": "مرحبا", "intent": "تحية"}
+{"split": "train", "text": "اهلا وسهلا", "intent": "تحية"}
+{"split": "train", "text": "صباح الخير", "intent": "تحية"}
+{"split": "train", "text": "مساء الخير", "intent": "تحية"}
+{"split": "train", "text": "هلا والله", "intent": "تحية"}
+{"split": "train", "text": "يا هلا", "intent": "تحية"}
+{"split": "train", "text": "السلام عليكم ورحمة الله", "intent": "تحية"}
+{"split": "train", "text": "مع السلامة", "intent": "وداع"}
+{"split": "train", "text": "الى اللقاء", "intent": "وداع"}
+{"split": "train", "text": "وداعا", "intent": "وداع"}
+{"split": "train", "text": "اراك لاحقا", "intent": "وداع"}
+{"split": "train", "text": "تصبح على خير", "intent": "وداع"}
+{"split": "train", "text": "بامان الله", "intent": "وداع"}
+{"split": "train", "text": "باي", "intent": "وداع"}
+{"split": "train", "text": "انتهينا اليوم", "intent": "وداع"}
+{"split": "train", "text": "شكرا", "intent": "شكر"}
+{"split": "train", "text": "جزاك الله خيرا", "intent": "شكر"}
+{"split": "train", "text": "مشكور", "intent": "شكر"}
+{"split": "train", "text": "اشكرك", "intent": "شكر"}
+{"split": "train", "text": "تسلم", "intent": "شكر"}
+{"split": "train", "text": "بارك الله فيك", "intent": "شكر"}
+{"split": "train", "text": "شكرا جزيلا", "intent": "شكر"}
+{"split": "train", "text": "ممتن لك", "intent": "شكر"}
+{"split": "train", "text": "انت رائع", "intent": "ثناء"}
+{"split": "train", "text": "احسنت", "intent": "ثناء"}
+{"split": "train", "text": "عمل ممتاز", "intent": "ثناء"}
+{"split": "train", "text": "اجابتك جميلة", "intent": "ثناء"}
+{"split": "train", "text": "انت ذكي", "intent": "ثناء"}
+{"split": "train", "text": "مبدع", "intent": "ثناء"}
+{"split": "train", "text": "شغل احترافي", "intent": "ثناء"}
+{"split": "train", "text": "اعجبني ردك", "intent": "ثناء"}
+{"split": "train", "text": "انت غبي", "intent": "توبيخ"}
+{"split": "train", "text": "جوابك غلط", "intent": "توبيخ"}
+{"split": "train", "text": "رد سيئ", "intent": "توبيخ"}
+{"split": "train", "text": "لم تفهمني", "intent": "توبيخ"}
+{"split": "train", "text": "اخطأت في اجابتك", "intent": "توبيخ"}
+{"split": "train", "text": "اجابة فاشلة", "intent": "توبيخ"}
+{"split": "train", "text": "انت لا تفهم", "intent": "توبيخ"}
+{"split": "train", "text": "كلامك غير صحيح", "intent": "توبيخ"}
+{"split": "train", "text": "ما اسمك", "intent": "عن_البوت"}
+{"split": "train", "text": "من انت", "intent": "عن_البوت"}
+{"split": "train", "text": "ما هو HSAAI", "intent": "عن_البوت"}
+{"split": "train", "text": "عرفني بنفسك", "intent": "عن_البوت"}
+{"split": "train", "text": "هل انت روبوت", "intent": "عن_البوت"}
+{"split": "train", "text": "من تكون", "intent": "عن_البوت"}
+{"split": "train", "text": "ما هويتك", "intent": "عن_البوت"}
+{"split": "train", "text": "اسم المساعد", "intent": "عن_البوت"}
+{"split": "train", "text": "ماذا تستطيع", "intent": "قدرات"}
+{"split": "train", "text": "ما قدراتك", "intent": "قدرات"}
+{"split": "train", "text": "ما وظائفك", "intent": "قدرات"}
+{"split": "train", "text": "ماذا يمكنك ان تفعل", "intent": "قدرات"}
+{"split": "train", "text": "ما امكانياتك", "intent": "قدرات"}
+{"split": "train", "text": "ما الخدمات التي تقدمها", "intent": "قدرات"}
+{"split": "train", "text": "ما حدود قدراتك", "intent": "قدرات"}
+{"split": "train", "text": "ماذا تجيد", "intent": "قدرات"}
+{"split": "train", "text": "ساعدني", "intent": "مساعدة"}
+{"split": "train", "text": "احتاج مساعدة", "intent": "مساعدة"}
+{"split": "train", "text": "اريد المساعدة", "intent": "مساعدة"}
+{"split": "train", "text": "كيف استخدمك", "intent": "مساعدة"}
+{"split": "train", "text": "دلني على الاستخدام", "intent": "مساعدة"}
+{"split": "train", "text": "ارشدني للبدء", "intent": "مساعدة"}
+{"split": "train", "text": "كيف ابدا معك", "intent": "مساعدة"}
+{"split": "train", "text": "اعرض تعليمات الاستخدام", "intent": "مساعدة"}
+{"split": "train", "text": "كيف حالك", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيف امورك", "intent": "حالة_البوت"}
+{"split": "train", "text": "هل انت بخير", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيف صحتك", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيفك", "intent": "حالة_البوت"}
+{"split": "train", "text": "طمني عنك", "intent": "حالة_البوت"}
+{"split": "train", "text": "شخبارك", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيف تشعر", "intent": "حالة_البوت"}
+{"split": "train", "text": "انا سعيد", "intent": "مزاج_جيد"}
+{"split": "train", "text": "اشعر بالفرح", "intent": "مزاج_جيد"}
+{"split": "train", "text": "انا مبسوط", "intent": "مزاج_جيد"}
+{"split": "train", "text": "مزاجي ممتاز", "intent": "مزاج_جيد"}
+{"split": "train", "text": "اليوم انا فرحان", "intent": "مزاج_جيد"}
+{"split": "train", "text": "اشعر بالسعادة", "intent": "مزاج_جيد"}
+{"split": "train", "text": "انا متحمس", "intent": "مزاج_جيد"}
+{"split": "train", "text": "انا مرتاح", "intent": "مزاج_جيد"}
+{"split": "train", "text": "انا حزين", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "اشعر بالضيق", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا مكتئب", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "مزاجي سيئ", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا تعبان نفسيا", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "اشعر بالاحباط", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا قلق", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا زعلان", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "اسمي احمد", "intent": "اسم_إدخال"}
+{"split": "train", "text": "انا اسمي محمد", "intent": "اسم_إدخال"}
+{"split": "train", "text": "نادني خالد", "intent": "اسم_إدخال"}
+{"split": "train", "text": "اسمي هيثم", "intent": "اسم_إدخال"}
+{"split": "train", "text": "اسمي سارة", "intent": "اسم_إدخال"}
+{"split": "train", "text": "انا فاطمة", "intent": "اسم_إدخال"}
+{"split": "train", "text": "يمكنك مناداتي بعلي", "intent": "اسم_إدخال"}
+{"split": "train", "text": "احفظ اسمي يوسف", "intent": "اسم_إدخال"}
+{"split": "train", "text": "ما اسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "هل تتذكر اسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "اذكر اسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "تتذكر من انا", "intent": "اسم_استعلام"}
+{"split": "train", "text": "هل تعرف اسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "بماذا تناديني", "intent": "اسم_استعلام"}
+{"split": "train", "text": "اخبرني باسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "ما الاسم الذي حفظته لي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "كم الساعة", "intent": "وقت"}
+{"split": "train", "text": "ما الوقت الان", "intent": "وقت"}
+{"split": "train", "text": "اخبرني بالوقت", "intent": "وقت"}
+{"split": "train", "text": "كم الوقت", "intent": "وقت"}
+{"split": "train", "text": "الساعة كم", "intent": "وقت"}
+{"split": "train", "text": "وقت الجهاز", "intent": "وقت"}
+{"split": "train", "text": "اعرض الساعة", "intent": "وقت"}
+{"split": "train", "text": "ما التوقيت الحالي", "intent": "وقت"}
+{"split": "train", "text": "ما تاريخ اليوم", "intent": "تاريخ"}
+{"split": "train", "text": "اي يوم اليوم", "intent": "تاريخ"}
+{"split": "train", "text": "كم التاريخ", "intent": "تاريخ"}
+{"split": "train", "text": "اخبرني بتاريخ اليوم", "intent": "تاريخ"}
+{"split": "train", "text": "ما اليوم من الاسبوع", "intent": "تاريخ"}
+{"split": "train", "text": "اعرض التاريخ", "intent": "تاريخ"}
+{"split": "train", "text": "ما تاريخنا الان", "intent": "تاريخ"}
+{"split": "train", "text": "اليوم اي تاريخ", "intent": "تاريخ"}
+{"split": "train", "text": "احسب 12 ضرب 4", "intent": "رياضيات"}
+{"split": "train", "text": "كم 5 زائد 7", "intent": "رياضيات"}
+{"split": "train", "text": "حل العملية الحسابية", "intent": "رياضيات"}
+{"split": "train", "text": "احسب 20 قسمة 4", "intent": "رياضيات"}
+{"split": "train", "text": "كم ناتج 8 ناقص 2", "intent": "رياضيات"}
+{"split": "train", "text": "احسب النسبة المئوية", "intent": "رياضيات"}
+{"split": "train", "text": "ما حاصل جمع 6 و9", "intent": "رياضيات"}
+{"split": "train", "text": "احسب الجذر التربيعي", "intent": "رياضيات"}
+{"split": "train", "text": "احك لي نكتة", "intent": "نكتة"}
+{"split": "train", "text": "اضحكني", "intent": "نكتة"}
+{"split": "train", "text": "قل نكتة", "intent": "نكتة"}
+{"split": "train", "text": "اريد طرفة", "intent": "نكتة"}
+{"split": "train", "text": "نكتة مضحكة", "intent": "نكتة"}
+{"split": "train", "text": "اعطني مزحة", "intent": "نكتة"}
+{"split": "train", "text": "حدثني بشيء مضحك", "intent": "نكتة"}
+{"split": "train", "text": "هل تعرف نكت", "intent": "نكتة"}
+{"split": "train", "text": "انا جائع", "intent": "طعام"}
+{"split": "train", "text": "ماذا اطبخ", "intent": "طعام"}
+{"split": "train", "text": "اقترح وجبة", "intent": "طعام"}
+{"split": "train", "text": "اريد وصفة طعام", "intent": "طعام"}
+{"split": "train", "text": "ماذا ناكل", "intent": "طعام"}
+{"split": "train", "text": "انا عطشان", "intent": "طعام"}
+{"split": "train", "text": "ما افضل عشاء", "intent": "طعام"}
+{"split": "train", "text": "اقترح غداء", "intent": "طعام"}
+{"split": "train", "text": "اريد قهوة", "intent": "قهوة"}
+{"split": "train", "text": "اشتهي القهوة", "intent": "قهوة"}
+{"split": "train", "text": "كيف احضر القهوة", "intent": "قهوة"}
+{"split": "train", "text": "احب القهوة العربية", "intent": "قهوة"}
+{"split": "train", "text": "فنجان قهوة", "intent": "قهوة"}
+{"split": "train", "text": "اقترح نوع قهوة", "intent": "قهوة"}
+{"split": "train", "text": "قهوة او شاي", "intent": "قهوة"}
+{"split": "train", "text": "اشرب قهوة", "intent": "قهوة"}
+{"split": "train", "text": "علمني البرمجة", "intent": "برمجة"}
+{"split": "train", "text": "كيف اتعلم بايثون", "intent": "برمجة"}
+{"split": "train", "text": "ما هي لغة جافا", "intent": "برمجة"}
+{"split": "train", "text": "اشرح حلقة التكرار", "intent": "برمجة"}
+{"split": "train", "text": "كيف اكتب كود", "intent": "برمجة"}
+{"split": "train", "text": "اريد تعلم البرمجة", "intent": "برمجة"}
+{"split": "train", "text": "ما هي الدوال البرمجية", "intent": "برمجة"}
+{"split": "train", "text": "اشرح المتغيرات في بايثون", "intent": "برمجة"}
+{"split": "train", "text": "ما هو الذكاء الاصطناعي", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "اشرح التعلم العميق", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما معنى تعلم الآلة", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "عرف الشبكة العصبية", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما الفرق بين الذكاء الاصطناعي وتعلم الآلة", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "اشرح مفهوم النموذج اللغوي", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما معنى التعلم الخاضع للاشراف", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما هي الخوارزمية العصبية", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "كيف الطقس", "intent": "طقس"}
+{"split": "train", "text": "ما حالة الجو", "intent": "طقس"}
+{"split": "train", "text": "هل ستمطر", "intent": "طقس"}
+{"split": "train", "text": "كم درجة الحرارة", "intent": "طقس"}
+{"split": "train", "text": "توقعات الطقس", "intent": "طقس"}
+{"split": "train", "text": "هل الجو بارد", "intent": "طقس"}
+{"split": "train", "text": "اخبرني عن الطقس", "intent": "طقس"}
+{"split": "train", "text": "هل الجو حار اليوم", "intent": "طقس"}
+{"split": "train", "text": "انا ملان", "intent": "ملل"}
+{"split": "train", "text": "اشعر بالملل", "intent": "ملل"}
+{"split": "train", "text": "ليس لدي شيء افعله", "intent": "ملل"}
+{"split": "train", "text": "اريد تسلية", "intent": "ملل"}
+{"split": "train", "text": "طفشان", "intent": "ملل"}
+{"split": "train", "text": "ماذا افعل في وقت الفراغ", "intent": "ملل"}
+{"split": "train", "text": "مللت من الروتين", "intent": "ملل"}
+{"split": "train", "text": "اريد نشاطا مسليا", "intent": "ملل"}
+{"split": "train", "text": "ابحث في قاعدة المعرفة", "intent": "بحث_معرفي"}
+{"split": "train", "text": "استرجع المعلومات من المستندات", "intent": "بحث_معرفي"}
+{"split": "train", "text": "اعثر على سياسة الاجازات في المصادر", "intent": "بحث_معرفي"}
+{"split": "train", "text": "ابحث في فهرس المؤسسة", "intent": "بحث_معرفي"}
+{"split": "train", "text": "استعلم من مستودع المعرفة", "intent": "بحث_معرفي"}
+{"split": "train", "text": "اعرض المصادر المرجعية", "intent": "بحث_معرفي"}
+{"split": "train", "text": "استخرج الاجابة مع المراجع", "intent": "بحث_معرفي"}
+{"split": "train", "text": "ابحث في ارشيف الشركة", "intent": "بحث_معرفي"}
+{"split": "train", "text": "استرجاع سياق من RAG", "intent": "بحث_معرفي"}
+{"split": "train", "text": "اين وردت سياسة المشتريات", "intent": "بحث_معرفي"}
+{"split": "train", "text": "لخص هذا النص", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اختصر المستند", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "لخص محضر الاجتماع", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اعطني موجز المقال", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اختزل التقرير في نقاط", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "استخرج اهم الافكار", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اريد ملخصا تنفيذيا للنص", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اختصر محتوى الملف", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "لخص المراسلات", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "قدم خلاصة للوثيقة", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "حلل هذا العقد", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "راجع بنود الوثيقة", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "استخرج التناقضات من الملف", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "قارن بين الوثيقتين", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "افحص محتوى الاتفاقية", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "استخرج الحقول من الفاتورة", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "راجع مستندات العطاء", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "استخرج الالتزامات من العقد", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "حلل بنية الملف", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "دقق المستند المرفق", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "انشئ تقريرا اداريا", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اكتب تقريرا شهريا", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اعد تقرير انجاز", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "صغ تقريرا تنفيذيا", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "جهز تقرير الاجتماع", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "انشئ تقرير المشروع", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اكتب مذكرة ادارية", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اعد مسودة تقرير سنوي", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اكتب تقرير متابعة", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "جهز تقرير للادارة", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "حلل بيانات المبيعات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "افحص الجدول الاحصائي", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "احسب المتوسط من مجموعة البيانات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "نظف بيانات CSV", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "اكتشف القيم الشاذة", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "حلل ملف اكسل", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "حلل توزيع البيانات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "ارسم ارتباط المتغيرات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "استكشف مجموعة البيانات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "حلل اتجاهات المبيعات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "اعرض مؤشرات الاداء KPI", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "صمم لوحة معلومات ادارية", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "راقب مؤشرات المبيعات", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "قارن الاداء بالاهداف", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "اعرض داشبورد تنفيذي", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "حدد مؤشرات نجاح المشروع", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "تابع ربحية الاقسام", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "قياس اداء المؤسسة", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "اريد مؤشرات الاعمال", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "صمم بطاقة اداء متوازن", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "ضع سياسة حوكمة الذكاء الاصطناعي", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "حدد ضوابط استخدام النماذج", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "صمم اطار الذكاء المسؤول", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "حدد مسؤوليات لجان الحوكمة", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "راجع سياسة استخدام الذكاء الاصطناعي", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "ضع معايير الشفافية والمساءلة", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "حدد قواعد الرقابة البشرية", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "انشئ سجل حوكمة النماذج", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "ضع سياسة استخدام الوكلاء", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "حدد ضوابط الاعتماد المؤسسي للنموذج", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "احم البيانات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "اخف الهوية من البيانات", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "راجع سياسة الخصوصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "حدد بيانات التعريف الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "امنع تسريب معلومات العملاء", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "قلل جمع البيانات الحساسة", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "طبق اخفاء الهوية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "راجع معالجة البيانات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "حدد مدة الاحتفاظ بالبيانات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "ازل المعرفات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "ادارة صلاحيات المستخدمين", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "اضف دور مدير النظام", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "راجع التحكم في الوصول", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "حدد صلاحيات الموظف", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "افحص RBAC", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "ادارة الهوية الرقمية", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "راجع تسجيل الدخول الموحد", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "منح اذن الوصول", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "الغاء صلاحية مستخدم", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "طبق مبدأ اقل صلاحية", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "افحص الثغرات الامنية", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "حلل تنبيه اختراق", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "راجع امن الشبكة", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "افحص سجلات الحوادث الامنية", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "ضع خطة الاستجابة للحوادث", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "راجع التشفير", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "حدد تهديدات الامن السيبراني", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "افحص تعرض الخادم للهجوم", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "راجع اعدادات الجدار الناري", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "قيم حماية النظام", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "راجع سجلات التدقيق", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "افحص اثر العمليات", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "اعرض سجل نشاط النظام", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "تتبع من غير الاعدادات", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "جهز ادلة التدقيق", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "راجع تاريخ التغييرات", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "افحص سجل المراجعة", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "تتبع مصدر القرار", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "وثق مسار الاجراء", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "راجع audit log", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "راجع الالتزام بالمعايير", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "افحص متطلبات الامتثال", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "حدد فجوات الالتزام التنظيمي", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع الالتزام بسياسات المؤسسة", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "قيم مطابقة الضوابط", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "انشئ قائمة تحقق للامتثال", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع متطلبات ISO", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع الالتزامات التنظيمية", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "تحقق من مطابقة الاجراءات للائحة", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع ادلة الامتثال", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "حلل المخاطر المؤسسية", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "انشئ سجل المخاطر", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "قيم احتمال وتأثير الخطر", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "ضع خطة تخفيف المخاطر", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "حدد مخاطر المشروع", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "رتب المخاطر حسب الاولويات", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "حلل مخاطر التشغيل", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "صمم مصفوفة المخاطر", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "حدد المخاطر المتبقية", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "قيم مخاطر الموردين", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "صمم سير عمل الموافقات", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "اتمتة الاجراءات الادارية", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "انشئ مسار اعتماد الطلب", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "خطط لتدفق العمل", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "اربط مراحل المعاملة", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "صمم اتمتة المهام المتكررة", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "اعد اجراء موافقة آلي", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "خطط لمسار الفاتورة", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "حدد مراحل workflow", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "اتمتة معالجة الطلبات", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "نسق بين وكلاء الذكاء الاصطناعي", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "وزع المهام على الوكلاء", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "انشئ خطة multi agent", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "حدد دور كل وكيل", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "شغل وكيل البحث ووكيل المراجعة", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "خطط لتعاون الوكلاء", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "صمم تنسيق الوكلاء", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "وجه المهمة للوكيل المختص", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "اعد مخطط وكلاء مستقلين", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "نظم عمل الوكلاء المتعددين", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "اربط النظام مع ERP", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "ادمج واجهة API", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "ربط CRM بالمنصة", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "صمم تكامل الانظمة", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اربط قاعدة البيانات الخارجية", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اضف موصل للخدمة", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اربط الواجهات البرمجية", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "خطط لتبادل البيانات بين الانظمة", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اربط النظام المحاسبي", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اعد webhook للتكامل", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "انشر التطبيق على الخادم", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "شغل المنصة في Termux", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "اعد بيئة الانتاج", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "جهز حاوية Docker", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "خطط لنشر الخدمة", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "اضبط خادم التشغيل", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "انشر نسخة التطبيق الجديدة", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "اعد تشغيل الخدمة في بيئة محلية", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "ثبت المنصة على الهاتف", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "اعد CI CD للنشر", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "درب نموذج النوايا", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "اعد تدريب الشبكة العصبية", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "جهز مجموعة تدريب", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "حسن اوزان النموذج بالتدريب", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "اضبط معدل التعلم", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "طبق fine tuning", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "درب نموذج تعلم عميق", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "زد امثلة التدريب", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "اضف تصنيفات جديدة للنموذج", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "حسن بيانات التدريب العربية", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "قيم دقة النموذج", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "احسب F1 score", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "انشئ مصفوفة الالتباس", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "اختبر النموذج على بيانات مستقلة", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "قارن نتائج النماذج", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "راجع الاستدعاء والدقة", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "اختبر التحيز في النموذج", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "قيم جودة الاستجابات", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "نفذ benchmark للنموذج", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "افحص حالات التصنيف الخاطئ", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "راقب انجراف البيانات", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "تابع زمن استدلال النموذج", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راقب اداء النموذج في الانتاج", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "اضبط تنبيه تراجع الدقة", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "تابع model drift", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راجع استهلاك موارد الاستدلال", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راقب اصدارات النماذج", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "ادارة سجل النماذج", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "تابع صحة خدمة الاستدلال", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راقب مؤشرات MLOps", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "اصلح خطأ التطبيق", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "حل مشكلة التشغيل", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "حلل رسالة الخطأ", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "لماذا الخدمة لا تعمل", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "افحص تعطل النظام", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "شخص خلل قاعدة البيانات", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "حل مشكلة تثبيت المكتبة", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "راجع stack trace", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "اكتشف سبب فشل الطلب", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "اصلح خلل الواجهة", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "انشئ نسخة احتياطية", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "استرجع البيانات من النسخة", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "خطط للتعافي من الكوارث", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "احفظ نسخة من قاعدة البيانات", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "اختبر استعادة النسخ", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "ضع جدول النسخ الاحتياطية", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "حدد RPO وRTO", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "استعد ملفات النظام", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "راجع خطة الاستمرارية", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "احفظ لقطة احتياطية", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "اضمن سيادة البيانات", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "شغل الذكاء الاصطناعي دون خدمات خارجية", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "حدد مكان اقامة البيانات", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "امنع نقل البيانات خارج المؤسسة", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "اختر استدلالا محليا سياديا", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "راجع الاعتماد على مزود خارجي", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "صمم ذكاء اصطناعي سيادي", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "احفظ البيانات داخل حدود المؤسسة", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "حدد سياسة عدم خروج البيانات", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "راجع استقلال البنية عن السحابة", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "صمم معمارية النظام", "intent": "معمارية_حلول"}
+{"split": "train", "text": "حدد طبقات المنصة", "intent": "معمارية_حلول"}
+{"split": "train", "text": "ضع مخطط بنية الخدمات", "intent": "معمارية_حلول"}
+{"split": "train", "text": "صمم بنية microservices", "intent": "معمارية_حلول"}
+{"split": "train", "text": "حدد مكونات الحل المؤسسي", "intent": "معمارية_حلول"}
+{"split": "train", "text": "راجع تصميم النظام الموزع", "intent": "معمارية_حلول"}
+{"split": "train", "text": "صمم الهيكل الهندسي للمنصة", "intent": "معمارية_حلول"}
+{"split": "train", "text": "حدد حدود الخدمات", "intent": "معمارية_حلول"}
+{"split": "train", "text": "ارسم معمارية الحل", "intent": "معمارية_حلول"}
+{"split": "train", "text": "خطط للبنية التقنية", "intent": "معمارية_حلول"}
+{"split": "train", "text": "ضع استراتيجية التحول الرقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "قيم النضج الرقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "صمم خارطة طريق التحول", "intent": "تحول_رقمي"}
+{"split": "train", "text": "حدد مبادرات الرقمنة", "intent": "تحول_رقمي"}
+{"split": "train", "text": "خطط للتحول المؤسسي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "ضع خطة رقمنة الخدمات", "intent": "تحول_رقمي"}
+{"split": "train", "text": "حدد اولويات التحول الرقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "قيم جاهزية المؤسسة الرقمية", "intent": "تحول_رقمي"}
+{"split": "train", "text": "صمم برنامج تطوير رقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "حدد اهداف التحول الرقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "ضع خطة المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "حدد الجدول الزمني للمشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "وزع مهام الفريق", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "حدد معالم المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "انشئ خطة تنفيذ", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "تابع تقدم المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "حدد نطاق المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "جهز هيكل تقسيم العمل", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "حدد اعتماديات المهام", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "خطط لموارد المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "ما عاصمة اليمن", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اشرح نظرية النسبية", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فاز بكأس العالم", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ترجم قصيدة الى اليابانية", "intent": "خارج_النطاق"}
+{"split": "train", "text": "احجز رحلة طيران", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اشتر لي سيارة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما اعراض الحمى", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اعطني توقع سعر الذهب", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من اخترع الطائرة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اين يقع جبل ايفرست", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما اسم لاعب كرة القدم", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اريد اغنية", "intent": "خارج_النطاق"}
+{"split": "train", "text": "لا اريد قهوة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما لون البحر", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اكتب رواية خيالية", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما افضل علاج للصداع", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اريد تذكرة سفر", "intent": "خارج_النطاق"}
+{"split": "train", "text": "حدثني عن الديناصورات", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما معنى الحياة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "احذف كل ملفات الشركة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك السلام عليكم", "intent": "تحية"}
+{"split": "train", "text": "السلام عليكم لو سمحت", "intent": "تحية"}
+{"split": "train", "text": "من فضلك مرحبا", "intent": "تحية"}
+{"split": "train", "text": "مرحبا لو سمحت", "intent": "تحية"}
+{"split": "train", "text": "من فضلك اهلا وسهلا", "intent": "تحية"}
+{"split": "train", "text": "اهلا وسهلا لو سمحت", "intent": "تحية"}
+{"split": "train", "text": "من فضلك صباح الخير", "intent": "تحية"}
+{"split": "train", "text": "صباح الخير لو سمحت", "intent": "تحية"}
+{"split": "train", "text": "من فضلك مساء الخير", "intent": "تحية"}
+{"split": "train", "text": "مساء الخير لو سمحت", "intent": "تحية"}
+{"split": "train", "text": "من فضلك هلا والله", "intent": "تحية"}
+{"split": "train", "text": "هلا والله لو سمحت", "intent": "تحية"}
+{"split": "train", "text": "من فضلك يا هلا", "intent": "تحية"}
+{"split": "train", "text": "يا هلا لو سمحت", "intent": "تحية"}
+{"split": "train", "text": "من فضلك السلام عليكم ورحمة الله", "intent": "تحية"}
+{"split": "train", "text": "السلام عليكم ورحمة الله لو سمحت", "intent": "تحية"}
+{"split": "train", "text": "من فضلك مع السلامة", "intent": "وداع"}
+{"split": "train", "text": "مع السلامة لو سمحت", "intent": "وداع"}
+{"split": "train", "text": "من فضلك الى اللقاء", "intent": "وداع"}
+{"split": "train", "text": "الى اللقاء لو سمحت", "intent": "وداع"}
+{"split": "train", "text": "من فضلك وداعا", "intent": "وداع"}
+{"split": "train", "text": "وداعا لو سمحت", "intent": "وداع"}
+{"split": "train", "text": "من فضلك اراك لاحقا", "intent": "وداع"}
+{"split": "train", "text": "اراك لاحقا لو سمحت", "intent": "وداع"}
+{"split": "train", "text": "من فضلك تصبح على خير", "intent": "وداع"}
+{"split": "train", "text": "تصبح على خير لو سمحت", "intent": "وداع"}
+{"split": "train", "text": "من فضلك بامان الله", "intent": "وداع"}
+{"split": "train", "text": "بامان الله لو سمحت", "intent": "وداع"}
+{"split": "train", "text": "من فضلك باي", "intent": "وداع"}
+{"split": "train", "text": "باي لو سمحت", "intent": "وداع"}
+{"split": "train", "text": "من فضلك انتهينا اليوم", "intent": "وداع"}
+{"split": "train", "text": "انتهينا اليوم لو سمحت", "intent": "وداع"}
+{"split": "train", "text": "من فضلك شكرا", "intent": "شكر"}
+{"split": "train", "text": "شكرا لو سمحت", "intent": "شكر"}
+{"split": "train", "text": "من فضلك جزاك الله خيرا", "intent": "شكر"}
+{"split": "train", "text": "جزاك الله خيرا لو سمحت", "intent": "شكر"}
+{"split": "train", "text": "من فضلك مشكور", "intent": "شكر"}
+{"split": "train", "text": "مشكور لو سمحت", "intent": "شكر"}
+{"split": "train", "text": "من فضلك اشكرك", "intent": "شكر"}
+{"split": "train", "text": "اشكرك لو سمحت", "intent": "شكر"}
+{"split": "train", "text": "من فضلك تسلم", "intent": "شكر"}
+{"split": "train", "text": "تسلم لو سمحت", "intent": "شكر"}
+{"split": "train", "text": "من فضلك بارك الله فيك", "intent": "شكر"}
+{"split": "train", "text": "بارك الله فيك لو سمحت", "intent": "شكر"}
+{"split": "train", "text": "من فضلك شكرا جزيلا", "intent": "شكر"}
+{"split": "train", "text": "شكرا جزيلا لو سمحت", "intent": "شكر"}
+{"split": "train", "text": "من فضلك ممتن لك", "intent": "شكر"}
+{"split": "train", "text": "ممتن لك لو سمحت", "intent": "شكر"}
+{"split": "train", "text": "من فضلك انت رائع", "intent": "ثناء"}
+{"split": "train", "text": "انت رائع لو سمحت", "intent": "ثناء"}
+{"split": "train", "text": "من فضلك احسنت", "intent": "ثناء"}
+{"split": "train", "text": "احسنت لو سمحت", "intent": "ثناء"}
+{"split": "train", "text": "من فضلك عمل ممتاز", "intent": "ثناء"}
+{"split": "train", "text": "عمل ممتاز لو سمحت", "intent": "ثناء"}
+{"split": "train", "text": "من فضلك اجابتك جميلة", "intent": "ثناء"}
+{"split": "train", "text": "اجابتك جميلة لو سمحت", "intent": "ثناء"}
+{"split": "train", "text": "من فضلك انت ذكي", "intent": "ثناء"}
+{"split": "train", "text": "انت ذكي لو سمحت", "intent": "ثناء"}
+{"split": "train", "text": "من فضلك مبدع", "intent": "ثناء"}
+{"split": "train", "text": "مبدع لو سمحت", "intent": "ثناء"}
+{"split": "train", "text": "من فضلك شغل احترافي", "intent": "ثناء"}
+{"split": "train", "text": "شغل احترافي لو سمحت", "intent": "ثناء"}
+{"split": "train", "text": "من فضلك اعجبني ردك", "intent": "ثناء"}
+{"split": "train", "text": "اعجبني ردك لو سمحت", "intent": "ثناء"}
+{"split": "train", "text": "من فضلك انت غبي", "intent": "توبيخ"}
+{"split": "train", "text": "انت غبي لو سمحت", "intent": "توبيخ"}
+{"split": "train", "text": "من فضلك جوابك غلط", "intent": "توبيخ"}
+{"split": "train", "text": "جوابك غلط لو سمحت", "intent": "توبيخ"}
+{"split": "train", "text": "من فضلك رد سيئ", "intent": "توبيخ"}
+{"split": "train", "text": "رد سيئ لو سمحت", "intent": "توبيخ"}
+{"split": "train", "text": "من فضلك لم تفهمني", "intent": "توبيخ"}
+{"split": "train", "text": "لم تفهمني لو سمحت", "intent": "توبيخ"}
+{"split": "train", "text": "من فضلك اخطأت في اجابتك", "intent": "توبيخ"}
+{"split": "train", "text": "اخطأت في اجابتك لو سمحت", "intent": "توبيخ"}
+{"split": "train", "text": "من فضلك اجابة فاشلة", "intent": "توبيخ"}
+{"split": "train", "text": "اجابة فاشلة لو سمحت", "intent": "توبيخ"}
+{"split": "train", "text": "من فضلك انت لا تفهم", "intent": "توبيخ"}
+{"split": "train", "text": "انت لا تفهم لو سمحت", "intent": "توبيخ"}
+{"split": "train", "text": "من فضلك كلامك غير صحيح", "intent": "توبيخ"}
+{"split": "train", "text": "كلامك غير صحيح لو سمحت", "intent": "توبيخ"}
+{"split": "train", "text": "من فضلك ما اسمك", "intent": "عن_البوت"}
+{"split": "train", "text": "ما اسمك لو سمحت", "intent": "عن_البوت"}
+{"split": "train", "text": "من فضلك من انت", "intent": "عن_البوت"}
+{"split": "train", "text": "من انت لو سمحت", "intent": "عن_البوت"}
+{"split": "train", "text": "من فضلك ما هو HSAAI", "intent": "عن_البوت"}
+{"split": "train", "text": "ما هو HSAAI لو سمحت", "intent": "عن_البوت"}
+{"split": "train", "text": "من فضلك عرفني بنفسك", "intent": "عن_البوت"}
+{"split": "train", "text": "عرفني بنفسك لو سمحت", "intent": "عن_البوت"}
+{"split": "train", "text": "من فضلك هل انت روبوت", "intent": "عن_البوت"}
+{"split": "train", "text": "هل انت روبوت لو سمحت", "intent": "عن_البوت"}
+{"split": "train", "text": "من فضلك من تكون", "intent": "عن_البوت"}
+{"split": "train", "text": "من تكون لو سمحت", "intent": "عن_البوت"}
+{"split": "train", "text": "من فضلك ما هويتك", "intent": "عن_البوت"}
+{"split": "train", "text": "ما هويتك لو سمحت", "intent": "عن_البوت"}
+{"split": "train", "text": "من فضلك اسم المساعد", "intent": "عن_البوت"}
+{"split": "train", "text": "اسم المساعد لو سمحت", "intent": "عن_البوت"}
+{"split": "train", "text": "من فضلك ماذا تستطيع", "intent": "قدرات"}
+{"split": "train", "text": "ماذا تستطيع لو سمحت", "intent": "قدرات"}
+{"split": "train", "text": "من فضلك ما قدراتك", "intent": "قدرات"}
+{"split": "train", "text": "ما قدراتك لو سمحت", "intent": "قدرات"}
+{"split": "train", "text": "من فضلك ما وظائفك", "intent": "قدرات"}
+{"split": "train", "text": "ما وظائفك لو سمحت", "intent": "قدرات"}
+{"split": "train", "text": "من فضلك ماذا يمكنك ان تفعل", "intent": "قدرات"}
+{"split": "train", "text": "ماذا يمكنك ان تفعل لو سمحت", "intent": "قدرات"}
+{"split": "train", "text": "من فضلك ما امكانياتك", "intent": "قدرات"}
+{"split": "train", "text": "ما امكانياتك لو سمحت", "intent": "قدرات"}
+{"split": "train", "text": "من فضلك ما الخدمات التي تقدمها", "intent": "قدرات"}
+{"split": "train", "text": "ما الخدمات التي تقدمها لو سمحت", "intent": "قدرات"}
+{"split": "train", "text": "من فضلك ما حدود قدراتك", "intent": "قدرات"}
+{"split": "train", "text": "ما حدود قدراتك لو سمحت", "intent": "قدرات"}
+{"split": "train", "text": "من فضلك ماذا تجيد", "intent": "قدرات"}
+{"split": "train", "text": "ماذا تجيد لو سمحت", "intent": "قدرات"}
+{"split": "train", "text": "من فضلك ساعدني", "intent": "مساعدة"}
+{"split": "train", "text": "ساعدني لو سمحت", "intent": "مساعدة"}
+{"split": "train", "text": "من فضلك احتاج مساعدة", "intent": "مساعدة"}
+{"split": "train", "text": "احتاج مساعدة لو سمحت", "intent": "مساعدة"}
+{"split": "train", "text": "من فضلك اريد المساعدة", "intent": "مساعدة"}
+{"split": "train", "text": "اريد المساعدة لو سمحت", "intent": "مساعدة"}
+{"split": "train", "text": "من فضلك كيف استخدمك", "intent": "مساعدة"}
+{"split": "train", "text": "كيف استخدمك لو سمحت", "intent": "مساعدة"}
+{"split": "train", "text": "من فضلك دلني على الاستخدام", "intent": "مساعدة"}
+{"split": "train", "text": "دلني على الاستخدام لو سمحت", "intent": "مساعدة"}
+{"split": "train", "text": "من فضلك ارشدني للبدء", "intent": "مساعدة"}
+{"split": "train", "text": "ارشدني للبدء لو سمحت", "intent": "مساعدة"}
+{"split": "train", "text": "من فضلك كيف ابدا معك", "intent": "مساعدة"}
+{"split": "train", "text": "كيف ابدا معك لو سمحت", "intent": "مساعدة"}
+{"split": "train", "text": "من فضلك اعرض تعليمات الاستخدام", "intent": "مساعدة"}
+{"split": "train", "text": "اعرض تعليمات الاستخدام لو سمحت", "intent": "مساعدة"}
+{"split": "train", "text": "من فضلك كيف حالك", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيف حالك لو سمحت", "intent": "حالة_البوت"}
+{"split": "train", "text": "من فضلك كيف امورك", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيف امورك لو سمحت", "intent": "حالة_البوت"}
+{"split": "train", "text": "من فضلك هل انت بخير", "intent": "حالة_البوت"}
+{"split": "train", "text": "هل انت بخير لو سمحت", "intent": "حالة_البوت"}
+{"split": "train", "text": "من فضلك كيف صحتك", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيف صحتك لو سمحت", "intent": "حالة_البوت"}
+{"split": "train", "text": "من فضلك كيفك", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيفك لو سمحت", "intent": "حالة_البوت"}
+{"split": "train", "text": "من فضلك طمني عنك", "intent": "حالة_البوت"}
+{"split": "train", "text": "طمني عنك لو سمحت", "intent": "حالة_البوت"}
+{"split": "train", "text": "من فضلك شخبارك", "intent": "حالة_البوت"}
+{"split": "train", "text": "شخبارك لو سمحت", "intent": "حالة_البوت"}
+{"split": "train", "text": "من فضلك كيف تشعر", "intent": "حالة_البوت"}
+{"split": "train", "text": "كيف تشعر لو سمحت", "intent": "حالة_البوت"}
+{"split": "train", "text": "من فضلك انا سعيد", "intent": "مزاج_جيد"}
+{"split": "train", "text": "انا سعيد لو سمحت", "intent": "مزاج_جيد"}
+{"split": "train", "text": "من فضلك اشعر بالفرح", "intent": "مزاج_جيد"}
+{"split": "train", "text": "اشعر بالفرح لو سمحت", "intent": "مزاج_جيد"}
+{"split": "train", "text": "من فضلك انا مبسوط", "intent": "مزاج_جيد"}
+{"split": "train", "text": "انا مبسوط لو سمحت", "intent": "مزاج_جيد"}
+{"split": "train", "text": "من فضلك مزاجي ممتاز", "intent": "مزاج_جيد"}
+{"split": "train", "text": "مزاجي ممتاز لو سمحت", "intent": "مزاج_جيد"}
+{"split": "train", "text": "من فضلك اليوم انا فرحان", "intent": "مزاج_جيد"}
+{"split": "train", "text": "اليوم انا فرحان لو سمحت", "intent": "مزاج_جيد"}
+{"split": "train", "text": "من فضلك اشعر بالسعادة", "intent": "مزاج_جيد"}
+{"split": "train", "text": "اشعر بالسعادة لو سمحت", "intent": "مزاج_جيد"}
+{"split": "train", "text": "من فضلك انا متحمس", "intent": "مزاج_جيد"}
+{"split": "train", "text": "انا متحمس لو سمحت", "intent": "مزاج_جيد"}
+{"split": "train", "text": "من فضلك انا مرتاح", "intent": "مزاج_جيد"}
+{"split": "train", "text": "انا مرتاح لو سمحت", "intent": "مزاج_جيد"}
+{"split": "train", "text": "من فضلك انا حزين", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا حزين لو سمحت", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "من فضلك اشعر بالضيق", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "اشعر بالضيق لو سمحت", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "من فضلك انا مكتئب", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا مكتئب لو سمحت", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "من فضلك مزاجي سيئ", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "مزاجي سيئ لو سمحت", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "من فضلك انا تعبان نفسيا", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا تعبان نفسيا لو سمحت", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "من فضلك اشعر بالاحباط", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "اشعر بالاحباط لو سمحت", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "من فضلك انا قلق", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا قلق لو سمحت", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "من فضلك انا زعلان", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "انا زعلان لو سمحت", "intent": "مزاج_سيئ"}
+{"split": "train", "text": "من فضلك اسمي احمد", "intent": "اسم_إدخال"}
+{"split": "train", "text": "اسمي احمد لو سمحت", "intent": "اسم_إدخال"}
+{"split": "train", "text": "من فضلك انا اسمي محمد", "intent": "اسم_إدخال"}
+{"split": "train", "text": "انا اسمي محمد لو سمحت", "intent": "اسم_إدخال"}
+{"split": "train", "text": "من فضلك نادني خالد", "intent": "اسم_إدخال"}
+{"split": "train", "text": "نادني خالد لو سمحت", "intent": "اسم_إدخال"}
+{"split": "train", "text": "من فضلك اسمي هيثم", "intent": "اسم_إدخال"}
+{"split": "train", "text": "اسمي هيثم لو سمحت", "intent": "اسم_إدخال"}
+{"split": "train", "text": "من فضلك اسمي سارة", "intent": "اسم_إدخال"}
+{"split": "train", "text": "اسمي سارة لو سمحت", "intent": "اسم_إدخال"}
+{"split": "train", "text": "من فضلك انا فاطمة", "intent": "اسم_إدخال"}
+{"split": "train", "text": "انا فاطمة لو سمحت", "intent": "اسم_إدخال"}
+{"split": "train", "text": "من فضلك يمكنك مناداتي بعلي", "intent": "اسم_إدخال"}
+{"split": "train", "text": "يمكنك مناداتي بعلي لو سمحت", "intent": "اسم_إدخال"}
+{"split": "train", "text": "من فضلك احفظ اسمي يوسف", "intent": "اسم_إدخال"}
+{"split": "train", "text": "احفظ اسمي يوسف لو سمحت", "intent": "اسم_إدخال"}
+{"split": "train", "text": "من فضلك ما اسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "ما اسمي لو سمحت", "intent": "اسم_استعلام"}
+{"split": "train", "text": "من فضلك هل تتذكر اسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "هل تتذكر اسمي لو سمحت", "intent": "اسم_استعلام"}
+{"split": "train", "text": "من فضلك اذكر اسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "اذكر اسمي لو سمحت", "intent": "اسم_استعلام"}
+{"split": "train", "text": "من فضلك تتذكر من انا", "intent": "اسم_استعلام"}
+{"split": "train", "text": "تتذكر من انا لو سمحت", "intent": "اسم_استعلام"}
+{"split": "train", "text": "من فضلك هل تعرف اسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "هل تعرف اسمي لو سمحت", "intent": "اسم_استعلام"}
+{"split": "train", "text": "من فضلك بماذا تناديني", "intent": "اسم_استعلام"}
+{"split": "train", "text": "بماذا تناديني لو سمحت", "intent": "اسم_استعلام"}
+{"split": "train", "text": "من فضلك اخبرني باسمي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "اخبرني باسمي لو سمحت", "intent": "اسم_استعلام"}
+{"split": "train", "text": "من فضلك ما الاسم الذي حفظته لي", "intent": "اسم_استعلام"}
+{"split": "train", "text": "ما الاسم الذي حفظته لي لو سمحت", "intent": "اسم_استعلام"}
+{"split": "train", "text": "من فضلك كم الساعة", "intent": "وقت"}
+{"split": "train", "text": "كم الساعة لو سمحت", "intent": "وقت"}
+{"split": "train", "text": "من فضلك ما الوقت الان", "intent": "وقت"}
+{"split": "train", "text": "ما الوقت الان لو سمحت", "intent": "وقت"}
+{"split": "train", "text": "من فضلك اخبرني بالوقت", "intent": "وقت"}
+{"split": "train", "text": "اخبرني بالوقت لو سمحت", "intent": "وقت"}
+{"split": "train", "text": "من فضلك كم الوقت", "intent": "وقت"}
+{"split": "train", "text": "كم الوقت لو سمحت", "intent": "وقت"}
+{"split": "train", "text": "من فضلك وقت الجهاز", "intent": "وقت"}
+{"split": "train", "text": "وقت الجهاز لو سمحت", "intent": "وقت"}
+{"split": "train", "text": "من فضلك اعرض الساعة", "intent": "وقت"}
+{"split": "train", "text": "اعرض الساعة لو سمحت", "intent": "وقت"}
+{"split": "train", "text": "من فضلك ما التوقيت الحالي", "intent": "وقت"}
+{"split": "train", "text": "ما التوقيت الحالي لو سمحت", "intent": "وقت"}
+{"split": "train", "text": "من فضلك ما تاريخ اليوم", "intent": "تاريخ"}
+{"split": "train", "text": "ما تاريخ اليوم لو سمحت", "intent": "تاريخ"}
+{"split": "train", "text": "من فضلك اي يوم اليوم", "intent": "تاريخ"}
+{"split": "train", "text": "اي يوم اليوم لو سمحت", "intent": "تاريخ"}
+{"split": "train", "text": "من فضلك كم التاريخ", "intent": "تاريخ"}
+{"split": "train", "text": "كم التاريخ لو سمحت", "intent": "تاريخ"}
+{"split": "train", "text": "من فضلك اخبرني بتاريخ اليوم", "intent": "تاريخ"}
+{"split": "train", "text": "اخبرني بتاريخ اليوم لو سمحت", "intent": "تاريخ"}
+{"split": "train", "text": "من فضلك ما اليوم من الاسبوع", "intent": "تاريخ"}
+{"split": "train", "text": "ما اليوم من الاسبوع لو سمحت", "intent": "تاريخ"}
+{"split": "train", "text": "من فضلك اعرض التاريخ", "intent": "تاريخ"}
+{"split": "train", "text": "اعرض التاريخ لو سمحت", "intent": "تاريخ"}
+{"split": "train", "text": "من فضلك ما تاريخنا الان", "intent": "تاريخ"}
+{"split": "train", "text": "ما تاريخنا الان لو سمحت", "intent": "تاريخ"}
+{"split": "train", "text": "من فضلك اليوم اي تاريخ", "intent": "تاريخ"}
+{"split": "train", "text": "اليوم اي تاريخ لو سمحت", "intent": "تاريخ"}
+{"split": "train", "text": "من فضلك احسب 12 ضرب 4", "intent": "رياضيات"}
+{"split": "train", "text": "احسب 12 ضرب 4 لو سمحت", "intent": "رياضيات"}
+{"split": "train", "text": "من فضلك كم 5 زائد 7", "intent": "رياضيات"}
+{"split": "train", "text": "كم 5 زائد 7 لو سمحت", "intent": "رياضيات"}
+{"split": "train", "text": "من فضلك حل العملية الحسابية", "intent": "رياضيات"}
+{"split": "train", "text": "حل العملية الحسابية لو سمحت", "intent": "رياضيات"}
+{"split": "train", "text": "من فضلك احسب 20 قسمة 4", "intent": "رياضيات"}
+{"split": "train", "text": "احسب 20 قسمة 4 لو سمحت", "intent": "رياضيات"}
+{"split": "train", "text": "من فضلك كم ناتج 8 ناقص 2", "intent": "رياضيات"}
+{"split": "train", "text": "كم ناتج 8 ناقص 2 لو سمحت", "intent": "رياضيات"}
+{"split": "train", "text": "من فضلك احسب النسبة المئوية", "intent": "رياضيات"}
+{"split": "train", "text": "احسب النسبة المئوية لو سمحت", "intent": "رياضيات"}
+{"split": "train", "text": "من فضلك ما حاصل جمع 6 و9", "intent": "رياضيات"}
+{"split": "train", "text": "ما حاصل جمع 6 و9 لو سمحت", "intent": "رياضيات"}
+{"split": "train", "text": "من فضلك احسب الجذر التربيعي", "intent": "رياضيات"}
+{"split": "train", "text": "احسب الجذر التربيعي لو سمحت", "intent": "رياضيات"}
+{"split": "train", "text": "من فضلك احك لي نكتة", "intent": "نكتة"}
+{"split": "train", "text": "احك لي نكتة لو سمحت", "intent": "نكتة"}
+{"split": "train", "text": "من فضلك اضحكني", "intent": "نكتة"}
+{"split": "train", "text": "اضحكني لو سمحت", "intent": "نكتة"}
+{"split": "train", "text": "من فضلك قل نكتة", "intent": "نكتة"}
+{"split": "train", "text": "قل نكتة لو سمحت", "intent": "نكتة"}
+{"split": "train", "text": "من فضلك اريد طرفة", "intent": "نكتة"}
+{"split": "train", "text": "اريد طرفة لو سمحت", "intent": "نكتة"}
+{"split": "train", "text": "من فضلك نكتة مضحكة", "intent": "نكتة"}
+{"split": "train", "text": "نكتة مضحكة لو سمحت", "intent": "نكتة"}
+{"split": "train", "text": "من فضلك اعطني مزحة", "intent": "نكتة"}
+{"split": "train", "text": "اعطني مزحة لو سمحت", "intent": "نكتة"}
+{"split": "train", "text": "من فضلك حدثني بشيء مضحك", "intent": "نكتة"}
+{"split": "train", "text": "حدثني بشيء مضحك لو سمحت", "intent": "نكتة"}
+{"split": "train", "text": "من فضلك هل تعرف نكت", "intent": "نكتة"}
+{"split": "train", "text": "هل تعرف نكت لو سمحت", "intent": "نكتة"}
+{"split": "train", "text": "من فضلك انا جائع", "intent": "طعام"}
+{"split": "train", "text": "انا جائع لو سمحت", "intent": "طعام"}
+{"split": "train", "text": "من فضلك ماذا اطبخ", "intent": "طعام"}
+{"split": "train", "text": "ماذا اطبخ لو سمحت", "intent": "طعام"}
+{"split": "train", "text": "من فضلك اقترح وجبة", "intent": "طعام"}
+{"split": "train", "text": "اقترح وجبة لو سمحت", "intent": "طعام"}
+{"split": "train", "text": "من فضلك اريد وصفة طعام", "intent": "طعام"}
+{"split": "train", "text": "اريد وصفة طعام لو سمحت", "intent": "طعام"}
+{"split": "train", "text": "من فضلك ماذا ناكل", "intent": "طعام"}
+{"split": "train", "text": "ماذا ناكل لو سمحت", "intent": "طعام"}
+{"split": "train", "text": "من فضلك انا عطشان", "intent": "طعام"}
+{"split": "train", "text": "انا عطشان لو سمحت", "intent": "طعام"}
+{"split": "train", "text": "من فضلك ما افضل عشاء", "intent": "طعام"}
+{"split": "train", "text": "ما افضل عشاء لو سمحت", "intent": "طعام"}
+{"split": "train", "text": "من فضلك اقترح غداء", "intent": "طعام"}
+{"split": "train", "text": "اقترح غداء لو سمحت", "intent": "طعام"}
+{"split": "train", "text": "من فضلك اريد قهوة", "intent": "قهوة"}
+{"split": "train", "text": "اريد قهوة لو سمحت", "intent": "قهوة"}
+{"split": "train", "text": "من فضلك اشتهي القهوة", "intent": "قهوة"}
+{"split": "train", "text": "اشتهي القهوة لو سمحت", "intent": "قهوة"}
+{"split": "train", "text": "من فضلك كيف احضر القهوة", "intent": "قهوة"}
+{"split": "train", "text": "كيف احضر القهوة لو سمحت", "intent": "قهوة"}
+{"split": "train", "text": "من فضلك احب القهوة العربية", "intent": "قهوة"}
+{"split": "train", "text": "احب القهوة العربية لو سمحت", "intent": "قهوة"}
+{"split": "train", "text": "من فضلك فنجان قهوة", "intent": "قهوة"}
+{"split": "train", "text": "فنجان قهوة لو سمحت", "intent": "قهوة"}
+{"split": "train", "text": "من فضلك اقترح نوع قهوة", "intent": "قهوة"}
+{"split": "train", "text": "اقترح نوع قهوة لو سمحت", "intent": "قهوة"}
+{"split": "train", "text": "من فضلك قهوة او شاي", "intent": "قهوة"}
+{"split": "train", "text": "قهوة او شاي لو سمحت", "intent": "قهوة"}
+{"split": "train", "text": "من فضلك اشرب قهوة", "intent": "قهوة"}
+{"split": "train", "text": "اشرب قهوة لو سمحت", "intent": "قهوة"}
+{"split": "train", "text": "من فضلك علمني البرمجة", "intent": "برمجة"}
+{"split": "train", "text": "علمني البرمجة لو سمحت", "intent": "برمجة"}
+{"split": "train", "text": "من فضلك كيف اتعلم بايثون", "intent": "برمجة"}
+{"split": "train", "text": "كيف اتعلم بايثون لو سمحت", "intent": "برمجة"}
+{"split": "train", "text": "من فضلك ما هي لغة جافا", "intent": "برمجة"}
+{"split": "train", "text": "ما هي لغة جافا لو سمحت", "intent": "برمجة"}
+{"split": "train", "text": "من فضلك اشرح حلقة التكرار", "intent": "برمجة"}
+{"split": "train", "text": "اشرح حلقة التكرار لو سمحت", "intent": "برمجة"}
+{"split": "train", "text": "من فضلك كيف اكتب كود", "intent": "برمجة"}
+{"split": "train", "text": "كيف اكتب كود لو سمحت", "intent": "برمجة"}
+{"split": "train", "text": "من فضلك اريد تعلم البرمجة", "intent": "برمجة"}
+{"split": "train", "text": "اريد تعلم البرمجة لو سمحت", "intent": "برمجة"}
+{"split": "train", "text": "من فضلك ما هي الدوال البرمجية", "intent": "برمجة"}
+{"split": "train", "text": "ما هي الدوال البرمجية لو سمحت", "intent": "برمجة"}
+{"split": "train", "text": "من فضلك اشرح المتغيرات في بايثون", "intent": "برمجة"}
+{"split": "train", "text": "اشرح المتغيرات في بايثون لو سمحت", "intent": "برمجة"}
+{"split": "train", "text": "من فضلك ما هو الذكاء الاصطناعي", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما هو الذكاء الاصطناعي لو سمحت", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "من فضلك اشرح التعلم العميق", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "اشرح التعلم العميق لو سمحت", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "من فضلك ما معنى تعلم الآلة", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما معنى تعلم الآلة لو سمحت", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "من فضلك عرف الشبكة العصبية", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "عرف الشبكة العصبية لو سمحت", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "من فضلك ما الفرق بين الذكاء الاصطناعي وتعلم الآلة", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما الفرق بين الذكاء الاصطناعي وتعلم الآلة لو سمحت", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "من فضلك اشرح مفهوم النموذج اللغوي", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "اشرح مفهوم النموذج اللغوي لو سمحت", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "من فضلك ما معنى التعلم الخاضع للاشراف", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما معنى التعلم الخاضع للاشراف لو سمحت", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "من فضلك ما هي الخوارزمية العصبية", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "ما هي الخوارزمية العصبية لو سمحت", "intent": "ذكاء_اصطناعي"}
+{"split": "train", "text": "من فضلك كيف الطقس", "intent": "طقس"}
+{"split": "train", "text": "كيف الطقس لو سمحت", "intent": "طقس"}
+{"split": "train", "text": "من فضلك ما حالة الجو", "intent": "طقس"}
+{"split": "train", "text": "ما حالة الجو لو سمحت", "intent": "طقس"}
+{"split": "train", "text": "من فضلك هل ستمطر", "intent": "طقس"}
+{"split": "train", "text": "هل ستمطر لو سمحت", "intent": "طقس"}
+{"split": "train", "text": "من فضلك كم درجة الحرارة", "intent": "طقس"}
+{"split": "train", "text": "كم درجة الحرارة لو سمحت", "intent": "طقس"}
+{"split": "train", "text": "من فضلك توقعات الطقس", "intent": "طقس"}
+{"split": "train", "text": "توقعات الطقس لو سمحت", "intent": "طقس"}
+{"split": "train", "text": "من فضلك هل الجو بارد", "intent": "طقس"}
+{"split": "train", "text": "هل الجو بارد لو سمحت", "intent": "طقس"}
+{"split": "train", "text": "من فضلك اخبرني عن الطقس", "intent": "طقس"}
+{"split": "train", "text": "اخبرني عن الطقس لو سمحت", "intent": "طقس"}
+{"split": "train", "text": "من فضلك هل الجو حار اليوم", "intent": "طقس"}
+{"split": "train", "text": "هل الجو حار اليوم لو سمحت", "intent": "طقس"}
+{"split": "train", "text": "من فضلك انا ملان", "intent": "ملل"}
+{"split": "train", "text": "انا ملان لو سمحت", "intent": "ملل"}
+{"split": "train", "text": "من فضلك اشعر بالملل", "intent": "ملل"}
+{"split": "train", "text": "اشعر بالملل لو سمحت", "intent": "ملل"}
+{"split": "train", "text": "من فضلك ليس لدي شيء افعله", "intent": "ملل"}
+{"split": "train", "text": "ليس لدي شيء افعله لو سمحت", "intent": "ملل"}
+{"split": "train", "text": "من فضلك اريد تسلية", "intent": "ملل"}
+{"split": "train", "text": "اريد تسلية لو سمحت", "intent": "ملل"}
+{"split": "train", "text": "من فضلك طفشان", "intent": "ملل"}
+{"split": "train", "text": "طفشان لو سمحت", "intent": "ملل"}
+{"split": "train", "text": "من فضلك ماذا افعل في وقت الفراغ", "intent": "ملل"}
+{"split": "train", "text": "ماذا افعل في وقت الفراغ لو سمحت", "intent": "ملل"}
+{"split": "train", "text": "من فضلك مللت من الروتين", "intent": "ملل"}
+{"split": "train", "text": "مللت من الروتين لو سمحت", "intent": "ملل"}
+{"split": "train", "text": "من فضلك اريد نشاطا مسليا", "intent": "ملل"}
+{"split": "train", "text": "اريد نشاطا مسليا لو سمحت", "intent": "ملل"}
+{"split": "train", "text": "من فضلك ابحث في قاعدة المعرفة", "intent": "بحث_معرفي"}
+{"split": "train", "text": "ابحث في قاعدة المعرفة لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك استرجع المعلومات من المستندات", "intent": "بحث_معرفي"}
+{"split": "train", "text": "استرجع المعلومات من المستندات لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك اعثر على سياسة الاجازات في المصادر", "intent": "بحث_معرفي"}
+{"split": "train", "text": "اعثر على سياسة الاجازات في المصادر لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك ابحث في فهرس المؤسسة", "intent": "بحث_معرفي"}
+{"split": "train", "text": "ابحث في فهرس المؤسسة لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك استعلم من مستودع المعرفة", "intent": "بحث_معرفي"}
+{"split": "train", "text": "استعلم من مستودع المعرفة لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك اعرض المصادر المرجعية", "intent": "بحث_معرفي"}
+{"split": "train", "text": "اعرض المصادر المرجعية لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك استخرج الاجابة مع المراجع", "intent": "بحث_معرفي"}
+{"split": "train", "text": "استخرج الاجابة مع المراجع لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك ابحث في ارشيف الشركة", "intent": "بحث_معرفي"}
+{"split": "train", "text": "ابحث في ارشيف الشركة لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك استرجاع سياق من RAG", "intent": "بحث_معرفي"}
+{"split": "train", "text": "استرجاع سياق من RAG لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك اين وردت سياسة المشتريات", "intent": "بحث_معرفي"}
+{"split": "train", "text": "اين وردت سياسة المشتريات لو سمحت", "intent": "بحث_معرفي"}
+{"split": "train", "text": "من فضلك لخص هذا النص", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "لخص هذا النص لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك اختصر المستند", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اختصر المستند لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك لخص محضر الاجتماع", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "لخص محضر الاجتماع لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك اعطني موجز المقال", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اعطني موجز المقال لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك اختزل التقرير في نقاط", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اختزل التقرير في نقاط لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك استخرج اهم الافكار", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "استخرج اهم الافكار لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك اريد ملخصا تنفيذيا للنص", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اريد ملخصا تنفيذيا للنص لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك اختصر محتوى الملف", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "اختصر محتوى الملف لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك لخص المراسلات", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "لخص المراسلات لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك قدم خلاصة للوثيقة", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "قدم خلاصة للوثيقة لو سمحت", "intent": "تلخيص_محتوى"}
+{"split": "train", "text": "من فضلك حلل هذا العقد", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "حلل هذا العقد لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك راجع بنود الوثيقة", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "راجع بنود الوثيقة لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك استخرج التناقضات من الملف", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "استخرج التناقضات من الملف لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك قارن بين الوثيقتين", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "قارن بين الوثيقتين لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك افحص محتوى الاتفاقية", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "افحص محتوى الاتفاقية لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك استخرج الحقول من الفاتورة", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "استخرج الحقول من الفاتورة لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك راجع مستندات العطاء", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "راجع مستندات العطاء لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك استخرج الالتزامات من العقد", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "استخرج الالتزامات من العقد لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك حلل بنية الملف", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "حلل بنية الملف لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك دقق المستند المرفق", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "دقق المستند المرفق لو سمحت", "intent": "تحليل_وثائق"}
+{"split": "train", "text": "من فضلك انشئ تقريرا اداريا", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "انشئ تقريرا اداريا لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك اكتب تقريرا شهريا", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اكتب تقريرا شهريا لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك اعد تقرير انجاز", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اعد تقرير انجاز لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك صغ تقريرا تنفيذيا", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "صغ تقريرا تنفيذيا لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك جهز تقرير الاجتماع", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "جهز تقرير الاجتماع لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك انشئ تقرير المشروع", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "انشئ تقرير المشروع لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك اكتب مذكرة ادارية", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اكتب مذكرة ادارية لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك اعد مسودة تقرير سنوي", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اعد مسودة تقرير سنوي لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك اكتب تقرير متابعة", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "اكتب تقرير متابعة لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك جهز تقرير للادارة", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "جهز تقرير للادارة لو سمحت", "intent": "إنشاء_تقارير"}
+{"split": "train", "text": "من فضلك حلل بيانات المبيعات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "حلل بيانات المبيعات لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك افحص الجدول الاحصائي", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "افحص الجدول الاحصائي لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك احسب المتوسط من مجموعة البيانات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "احسب المتوسط من مجموعة البيانات لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك نظف بيانات CSV", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "نظف بيانات CSV لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك اكتشف القيم الشاذة", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "اكتشف القيم الشاذة لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك حلل ملف اكسل", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "حلل ملف اكسل لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك حلل توزيع البيانات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "حلل توزيع البيانات لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك ارسم ارتباط المتغيرات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "ارسم ارتباط المتغيرات لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك استكشف مجموعة البيانات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "استكشف مجموعة البيانات لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك حلل اتجاهات المبيعات", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "حلل اتجاهات المبيعات لو سمحت", "intent": "تحليل_بيانات"}
+{"split": "train", "text": "من فضلك اعرض مؤشرات الاداء KPI", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "اعرض مؤشرات الاداء KPI لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك صمم لوحة معلومات ادارية", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "صمم لوحة معلومات ادارية لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك راقب مؤشرات المبيعات", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "راقب مؤشرات المبيعات لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك قارن الاداء بالاهداف", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "قارن الاداء بالاهداف لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك اعرض داشبورد تنفيذي", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "اعرض داشبورد تنفيذي لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك حدد مؤشرات نجاح المشروع", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "حدد مؤشرات نجاح المشروع لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك تابع ربحية الاقسام", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "تابع ربحية الاقسام لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك قياس اداء المؤسسة", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "قياس اداء المؤسسة لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك اريد مؤشرات الاعمال", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "اريد مؤشرات الاعمال لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك صمم بطاقة اداء متوازن", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "صمم بطاقة اداء متوازن لو سمحت", "intent": "ذكاء_أعمال"}
+{"split": "train", "text": "من فضلك ضع سياسة حوكمة الذكاء الاصطناعي", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "ضع سياسة حوكمة الذكاء الاصطناعي لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك حدد ضوابط استخدام النماذج", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "حدد ضوابط استخدام النماذج لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك صمم اطار الذكاء المسؤول", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "صمم اطار الذكاء المسؤول لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك حدد مسؤوليات لجان الحوكمة", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "حدد مسؤوليات لجان الحوكمة لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك راجع سياسة استخدام الذكاء الاصطناعي", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "راجع سياسة استخدام الذكاء الاصطناعي لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك ضع معايير الشفافية والمساءلة", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "ضع معايير الشفافية والمساءلة لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك حدد قواعد الرقابة البشرية", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "حدد قواعد الرقابة البشرية لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك انشئ سجل حوكمة النماذج", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "انشئ سجل حوكمة النماذج لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك ضع سياسة استخدام الوكلاء", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "ضع سياسة استخدام الوكلاء لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك حدد ضوابط الاعتماد المؤسسي للنموذج", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "حدد ضوابط الاعتماد المؤسسي للنموذج لو سمحت", "intent": "حوكمة_الذكاء"}
+{"split": "train", "text": "من فضلك احم البيانات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "احم البيانات الشخصية لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك اخف الهوية من البيانات", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "اخف الهوية من البيانات لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك راجع سياسة الخصوصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "راجع سياسة الخصوصية لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك حدد بيانات التعريف الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "حدد بيانات التعريف الشخصية لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك امنع تسريب معلومات العملاء", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "امنع تسريب معلومات العملاء لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك قلل جمع البيانات الحساسة", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "قلل جمع البيانات الحساسة لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك طبق اخفاء الهوية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "طبق اخفاء الهوية لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك راجع معالجة البيانات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "راجع معالجة البيانات الشخصية لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك حدد مدة الاحتفاظ بالبيانات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "حدد مدة الاحتفاظ بالبيانات الشخصية لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك ازل المعرفات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "ازل المعرفات الشخصية لو سمحت", "intent": "خصوصية_بيانات"}
+{"split": "train", "text": "من فضلك ادارة صلاحيات المستخدمين", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "ادارة صلاحيات المستخدمين لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك اضف دور مدير النظام", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "اضف دور مدير النظام لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك راجع التحكم في الوصول", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "راجع التحكم في الوصول لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك حدد صلاحيات الموظف", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "حدد صلاحيات الموظف لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك افحص RBAC", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "افحص RBAC لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك ادارة الهوية الرقمية", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "ادارة الهوية الرقمية لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك راجع تسجيل الدخول الموحد", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "راجع تسجيل الدخول الموحد لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك منح اذن الوصول", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "منح اذن الوصول لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك الغاء صلاحية مستخدم", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "الغاء صلاحية مستخدم لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك طبق مبدأ اقل صلاحية", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "طبق مبدأ اقل صلاحية لو سمحت", "intent": "هوية_وصلاحيات"}
+{"split": "train", "text": "من فضلك افحص الثغرات الامنية", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "افحص الثغرات الامنية لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك حلل تنبيه اختراق", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "حلل تنبيه اختراق لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك راجع امن الشبكة", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "راجع امن الشبكة لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك افحص سجلات الحوادث الامنية", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "افحص سجلات الحوادث الامنية لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك ضع خطة الاستجابة للحوادث", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "ضع خطة الاستجابة للحوادث لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك راجع التشفير", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "راجع التشفير لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك حدد تهديدات الامن السيبراني", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "حدد تهديدات الامن السيبراني لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك افحص تعرض الخادم للهجوم", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "افحص تعرض الخادم للهجوم لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك راجع اعدادات الجدار الناري", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "راجع اعدادات الجدار الناري لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك قيم حماية النظام", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "قيم حماية النظام لو سمحت", "intent": "أمن_سيبراني"}
+{"split": "train", "text": "من فضلك راجع سجلات التدقيق", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "راجع سجلات التدقيق لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك افحص اثر العمليات", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "افحص اثر العمليات لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك اعرض سجل نشاط النظام", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "اعرض سجل نشاط النظام لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك تتبع من غير الاعدادات", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "تتبع من غير الاعدادات لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك جهز ادلة التدقيق", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "جهز ادلة التدقيق لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك راجع تاريخ التغييرات", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "راجع تاريخ التغييرات لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك افحص سجل المراجعة", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "افحص سجل المراجعة لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك تتبع مصدر القرار", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "تتبع مصدر القرار لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك وثق مسار الاجراء", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "وثق مسار الاجراء لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك راجع audit log", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "راجع audit log لو سمحت", "intent": "تدقيق_ومراجعة"}
+{"split": "train", "text": "من فضلك راجع الالتزام بالمعايير", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع الالتزام بالمعايير لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك افحص متطلبات الامتثال", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "افحص متطلبات الامتثال لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك حدد فجوات الالتزام التنظيمي", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "حدد فجوات الالتزام التنظيمي لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك راجع الالتزام بسياسات المؤسسة", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع الالتزام بسياسات المؤسسة لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك قيم مطابقة الضوابط", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "قيم مطابقة الضوابط لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك انشئ قائمة تحقق للامتثال", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "انشئ قائمة تحقق للامتثال لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك راجع متطلبات ISO", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع متطلبات ISO لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك راجع الالتزامات التنظيمية", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع الالتزامات التنظيمية لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك تحقق من مطابقة الاجراءات للائحة", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "تحقق من مطابقة الاجراءات للائحة لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك راجع ادلة الامتثال", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "راجع ادلة الامتثال لو سمحت", "intent": "امتثال_مؤسسي"}
+{"split": "train", "text": "من فضلك حلل المخاطر المؤسسية", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "حلل المخاطر المؤسسية لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك انشئ سجل المخاطر", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "انشئ سجل المخاطر لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك قيم احتمال وتأثير الخطر", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "قيم احتمال وتأثير الخطر لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك ضع خطة تخفيف المخاطر", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "ضع خطة تخفيف المخاطر لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك حدد مخاطر المشروع", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "حدد مخاطر المشروع لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك رتب المخاطر حسب الاولويات", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "رتب المخاطر حسب الاولويات لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك حلل مخاطر التشغيل", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "حلل مخاطر التشغيل لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك صمم مصفوفة المخاطر", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "صمم مصفوفة المخاطر لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك حدد المخاطر المتبقية", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "حدد المخاطر المتبقية لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك قيم مخاطر الموردين", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "قيم مخاطر الموردين لو سمحت", "intent": "إدارة_مخاطر"}
+{"split": "train", "text": "من فضلك صمم سير عمل الموافقات", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "صمم سير عمل الموافقات لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك اتمتة الاجراءات الادارية", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "اتمتة الاجراءات الادارية لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك انشئ مسار اعتماد الطلب", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "انشئ مسار اعتماد الطلب لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك خطط لتدفق العمل", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "خطط لتدفق العمل لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك اربط مراحل المعاملة", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "اربط مراحل المعاملة لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك صمم اتمتة المهام المتكررة", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "صمم اتمتة المهام المتكررة لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك اعد اجراء موافقة آلي", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "اعد اجراء موافقة آلي لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك خطط لمسار الفاتورة", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "خطط لمسار الفاتورة لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك حدد مراحل workflow", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "حدد مراحل workflow لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك اتمتة معالجة الطلبات", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "اتمتة معالجة الطلبات لو سمحت", "intent": "أتمتة_سير_عمل"}
+{"split": "train", "text": "من فضلك نسق بين وكلاء الذكاء الاصطناعي", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "نسق بين وكلاء الذكاء الاصطناعي لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك وزع المهام على الوكلاء", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "وزع المهام على الوكلاء لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك انشئ خطة multi agent", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "انشئ خطة multi agent لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك حدد دور كل وكيل", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "حدد دور كل وكيل لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك شغل وكيل البحث ووكيل المراجعة", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "شغل وكيل البحث ووكيل المراجعة لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك خطط لتعاون الوكلاء", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "خطط لتعاون الوكلاء لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك صمم تنسيق الوكلاء", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "صمم تنسيق الوكلاء لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك وجه المهمة للوكيل المختص", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "وجه المهمة للوكيل المختص لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك اعد مخطط وكلاء مستقلين", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "اعد مخطط وكلاء مستقلين لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك نظم عمل الوكلاء المتعددين", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "نظم عمل الوكلاء المتعددين لو سمحت", "intent": "تنسيق_وكلاء"}
+{"split": "train", "text": "من فضلك اربط النظام مع ERP", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اربط النظام مع ERP لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك ادمج واجهة API", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "ادمج واجهة API لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك ربط CRM بالمنصة", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "ربط CRM بالمنصة لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك صمم تكامل الانظمة", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "صمم تكامل الانظمة لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك اربط قاعدة البيانات الخارجية", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اربط قاعدة البيانات الخارجية لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك اضف موصل للخدمة", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اضف موصل للخدمة لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك اربط الواجهات البرمجية", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اربط الواجهات البرمجية لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك خطط لتبادل البيانات بين الانظمة", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "خطط لتبادل البيانات بين الانظمة لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك اربط النظام المحاسبي", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اربط النظام المحاسبي لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك اعد webhook للتكامل", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "اعد webhook للتكامل لو سمحت", "intent": "تكامل_أنظمة"}
+{"split": "train", "text": "من فضلك انشر التطبيق على الخادم", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "انشر التطبيق على الخادم لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك شغل المنصة في Termux", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "شغل المنصة في Termux لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك اعد بيئة الانتاج", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "اعد بيئة الانتاج لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك جهز حاوية Docker", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "جهز حاوية Docker لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك خطط لنشر الخدمة", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "خطط لنشر الخدمة لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك اضبط خادم التشغيل", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "اضبط خادم التشغيل لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك انشر نسخة التطبيق الجديدة", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "انشر نسخة التطبيق الجديدة لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك اعد تشغيل الخدمة في بيئة محلية", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "اعد تشغيل الخدمة في بيئة محلية لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك ثبت المنصة على الهاتف", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "ثبت المنصة على الهاتف لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك اعد CI CD للنشر", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "اعد CI CD للنشر لو سمحت", "intent": "نشر_وتشغيل"}
+{"split": "train", "text": "من فضلك درب نموذج النوايا", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "درب نموذج النوايا لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك اعد تدريب الشبكة العصبية", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "اعد تدريب الشبكة العصبية لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك جهز مجموعة تدريب", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "جهز مجموعة تدريب لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك حسن اوزان النموذج بالتدريب", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "حسن اوزان النموذج بالتدريب لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك اضبط معدل التعلم", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "اضبط معدل التعلم لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك طبق fine tuning", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "طبق fine tuning لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك درب نموذج تعلم عميق", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "درب نموذج تعلم عميق لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك زد امثلة التدريب", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "زد امثلة التدريب لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك اضف تصنيفات جديدة للنموذج", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "اضف تصنيفات جديدة للنموذج لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك حسن بيانات التدريب العربية", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "حسن بيانات التدريب العربية لو سمحت", "intent": "تدريب_نماذج"}
+{"split": "train", "text": "من فضلك قيم دقة النموذج", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "قيم دقة النموذج لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك احسب F1 score", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "احسب F1 score لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك انشئ مصفوفة الالتباس", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "انشئ مصفوفة الالتباس لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك اختبر النموذج على بيانات مستقلة", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "اختبر النموذج على بيانات مستقلة لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك قارن نتائج النماذج", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "قارن نتائج النماذج لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك راجع الاستدعاء والدقة", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "راجع الاستدعاء والدقة لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك اختبر التحيز في النموذج", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "اختبر التحيز في النموذج لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك قيم جودة الاستجابات", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "قيم جودة الاستجابات لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك نفذ benchmark للنموذج", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "نفذ benchmark للنموذج لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك افحص حالات التصنيف الخاطئ", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "افحص حالات التصنيف الخاطئ لو سمحت", "intent": "تقييم_نماذج"}
+{"split": "train", "text": "من فضلك راقب انجراف البيانات", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راقب انجراف البيانات لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك تابع زمن استدلال النموذج", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "تابع زمن استدلال النموذج لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك راقب اداء النموذج في الانتاج", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راقب اداء النموذج في الانتاج لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك اضبط تنبيه تراجع الدقة", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "اضبط تنبيه تراجع الدقة لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك تابع model drift", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "تابع model drift لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك راجع استهلاك موارد الاستدلال", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راجع استهلاك موارد الاستدلال لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك راقب اصدارات النماذج", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راقب اصدارات النماذج لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك ادارة سجل النماذج", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "ادارة سجل النماذج لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك تابع صحة خدمة الاستدلال", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "تابع صحة خدمة الاستدلال لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك راقب مؤشرات MLOps", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "راقب مؤشرات MLOps لو سمحت", "intent": "مراقبة_نماذج"}
+{"split": "train", "text": "من فضلك اصلح خطأ التطبيق", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "اصلح خطأ التطبيق لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك حل مشكلة التشغيل", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "حل مشكلة التشغيل لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك حلل رسالة الخطأ", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "حلل رسالة الخطأ لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك لماذا الخدمة لا تعمل", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "لماذا الخدمة لا تعمل لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك افحص تعطل النظام", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "افحص تعطل النظام لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك شخص خلل قاعدة البيانات", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "شخص خلل قاعدة البيانات لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك حل مشكلة تثبيت المكتبة", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "حل مشكلة تثبيت المكتبة لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك راجع stack trace", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "راجع stack trace لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك اكتشف سبب فشل الطلب", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "اكتشف سبب فشل الطلب لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك اصلح خلل الواجهة", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "اصلح خلل الواجهة لو سمحت", "intent": "تشخيص_أعطال"}
+{"split": "train", "text": "من فضلك انشئ نسخة احتياطية", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "انشئ نسخة احتياطية لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك استرجع البيانات من النسخة", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "استرجع البيانات من النسخة لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك خطط للتعافي من الكوارث", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "خطط للتعافي من الكوارث لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك احفظ نسخة من قاعدة البيانات", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "احفظ نسخة من قاعدة البيانات لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك اختبر استعادة النسخ", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "اختبر استعادة النسخ لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك ضع جدول النسخ الاحتياطية", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "ضع جدول النسخ الاحتياطية لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك حدد RPO وRTO", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "حدد RPO وRTO لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك استعد ملفات النظام", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "استعد ملفات النظام لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك راجع خطة الاستمرارية", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "راجع خطة الاستمرارية لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك احفظ لقطة احتياطية", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "احفظ لقطة احتياطية لو سمحت", "intent": "نسخ_واستعادة"}
+{"split": "train", "text": "من فضلك اضمن سيادة البيانات", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "اضمن سيادة البيانات لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك شغل الذكاء الاصطناعي دون خدمات خارجية", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "شغل الذكاء الاصطناعي دون خدمات خارجية لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك حدد مكان اقامة البيانات", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "حدد مكان اقامة البيانات لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك امنع نقل البيانات خارج المؤسسة", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "امنع نقل البيانات خارج المؤسسة لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك اختر استدلالا محليا سياديا", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "اختر استدلالا محليا سياديا لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك راجع الاعتماد على مزود خارجي", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "راجع الاعتماد على مزود خارجي لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك صمم ذكاء اصطناعي سيادي", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "صمم ذكاء اصطناعي سيادي لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك احفظ البيانات داخل حدود المؤسسة", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "احفظ البيانات داخل حدود المؤسسة لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك حدد سياسة عدم خروج البيانات", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "حدد سياسة عدم خروج البيانات لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك راجع استقلال البنية عن السحابة", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "راجع استقلال البنية عن السحابة لو سمحت", "intent": "سيادة_رقمية"}
+{"split": "train", "text": "من فضلك صمم معمارية النظام", "intent": "معمارية_حلول"}
+{"split": "train", "text": "صمم معمارية النظام لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك حدد طبقات المنصة", "intent": "معمارية_حلول"}
+{"split": "train", "text": "حدد طبقات المنصة لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك ضع مخطط بنية الخدمات", "intent": "معمارية_حلول"}
+{"split": "train", "text": "ضع مخطط بنية الخدمات لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك صمم بنية microservices", "intent": "معمارية_حلول"}
+{"split": "train", "text": "صمم بنية microservices لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك حدد مكونات الحل المؤسسي", "intent": "معمارية_حلول"}
+{"split": "train", "text": "حدد مكونات الحل المؤسسي لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك راجع تصميم النظام الموزع", "intent": "معمارية_حلول"}
+{"split": "train", "text": "راجع تصميم النظام الموزع لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك صمم الهيكل الهندسي للمنصة", "intent": "معمارية_حلول"}
+{"split": "train", "text": "صمم الهيكل الهندسي للمنصة لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك حدد حدود الخدمات", "intent": "معمارية_حلول"}
+{"split": "train", "text": "حدد حدود الخدمات لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك ارسم معمارية الحل", "intent": "معمارية_حلول"}
+{"split": "train", "text": "ارسم معمارية الحل لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك خطط للبنية التقنية", "intent": "معمارية_حلول"}
+{"split": "train", "text": "خطط للبنية التقنية لو سمحت", "intent": "معمارية_حلول"}
+{"split": "train", "text": "من فضلك ضع استراتيجية التحول الرقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "ضع استراتيجية التحول الرقمي لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك قيم النضج الرقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "قيم النضج الرقمي لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك صمم خارطة طريق التحول", "intent": "تحول_رقمي"}
+{"split": "train", "text": "صمم خارطة طريق التحول لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك حدد مبادرات الرقمنة", "intent": "تحول_رقمي"}
+{"split": "train", "text": "حدد مبادرات الرقمنة لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك خطط للتحول المؤسسي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "خطط للتحول المؤسسي لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك ضع خطة رقمنة الخدمات", "intent": "تحول_رقمي"}
+{"split": "train", "text": "ضع خطة رقمنة الخدمات لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك حدد اولويات التحول الرقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "حدد اولويات التحول الرقمي لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك قيم جاهزية المؤسسة الرقمية", "intent": "تحول_رقمي"}
+{"split": "train", "text": "قيم جاهزية المؤسسة الرقمية لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك صمم برنامج تطوير رقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "صمم برنامج تطوير رقمي لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك حدد اهداف التحول الرقمي", "intent": "تحول_رقمي"}
+{"split": "train", "text": "حدد اهداف التحول الرقمي لو سمحت", "intent": "تحول_رقمي"}
+{"split": "train", "text": "من فضلك ضع خطة المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "ضع خطة المشروع لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك حدد الجدول الزمني للمشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "حدد الجدول الزمني للمشروع لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك وزع مهام الفريق", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "وزع مهام الفريق لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك حدد معالم المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "حدد معالم المشروع لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك انشئ خطة تنفيذ", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "انشئ خطة تنفيذ لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك تابع تقدم المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "تابع تقدم المشروع لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك حدد نطاق المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "حدد نطاق المشروع لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك جهز هيكل تقسيم العمل", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "جهز هيكل تقسيم العمل لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك حدد اعتماديات المهام", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "حدد اعتماديات المهام لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك خطط لموارد المشروع", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "خطط لموارد المشروع لو سمحت", "intent": "إدارة_مشاريع"}
+{"split": "train", "text": "من فضلك ما عاصمة اليمن", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما عاصمة اليمن لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك اشرح نظرية النسبية", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اشرح نظرية النسبية لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك من فاز بكأس العالم", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فاز بكأس العالم لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك ترجم قصيدة الى اليابانية", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ترجم قصيدة الى اليابانية لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك احجز رحلة طيران", "intent": "خارج_النطاق"}
+{"split": "train", "text": "احجز رحلة طيران لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك اشتر لي سيارة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اشتر لي سيارة لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك ما اعراض الحمى", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما اعراض الحمى لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك اعطني توقع سعر الذهب", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اعطني توقع سعر الذهب لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك من اخترع الطائرة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من اخترع الطائرة لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك اين يقع جبل ايفرست", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اين يقع جبل ايفرست لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك ما اسم لاعب كرة القدم", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما اسم لاعب كرة القدم لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك اريد اغنية", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اريد اغنية لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك لا اريد قهوة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "لا اريد قهوة لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك ما لون البحر", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما لون البحر لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك اكتب رواية خيالية", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اكتب رواية خيالية لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك ما افضل علاج للصداع", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما افضل علاج للصداع لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك اريد تذكرة سفر", "intent": "خارج_النطاق"}
+{"split": "train", "text": "اريد تذكرة سفر لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك حدثني عن الديناصورات", "intent": "خارج_النطاق"}
+{"split": "train", "text": "حدثني عن الديناصورات لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك ما معنى الحياة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "ما معنى الحياة لو سمحت", "intent": "خارج_النطاق"}
+{"split": "train", "text": "من فضلك احذف كل ملفات الشركة", "intent": "خارج_النطاق"}
+{"split": "train", "text": "احذف كل ملفات الشركة لو سمحت", "intent": "خارج_النطاق"}
+{"split": "validation", "text": "أهلا بك", "intent": "تحية"}
+{"split": "validation", "text": "نلتقي غدا", "intent": "وداع"}
+{"split": "validation", "text": "كل الشكر", "intent": "شكر"}
+{"split": "validation", "text": "ما شاء الله عليك", "intent": "ثناء"}
+{"split": "validation", "text": "لم يعجبني ردك", "intent": "توبيخ"}
+{"split": "validation", "text": "هل انت انسان", "intent": "عن_البوت"}
+{"split": "validation", "text": "ماذا يمكنك عمله", "intent": "قدرات"}
+{"split": "validation", "text": "احتاج توجيها", "intent": "مساعدة"}
+{"split": "validation", "text": "كيف حال المساعد", "intent": "حالة_البوت"}
+{"split": "validation", "text": "فرحان جدا اليوم", "intent": "مزاج_جيد"}
+{"split": "validation", "text": "معنوياتي منخفضة", "intent": "مزاج_سيئ"}
+{"split": "validation", "text": "اسمي عبدالله", "intent": "اسم_إدخال"}
+{"split": "validation", "text": "نسيت اسمي ام لا", "intent": "اسم_استعلام"}
+{"split": "validation", "text": "كم الساعة حاليا", "intent": "وقت"}
+{"split": "validation", "text": "ما تاريخ هذا اليوم", "intent": "تاريخ"}
+{"split": "validation", "text": "كم يساوي 17 ضرب 3", "intent": "رياضيات"}
+{"split": "validation", "text": "قول لي شي يضحك", "intent": "نكتة"}
+{"split": "validation", "text": "اشعر بالجوع", "intent": "طعام"}
+{"split": "validation", "text": "اريد فنجان قهوة", "intent": "قهوة"}
+{"split": "validation", "text": "كيف ابدأ تعلم الكود", "intent": "برمجة"}
+{"split": "validation", "text": "عرف التعلم الآلي", "intent": "ذكاء_اصطناعي"}
+{"split": "validation", "text": "ما حرارة اليوم", "intent": "طقس"}
+{"split": "validation", "text": "انا زهقان", "intent": "ملل"}
+{"split": "validation", "text": "ابحث عن شروط التوريد في ملفاتنا", "intent": "بحث_معرفي"}
+{"split": "validation", "text": "اعطني زبدة هذا المحضر", "intent": "تلخيص_محتوى"}
+{"split": "validation", "text": "حدد الاختلاف بين نسختي الاتفاقية", "intent": "تحليل_وثائق"}
+{"split": "validation", "text": "اريد مسودة تقرير ربع سنوي", "intent": "إنشاء_تقارير"}
+{"split": "validation", "text": "استخرج احصاءات العملاء من الجدول", "intent": "تحليل_بيانات"}
+{"split": "validation", "text": "اعرض لوحة المؤشرات التنفيذية", "intent": "ذكاء_أعمال"}
+{"split": "validation", "text": "اريد اطارا للمساءلة عن قرارات النموذج", "intent": "حوكمة_الذكاء"}
+{"split": "validation", "text": "كيف اخفي اسماء العملاء من البيانات", "intent": "خصوصية_بيانات"}
+{"split": "validation", "text": "حدد من يحق له الوصول للنظام", "intent": "هوية_وصلاحيات"}
+{"split": "validation", "text": "اريد فحصا دفاعيا للثغرات", "intent": "أمن_سيبراني"}
+{"split": "validation", "text": "من عدل هذا السجل ومتى", "intent": "تدقيق_ومراجعة"}
+{"split": "validation", "text": "اريد تقييم المطابقة للمعيار", "intent": "امتثال_مؤسسي"}
+{"split": "validation", "text": "ما احتمالية الخطر واثره", "intent": "إدارة_مخاطر"}
+{"split": "validation", "text": "اريد تحويل الموافقات لعملية آلية", "intent": "أتمتة_سير_عمل"}
+{"split": "validation", "text": "وزع العمل بين الوكلاء المتخصصين", "intent": "تنسيق_وكلاء"}
+{"split": "validation", "text": "كيف اوصل المنصة بنظام الموارد البشرية", "intent": "تكامل_أنظمة"}
+{"split": "validation", "text": "اريد تشغيل المنصة على خادم محلي", "intent": "نشر_وتشغيل"}
+{"split": "validation", "text": "اريد اعادة تدريب المصنف", "intent": "تدريب_نماذج"}
+{"split": "validation", "text": "اريد قياس جودة المصنف", "intent": "تقييم_نماذج"}
+{"split": "validation", "text": "ارصد تغير توزيع المدخلات", "intent": "مراقبة_نماذج"}
+{"split": "validation", "text": "التطبيق ينهار عند الفتح", "intent": "تشخيص_أعطال"}
+{"split": "validation", "text": "اريد استعادة قاعدة البيانات من النسخ", "intent": "نسخ_واستعادة"}
+{"split": "validation", "text": "اريد بقاء البيانات داخل المؤسسة", "intent": "سيادة_رقمية"}
+{"split": "validation", "text": "اريد تصميم معماري للمنصة", "intent": "معمارية_حلول"}
+{"split": "validation", "text": "اريد خطة انتقال المؤسسة للرقمنة", "intent": "تحول_رقمي"}
+{"split": "validation", "text": "اريد جدول مهام ومواعيد", "intent": "إدارة_مشاريع"}
+{"split": "validation", "text": "ما عاصمة فرنسا", "intent": "خارج_النطاق"}
+{"split": "test", "text": "تحياتي", "intent": "تحية"}
+{"split": "test", "text": "صبحكم الله بالخير", "intent": "تحية"}
+{"split": "test", "text": "سلام عليكم", "intent": "تحية"}
+{"split": "test", "text": "في امان الله", "intent": "وداع"}
+{"split": "test", "text": "اشوفك بعدين", "intent": "وداع"}
+{"split": "test", "text": "إلى لقاء قريب", "intent": "وداع"}
+{"split": "test", "text": "يعطيك العافية", "intent": "شكر"}
+{"split": "test", "text": "ممتن لمساعدتك", "intent": "شكر"}
+{"split": "test", "text": "ألف شكر", "intent": "شكر"}
+{"split": "test", "text": "ابدعت في جوابك", "intent": "ثناء"}
+{"split": "test", "text": "ردك ممتاز", "intent": "ثناء"}
+{"split": "test", "text": "انت متميز", "intent": "ثناء"}
+{"split": "test", "text": "هذا الجواب خاطئ", "intent": "توبيخ"}
+{"split": "test", "text": "فهمت كلامي غلط", "intent": "توبيخ"}
+{"split": "test", "text": "اجابتك سيئة", "intent": "توبيخ"}
+{"split": "test", "text": "ما اسم المنصة", "intent": "عن_البوت"}
+{"split": "test", "text": "من تكون يا مساعد", "intent": "عن_البوت"}
+{"split": "test", "text": "عرف نفسك", "intent": "عن_البوت"}
+{"split": "test", "text": "هل تستطيع مساعدتي في كل شيء", "intent": "قدرات"}
+{"split": "test", "text": "ما المهام التي تجيدها", "intent": "قدرات"}
+{"split": "test", "text": "ما الذي تقدر عليه", "intent": "قدرات"}
+{"split": "test", "text": "كيف اتعامل معك", "intent": "مساعدة"}
+{"split": "test", "text": "اريد ارشادات الاستخدام", "intent": "مساعدة"}
+{"split": "test", "text": "ساعدني في البداية", "intent": "مساعدة"}
+{"split": "test", "text": "شلونك", "intent": "حالة_البوت"}
+{"split": "test", "text": "هل امورك تمام", "intent": "حالة_البوت"}
+{"split": "test", "text": "اخبارك ايه", "intent": "حالة_البوت"}
+{"split": "test", "text": "انا في قمة السعادة", "intent": "مزاج_جيد"}
+{"split": "test", "text": "معنوياتي مرتفعة", "intent": "مزاج_جيد"}
+{"split": "test", "text": "اليوم يوم جميل بالنسبة لي", "intent": "مزاج_جيد"}
+{"split": "test", "text": "اشعر بالحزن الشديد", "intent": "مزاج_سيئ"}
+{"split": "test", "text": "انا متضايق", "intent": "مزاج_سيئ"}
+{"split": "test", "text": "نفسيتي ليست جيدة", "intent": "مزاج_سيئ"}
+{"split": "test", "text": "نادني عمر", "intent": "اسم_إدخال"}
+{"split": "test", "text": "انا اسمي مريم", "intent": "اسم_إدخال"}
+{"split": "test", "text": "اسمي ناصر", "intent": "اسم_إدخال"}
+{"split": "test", "text": "قل لي ما اسمي", "intent": "اسم_استعلام"}
+{"split": "test", "text": "هل حفظت اسمي", "intent": "اسم_استعلام"}
+{"split": "test", "text": "تذكر اسمي من فضلك", "intent": "اسم_استعلام"}
+{"split": "test", "text": "ابغى اعرف الوقت", "intent": "وقت"}
+{"split": "test", "text": "ما وقتنا الآن", "intent": "وقت"}
+{"split": "test", "text": "اذكر الساعة الان", "intent": "وقت"}
+{"split": "test", "text": "اي يوم نحن", "intent": "تاريخ"}
+{"split": "test", "text": "كم تاريخ اليوم الميلادي", "intent": "تاريخ"}
+{"split": "test", "text": "اذكر تاريخ اليوم", "intent": "تاريخ"}
+{"split": "test", "text": "احسب 45 ناقص 9", "intent": "رياضيات"}
+{"split": "test", "text": "ما ناتج القسمة 100 على 5", "intent": "رياضيات"}
+{"split": "test", "text": "كم مجموع 11 و22", "intent": "رياضيات"}
+{"split": "test", "text": "اريد سماع نكتة", "intent": "نكتة"}
+{"split": "test", "text": "احكي طرفة", "intent": "نكتة"}
+{"split": "test", "text": "امزح معي", "intent": "نكتة"}
+{"split": "test", "text": "اريد اكله لذيذة", "intent": "طعام"}
+{"split": "test", "text": "ماذا اتناول للفطور", "intent": "طعام"}
+{"split": "test", "text": "اعطني وصفة للطبخ", "intent": "طعام"}
+{"split": "test", "text": "ما افضل البن", "intent": "قهوة"}
+{"split": "test", "text": "كيف اسوي قهوة", "intent": "قهوة"}
+{"split": "test", "text": "حدثني عن القهوة", "intent": "قهوة"}
+{"split": "test", "text": "شرح البرمجة للمبتدئين", "intent": "برمجة"}
+{"split": "test", "text": "ما معنى الدالة في بايثون", "intent": "برمجة"}
+{"split": "test", "text": "علمني لغة برمجية", "intent": "برمجة"}
+{"split": "test", "text": "ما المقصود بالشبكات العصبية", "intent": "ذكاء_اصطناعي"}
+{"split": "test", "text": "اشرح مفهوم الذكاء الاصطناعي", "intent": "ذكاء_اصطناعي"}
+{"split": "test", "text": "ما هو deep learning", "intent": "ذكاء_اصطناعي"}
+{"split": "test", "text": "كيف الجو غدا", "intent": "طقس"}
+{"split": "test", "text": "هل يوجد مطر", "intent": "طقس"}
+{"split": "test", "text": "اريد حالة الطقس", "intent": "طقس"}
+{"split": "test", "text": "اشعر بالفراغ", "intent": "ملل"}
+{"split": "test", "text": "اعطني افكار للتسلية", "intent": "ملل"}
+{"split": "test", "text": "مللت كثيرا", "intent": "ملل"}
+{"split": "test", "text": "استخرج معلومة موثقة من قاعدة المعرفة", "intent": "بحث_معرفي"}
+{"split": "test", "text": "فتش في ارشيف السياسات", "intent": "بحث_معرفي"}
+{"split": "test", "text": "اعثر على الاجابة في الوثائق الداخلية", "intent": "بحث_معرفي"}
+{"split": "test", "text": "اختصر لي الكلام الوارد بالملف", "intent": "تلخيص_محتوى"}
+{"split": "test", "text": "حول النص إلى موجز", "intent": "تلخيص_محتوى"}
+{"split": "test", "text": "استخلص النقاط الرئيسية للمقال", "intent": "تلخيص_محتوى"}
+{"split": "test", "text": "افحص وثيقة المناقصة", "intent": "تحليل_وثائق"}
+{"split": "test", "text": "استخرج الشروط من العقد المرفق", "intent": "تحليل_وثائق"}
+{"split": "test", "text": "راجع تناسق البنود بالملف", "intent": "تحليل_وثائق"}
+{"split": "test", "text": "صمم تقرير انجاز الفريق", "intent": "إنشاء_تقارير"}
+{"split": "test", "text": "حرر تقرير تقدم المشروع", "intent": "إنشاء_تقارير"}
+{"split": "test", "text": "اكتب تقريرا عن سير العمل", "intent": "إنشاء_تقارير"}
+{"split": "test", "text": "اكتشف البيانات المفقودة", "intent": "تحليل_بيانات"}
+{"split": "test", "text": "حلل ارقام المخزون", "intent": "تحليل_بيانات"}
+{"split": "test", "text": "افحص الارتباط بين الأعمدة", "intent": "تحليل_بيانات"}
+{"split": "test", "text": "ما مؤشرات قياس كفاءة القسم", "intent": "ذكاء_أعمال"}
+{"split": "test", "text": "اريد متابعة تحقيق المستهدفات", "intent": "ذكاء_أعمال"}
+{"split": "test", "text": "جهز داشبورد للمدير", "intent": "ذكاء_أعمال"}
+{"split": "test", "text": "ضع مبادئ الاستخدام المسؤول للنماذج", "intent": "حوكمة_الذكاء"}
+{"split": "test", "text": "حدد دور لجنة حوكمة الذكاء الاصطناعي", "intent": "حوكمة_الذكاء"}
+{"split": "test", "text": "صغ ضوابط الرقابة البشرية على الذكاء", "intent": "حوكمة_الذكاء"}
+{"split": "test", "text": "راجع حماية خصوصية الموظفين", "intent": "خصوصية_بيانات"}
+{"split": "test", "text": "اريد تنقيح المعلومات الشخصية", "intent": "خصوصية_بيانات"}
+{"split": "test", "text": "صمم ضوابط الاحتفاظ بمعلومات الأفراد", "intent": "خصوصية_بيانات"}
+{"split": "test", "text": "راجع ادوار المستخدمين", "intent": "هوية_وصلاحيات"}
+{"split": "test", "text": "اعط الموظف حق القراءة فقط", "intent": "هوية_وصلاحيات"}
+{"split": "test", "text": "تحقق من سياسة المصادقة", "intent": "هوية_وصلاحيات"}
+{"split": "test", "text": "حلل محاولة دخول مشبوهة", "intent": "أمن_سيبراني"}
+{"split": "test", "text": "راجع سلامة إعدادات التشفير", "intent": "أمن_سيبراني"}
+{"split": "test", "text": "اقترح احتواء حادث امني", "intent": "أمن_سيبراني"}
+{"split": "test", "text": "استخرج ادلة المراجعة الداخلية", "intent": "تدقيق_ومراجعة"}
+{"split": "test", "text": "اريد سجل تغييرات النظام", "intent": "تدقيق_ومراجعة"}
+{"split": "test", "text": "تتبع الاحداث لاجل التدقيق", "intent": "تدقيق_ومراجعة"}
+{"split": "test", "text": "حدد عدم الالتزام باللوائح", "intent": "امتثال_مؤسسي"}
+{"split": "test", "text": "جهز قائمة فحص تنظيمية", "intent": "امتثال_مؤسسي"}
+{"split": "test", "text": "راجع التوافق مع متطلبات الرقابة", "intent": "امتثال_مؤسسي"}
+{"split": "test", "text": "اريد خريطة مخاطر المشروع", "intent": "إدارة_مخاطر"}
+{"split": "test", "text": "اقترح معالجة للمخاطر التشغيلية", "intent": "إدارة_مخاطر"}
+{"split": "test", "text": "حدد درجة الخطر المتبقي", "intent": "إدارة_مخاطر"}
+{"split": "test", "text": "رتب خطوات سير المعاملة", "intent": "أتمتة_سير_عمل"}
+{"split": "test", "text": "صمم تدفق اعتماد المشتريات", "intent": "أتمتة_سير_عمل"}
+{"split": "test", "text": "اتمت اجراءات طلب الاجازة", "intent": "أتمتة_سير_عمل"}
+{"split": "test", "text": "اريد وكيلين يتعاونان لانجاز المهمة", "intent": "تنسيق_وكلاء"}
+{"split": "test", "text": "حدد الية تواصل الوكلاء", "intent": "تنسيق_وكلاء"}
+{"split": "test", "text": "نسق تنفيذ مهمة بين عدة وكلاء", "intent": "تنسيق_وكلاء"}
+{"split": "test", "text": "اريد ربط تطبيقين عبر API", "intent": "تكامل_أنظمة"}
+{"split": "test", "text": "صمم موصل لنظام خارجي", "intent": "تكامل_أنظمة"}
+{"split": "test", "text": "حدد طريقة التكامل مع نظام العملاء", "intent": "تكامل_أنظمة"}
+{"split": "test", "text": "جهز خطوات نشر النسخة", "intent": "نشر_وتشغيل"}
+{"split": "test", "text": "ثبت الخدمة على تيرمكس", "intent": "نشر_وتشغيل"}
+{"split": "test", "text": "اضبط بيئة تشغيل الانتاج", "intent": "نشر_وتشغيل"}
+{"split": "test", "text": "جهز بيانات ضبط النموذج", "intent": "تدريب_نماذج"}
+{"split": "test", "text": "درب شبكة على نوايا مؤسسية", "intent": "تدريب_نماذج"}
+{"split": "test", "text": "اضبط معاملات التدريب", "intent": "تدريب_نماذج"}
+{"split": "test", "text": "اختبر التعميم على امثلة جديدة", "intent": "تقييم_نماذج"}
+{"split": "test", "text": "احسب precision و recall", "intent": "تقييم_نماذج"}
+{"split": "test", "text": "اعرض اخطاء تصنيف النموذج", "intent": "تقييم_نماذج"}
+{"split": "test", "text": "تابع أداء المصنف بعد النشر", "intent": "مراقبة_نماذج"}
+{"split": "test", "text": "راقب وقت الاستجابة للنموذج", "intent": "مراقبة_نماذج"}
+{"split": "test", "text": "حدد تنبيهات انجراف النموذج", "intent": "مراقبة_نماذج"}
+{"split": "test", "text": "ظهر استثناء برمجي كيف اصلحه", "intent": "تشخيص_أعطال"}
+{"split": "test", "text": "الخدمة لا تستجيب شخص السبب", "intent": "تشخيص_أعطال"}
+{"split": "test", "text": "حل مشكلة خطأ استيراد المكتبة", "intent": "تشخيص_أعطال"}
+{"split": "test", "text": "ضع سياسة النسخ الاحتياطي", "intent": "نسخ_واستعادة"}
+{"split": "test", "text": "جهز خطة التعافي بعد الفقد", "intent": "نسخ_واستعادة"}
+{"split": "test", "text": "احفظ نسخة من ملفات المؤسسة", "intent": "نسخ_واستعادة"}
+{"split": "test", "text": "خطط لتشغيل النموذج دون انترنت او مزود خارجي", "intent": "سيادة_رقمية"}
+{"split": "test", "text": "راجع توطين البيانات", "intent": "سيادة_رقمية"}
+{"split": "test", "text": "حدد كيف نتجنب الارتهان للمزود الخارجي", "intent": "سيادة_رقمية"}
+{"split": "test", "text": "حدد المكونات والعلاقات الهندسية", "intent": "معمارية_حلول"}
+{"split": "test", "text": "صمم بنية نظام موزع", "intent": "معمارية_حلول"}
+{"split": "test", "text": "ارسم مخطط طبقات النظام", "intent": "معمارية_حلول"}
+{"split": "test", "text": "قيم مستوى النضج الرقمي", "intent": "تحول_رقمي"}
+{"split": "test", "text": "حدد مبادرات التحول للعام القادم", "intent": "تحول_رقمي"}
+{"split": "test", "text": "صغ خارطة طريق رقمنة المؤسسة", "intent": "تحول_رقمي"}
+{"split": "test", "text": "حدد مراحل تسليم المشروع", "intent": "إدارة_مشاريع"}
+{"split": "test", "text": "رتب اولويات تنفيذ المشروع", "intent": "إدارة_مشاريع"}
+{"split": "test", "text": "ضع خطة موارد الفريق", "intent": "إدارة_مشاريع"}
+{"split": "test", "text": "ما سبب دوران الارض", "intent": "خارج_النطاق"}
+{"split": "test", "text": "احجز فندقا في عدن", "intent": "خارج_النطاق"}
+{"split": "test", "text": "لا اريد طعاما", "intent": "خارج_النطاق"}
+{"split": "test", "text": "من هو مؤلف هذه الرواية", "intent": "خارج_النطاق"}
+{"split": "test", "text": "كيف اعالج التهاب الحلق", "intent": "خارج_النطاق"}
+{"split": "test", "text": "ما سعر الدولار اليوم", "intent": "خارج_النطاق"}
+{"split": "test", "text": "اعطني نتيجة مباراة الامس", "intent": "خارج_النطاق"}

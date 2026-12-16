@@ -448,6 +448,17 @@ jobs:
           sys.exit(0 if status == 200 else 1)
           PYREADY
 
+      - name: HSAAI V5 Neural Gateway Integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          TOKEN_FILE="${RUNNER_TEMP}/hsaai-v5.token"
+          trap 'rm -f "$TOKEN_FILE"' EXIT
+          HSAAI_CI_NEURAL_ROLE=1 python tests/model_quality_tests/get_ci_benchmark_token.py --output "$TOKEN_FILE"
+          echo "::add-mask::$(cat "$TOKEN_FILE")"
+          docker compose exec -T api-gateway python -c "$(cat tests/model_quality_tests/run_neural_gateway_integration.py)" < "$TOKEN_FILE"
+
       - name: Runtime report
         run: |
           docker compose ps --all

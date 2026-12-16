@@ -1,5 +1,5 @@
 # HSAAI Enterprise AI Operating System — Makefile (v4.0)
-# Hayel Saeed Anam Group (HSA Group)
+# HSAAI — Hybrid Sovereign Agentic AI
 
 .DEFAULT_GOAL := help
 
@@ -25,7 +25,7 @@ ENV_FILE ?= .env
 .PHONY: help
 help: ## Show this help message
 	@echo "$(CYAN)HSAAI Enterprise AI Operating System$(RESET) — v3.0.0"
-	@echo "$(GREEN)HSA Group$(reset) — Hayel Saeed Anam Group"
+	@echo "$(GREEN)HSAAI$(reset) — Hybrid Sovereign Agentic AI"
 	@echo ""
 	@echo "$(YELLOW)Usage:$(RESET) make [target]"
 	@echo ""

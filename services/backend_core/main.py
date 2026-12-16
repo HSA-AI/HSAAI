@@ -15,6 +15,7 @@ import os
 import httpx
 from backend_core.websocket.ws import websocket_endpoint
 from backend_core.llm.router import router as llm_router
+from backend_core.local_engine_router import router as local_engine_router
 from backend_core.rag.proxy_router import router as rag_proxy_router
 from backend_core.branding.router import router as branding_router
 from backend_core.governance.router import router as governance_router
@@ -93,6 +94,7 @@ app.include_router(finops_router)
 app.include_router(approvals_router)
 app.include_router(knowledge_graph_router)
 app.include_router(ai_quality_router)
+app.include_router(local_engine_router)
 
 REQUESTS = Counter("hsaai_backend_requests_total", "Total backend requests", ["path", "method", "status"])
 ERRORS = Counter("hsaai_backend_errors_total", "Total backend errors", ["path", "method"])
@@ -294,7 +296,7 @@ def admin_dashboard():
 
 @app.get("/enterprise/connectors", dependencies=[Depends(require_permission("admin:read"))])
 def enterprise_connectors():
-    return {"organization": "Hayel Saeed Anam Group", "connectors": connector_status()}
+    return {"organization": "HSAAI", "connectors": connector_status()}
 
 @app.on_event("shutdown")
 def shutdown() -> None:

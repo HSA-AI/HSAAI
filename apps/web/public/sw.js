@@ -1,5 +1,5 @@
 // Cache public assets only; never conversations, pages, tokens or API responses.
-const CACHE_NAME = "hsaai-public-v4";
+const CACHE_NAME = "hsaai-public-v4-identity-1";
 const isPublicAsset = (url) => url.origin === self.location.origin &&
   (url.pathname.startsWith("/brand/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/_next/static/"));
 self.addEventListener("install", (event) => event.waitUntil(self.skipWaiting()));

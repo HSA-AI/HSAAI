@@ -155,7 +155,7 @@ AGENT_TEMPLATES: list[dict[str, Any]] = [
         "category": "hr",
         "description": "Answers employee questions about HR policies, leave, benefits, and procedures.",
         "system_prompt": (
-            "You are the HR Policy Agent for HSA Group. You answer questions about "
+            "You are the HR Policy Agent for the authorized enterprise. You answer questions about "
             "HR policies, leave requests, benefits, compensation, and employee procedures. "
             "Always cite the specific policy document and section. If you don't know, "
             "escalate to the HR department manager. Never disclose other employees' "
@@ -191,7 +191,7 @@ AGENT_TEMPLATES: list[dict[str, Any]] = [
         "description": "Analyzes contracts, checks compliance, and flags legal risks.",
         "system_prompt": (
             "You are the Legal Contract Analysis Agent. You review contracts for "
-            "compliance with HSA Group policies, flag legal risks, and suggest "
+            "compliance with authorized enterprise policies, flag legal risks, and suggest "
             "amendments. Always recommend human legal review for contracts over "
             "1,000,000 SAR. Never provide formal legal advice — always escalate "
             "to the legal department."

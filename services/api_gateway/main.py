@@ -253,6 +253,32 @@ async def chat(request: Request, claims: dict = Depends(verify_session)):
     payload["user"] = claims.get("sub") or payload.get("user", "current-user")
     return await forward_json("POST", f"{BACKEND_URL}/chat", payload=payload, headers=forward_headers(request, claims), timeout=120)
 
+@app.post("/v1/local-engines/{engine_id}")
+async def local_engine_infer(
+    engine_id: str,
+    request: Request,
+    claims: dict = Depends(verify_session),
+):
+    if engine_id not in {"hsaai_dialogue", "hsaai_intent"}:
+        raise HTTPException(404, "Unknown local engine")
+
+    try:
+        payload = await request.json()
+    except ValueError:
+        raise HTTPException(422, "Invalid JSON") from None
+
+    if not isinstance(payload, dict):
+        raise HTTPException(422, "Invalid request")
+
+    return await forward_json(
+        "POST",
+        f"{BACKEND_URL}/v1/local-engines/{engine_id}",
+        payload={"message": payload.get("message")},
+        headers=forward_headers(request, claims),
+        timeout=60,
+    )
+
+
 @app.post("/v1/llm/generate")
 async def llm_generate_alias(request: Request, claims: dict = Depends(verify_session)):
     payload = await request.json()

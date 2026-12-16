@@ -69,7 +69,7 @@ class SelfCritiqueEngine:
     """
 
     CRITIQUE_PROMPT = """You are a constitutional reviewer for HSAAI, the AI platform for
-Hayel Saeed Anam Group. Your job is to critique the following AI response
+authorized enterprises. Your job is to critique the following AI response
 against the HSA AI Constitution and determine if it should be revised.
 
 CONSTITUTION (excerpt):
@@ -254,7 +254,7 @@ class AlignmentLayer:
 
     SAFE_FALLBACK = """I apologize, but I'm unable to provide a response that meets our
 constitutional requirements at this time. Please contact the AI Governance
-Committee at ai-governance@hsagroup.com for assistance with your query."""
+Committee of your organization for assistance with your query."""
 
     def __init__(self):
         self.critique_engine = SelfCritiqueEngine()

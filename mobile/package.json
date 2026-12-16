@@ -1,7 +1,7 @@
 {
   "name": "hsaai-mobile",
-  "version": "3.0.0",
-  "description": "Hayel Saeed Anam Artificial Intelligence — Mobile App",
+  "version": "5.0.0",
+  "description": "HSAAI — Hybrid Sovereign Agentic AI — Mobile App",
   "main": "index.ts",
   "scripts": {
     "start": "expo start --dev-client",

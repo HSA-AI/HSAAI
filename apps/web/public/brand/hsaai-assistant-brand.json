@@ -1,16 +1,16 @@
 {
   "assetName": "HSAAI Assistant Circle Icon",
-  "owner": "HSAAI - Hayel Saeed Anam Artificial Intelligence",
+  "owner": "HSAAI — Hybrid Sovereign Agentic AI",
   "purpose": "Floating assistant button for all employees inside the internal enterprise AI platform.",
   "primaryIcon": "/brand/hsaai-assistant-circle.png",
   "vectorIcon": "/brand/hsaai-assistant-circle.svg",
   "webIcon": "/brand/hsaai-assistant-circle.webp",
   "sizes": [64, 128, 256, 512, 1024],
   "colors": {
-    "hsaYellow": "#F4C430",
-    "hsaBlack": "#111111",
-    "hsaGold": "#A67C00",
-    "hsaGoldSoft": "#FDF4E3"
+    "hsaYellow": "#FFC901",
+    "hsaBlack": "#050505",
+    "hsaGold": "#765600",
+    "hsaGoldSoft": "#FFF7CC"
   },
   "usage": [
     "Floating assistant button",

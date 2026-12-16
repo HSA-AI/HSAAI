@@ -452,7 +452,7 @@ jobs:
         \     ):\\n            raise SystemExit(\\n                \"STOP: Search\
         \ scope mismatch\"\\n            )\\n\\n    print(\"PASS: Authenticated RAG\
         \ retrieval\")\\n\\nif mode == \"upload\":\\n    marker = \"hsaai-e2e-\" +\
-        \ uuid.uuid4().hex\\n\\n    text = (\\n        \"cerulean archive beacon \"\
+        \ str().join(chr(97 + int(c, 16)) for c in uuid.uuid4().hex)\\n\\n    text = (\\n        \"cerulean archive beacon \"\
         \\n        \"synthetic indexing verification \"\\n        \"retrieval durability\
         \ documentation \"\\n        + marker\\n    )\\n\\n    boundary = \"----HSAAI\"\
         \ + uuid.uuid4().hex\\n\\n    body = (\\n        \"--\" + boundary + \"\\\\\
@@ -503,7 +503,7 @@ jobs:
         \  raise SystemExit(\n        \"STOP: Document upload/index/search failed\\\
         n\"\n        + diagnostic\n    )\n\nprint(first.stdout)\n\nimport re\n\ndoc_matches\
         \ = re.findall(\n    r\"^DOC_ID=([0-9a-fA-F-]{36})$\",\n    first.stdout,\n\
-        \    re.M\n)\n\nmarker_matches = re.findall(\n    r\"^MARKER=(hsaai-e2e-[0-9a-f]{32})$\"\
+        \    re.M\n)\n\nmarker_matches = re.findall(\n    r\"^MARKER=(hsaai-e2e-[a-p]{32})$\"\
         ,\n    first.stdout,\n    re.M\n)\n\nif len(doc_matches) != 1 or len(marker_matches)\
         \ != 1:\n    raise SystemExit(\n        \"STOP: Cannot recover test document\
         \ identifiers\"\n    )\n\ndoc_id = doc_matches[0]\ndocument_marker = marker_matches[0]\n\

@@ -905,7 +905,7 @@ class ComplianceFramework(str, Enum):
     MITRE_ATLAS      = "mitre_atlas"
     # FIX v0.1 (P0): Restore NDMO (Yemen/Saudi Data Management Office) —
     # was silently dropped in v5.0 when compliance_reports service was deleted.
-    # Critical for HSA Group (Yemeni conglomerate).
+    # Critical for enterprise governance.
     NDMO             = "ndmo"             # National Data Management Office (Yemen/KSA)
     SOX              = "sox"              # Sarbanes-Oxley (financial controls)
     ISO_27001        = "iso_27001"        # Information Security Management

@@ -1,0 +1,126 @@
+name: HSAAI V5 Dependency Remediation
+
+on:
+  push:
+    branches:
+      - update/identity-ai-engines
+    paths:
+      - ".github/workflows/v5-dependency-remediation.yml"
+      - "apps/web/lib/i18n/index.ts"
+
+permissions:
+  contents: read
+
+jobs:
+  secure-frontend:
+    name: HSAAI Secure Frontend Validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate candidate package versions
+        working-directory: apps/web
+        run: |
+          set -euo pipefail
+
+          npm view next@16.5.2 version
+          npm view zod@4.6.7 version
+          npm view i18next@27.2.13 version
+          npm view react-i18next@17.1.13 version
+          npm view eslint-config-next@16.5.2 version
+
+      - name: Upgrade affected direct dependencies
+        working-directory: apps/web
+        run: |
+          set -euo pipefail
+
+          npm install \
+            --package-lock-only \
+            --ignore-scripts \
+            --save-exact \
+            next@16.5.2 \
+            zod@4.6.7 \
+            i18next@27.2.13 \
+            react-i18next@17.1.13
+
+          npm install \
+            --package-lock-only \
+            --ignore-scripts \
+            --save-dev \
+            --save-exact \
+            eslint-config-next@16.5.2
+
+      - name: Repair compatible transitive dependencies
+        working-directory: apps/web
+        run: |
+          npm audit fix \
+            --package-lock-only \
+            --ignore-scripts \
+            --omit=dev || echo "Final audit required"
+
+      - name: Install validated dependency lock
+        working-directory: apps/web
+        run: |
+          npm ci --ignore-scripts
+
+      - name: Production vulnerability audit
+        working-directory: apps/web
+        run: |
+          npm audit --omit=dev --audit-level=low
+
+      - name: Validate TypeScript
+        working-directory: apps/web
+        run: |
+          npx --no-install tsc --noEmit
+
+      - name: Build HSAAI V5 frontend
+        working-directory: apps/web
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm run build
+
+      - name: Report resolved dependency versions
+        working-directory: apps/web
+        run: |
+          npm ls \
+            next \
+            zod \
+            i18next \
+            react-i18next \
+            follow-redirects \
+            ws \
+            engine.io-client \
+            --all
+
+      - name: Export validated security patch
+        run: |
+          git diff --check
+
+          git diff --binary -- \
+            apps/web/package.json \
+            apps/web/package-lock.json \
+            > "$RUNNER_TEMP/HSAAI_V5_SECURITY.patch"
+
+          test -s "$RUNNER_TEMP/HSAAI_V5_SECURITY.patch"
+
+          echo "HSAAI V5 SECURITY PATCH: VALIDATED"
+
+      - name: Upload validated security patch
+        uses: actions/upload-artifact@v4
+        with:
+          name: HSAAI-V5-Security-Patch
+          path: ${{ runner.temp }}/HSAAI_V5_SECURITY.patch
+          if-no-files-found: error
+          retention-days: 7
+

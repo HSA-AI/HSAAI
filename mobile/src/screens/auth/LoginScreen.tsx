@@ -289,7 +289,7 @@ export function LoginScreen() {
 
           {/* Title */}
           <Text style={styles.title}>HSAAI</Text>
-          <Text style={styles.subtitle}>Hayel Saeed Anam Artificial Intelligence</Text>
+          <Text style={styles.subtitle}>Hybrid Sovereign Agentic AI</Text>
           <Text style={styles.welcomeText}>مرحباً بك في منصة الذكاء الاصطناعي المؤسسية</Text>
 
           {showPinPrompt ? (
@@ -419,7 +419,7 @@ export function LoginScreen() {
           )}
 
           {/* Footer */}
-          <Text style={styles.footer}>© 2026 HSA Group · الإصدار 6.1.0</Text>
+          <Text style={styles.footer}>HSAAI · الإصدار 6.1.0</Text>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

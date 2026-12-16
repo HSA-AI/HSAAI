@@ -1,3 +1,4 @@
+@import "./seds-tokens.css";
 @import "./fonts.css";
 
 @tailwind base;
@@ -13,19 +14,19 @@
   color-scheme: light;
 
   /* Official palette — index.html design reference */
-  --hsa-gold: #EFB323;        /* Primary Gold */
-  --hsa-gold-dark: #A67C00;   /* Dark Gold — hover, accent numerals */
-  --hsa-gold-soft: #FDF4E3;   /* Soft Gold — badges, active items */
-  --hsa-black: #111111;       /* Main Black — headings, text */
-  --hsa-black-soft: #151515;  /* Dark Black — footer, dark surfaces */
-  --hsa-bg: #FAFAFA;          /* Main background */
-  --hsa-white: #FFFFFF;
-  --hsa-border: #E7E5E4;      /* Unified hairline border */
-  --hsa-text-secondary: #64748B;
+  --hsa-gold: var(--seds-sovereign-gold);        /* Primary Gold */
+  --hsa-gold-dark: var(--seds-accent);   /* Dark Gold — hover, accent numerals */
+  --hsa-gold-soft: var(--seds-soft-gold);   /* Soft Gold — badges, active items */
+  --hsa-black: var(--seds-enterprise-black);       /* Main Black — headings, text */
+  --hsa-black-soft: #15181D;  /* Dark Black — footer, dark surfaces */
+  --hsa-bg: var(--seds-background);          /* Main background */
+  --hsa-white: var(--seds-surface);
+  --hsa-border: var(--seds-border);      /* Unified hairline border */
+  --hsa-text-secondary: var(--seds-muted);
 
   /* Legacy aliases (existing components reference these names) */
-  --hsa-yellow: #EFB323;
-  --hsa-soft: #FDF4E3;
+  --hsa-yellow: var(--seds-sovereign-gold);
+  --hsa-soft: var(--seds-soft-gold);
 
   --app-vh: 100dvh;
 
@@ -78,7 +79,7 @@
   --lh-nano: 1.45;
 }
 
-.dark { color-scheme: dark; --hsa-bg: #080808; --hsa-white: #151515; --hsa-border: #3f3f46; --hsa-text-secondary: #a1a1aa; }
+.dark { color-scheme: dark; --hsa-bg: var(--seds-background); --hsa-white: var(--seds-surface); --hsa-border: var(--seds-border); --hsa-text-secondary: var(--seds-muted); }
 
 * { box-sizing: border-box; }
 
@@ -238,8 +239,8 @@ textarea, input { font: inherit; }
 
 html[lang="en"] body { font-family: var(--font-sans-en); }
 :root { --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; }
-.dark .bg-hsa-bg { background-color: #080808; }
-.dark .bg-white { background-color: #151515; }
-.dark .text-hsa-black { color: #fafafa; }
-.dark .bg-hsa-yellow.text-hsa-black { color: #111111; }
+.dark .bg-hsa-bg { background-color: #0B0D10; }
+.dark .bg-white { background-color: #15181D; }
+.dark .text-hsa-black { color: #F8F9FA; }
+.dark .bg-hsa-yellow.text-hsa-black { color: #050505; }
 .dark .border-hsa-border { border-color: #3f3f46; }

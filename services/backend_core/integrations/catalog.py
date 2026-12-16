@@ -4,7 +4,7 @@ from backend_core.connectors.hsa_integrations import connector_status
 def integration_catalog() -> dict:
     return {
         "platform": "HSAAI",
-        "organization": "Hayel Saeed Anam Group",
+        "organization": "HSAAI",
         "principles": [
             "Internal-only by default",
             "Read-only enterprise integrations during pilot",

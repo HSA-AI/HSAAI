@@ -10,7 +10,7 @@ import random
 
 
 class HSAAIUser(HttpUser):
-    """Simulates a typical HSA Group employee using the AI platform."""
+    """Simulates a typical authorized enterprise user using the AI platform."""
     
     wait_time = between(1, 5)  # 1-5 seconds between requests
     

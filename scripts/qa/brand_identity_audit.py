@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "apps" / "web"
 REQUIRED_FILES = [
     WEB / "public" / "hsaai_official_logo.png",
-    WEB / "public" / "brand" / "hsa-logo.jpg",
+    WEB / "public" / "brand" / "hsaai_official_logo.png",
     WEB / "public" / "brand" / "hsaai-assistant-circle.png",
 ]
 REQUIRED_TOKENS = ["hsa-yellow", "hsa-black", "hsa-gold", "enterprise-slate", "hsa-soft"]
@@ -71,7 +71,7 @@ def main() -> int:
         for item in errors:
             print(f"- {item}")
         return 1
-    print("\nResult: OK — official logo and HSA brand tokens are preserved.")
+    print("\nResult: OK — official logo and HSAAI brand tokens are preserved.")
     return 0
 
 if __name__ == "__main__":

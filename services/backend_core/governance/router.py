@@ -5,7 +5,7 @@ router = APIRouter(prefix="/governance", tags=["enterprise-governance"])
 @router.get("/digital-transformation/status")
 def transformation_status():
     return {
-        "program": "HSAAI - Hayel Saeed Anam Artificial Intelligence",
+        "program": "HSAAI — Hybrid Sovereign Agentic AI",
         "mode": "enterprise_internal_ai_program",
         "governance_layer": "enabled",
         "pilot_recommendation": "8-12 weeks limited pilot",

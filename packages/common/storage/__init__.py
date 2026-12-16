@@ -26,7 +26,7 @@ Usage:
         document_id="doc-123",
         data=b"...file bytes...",
         content_type="application/pdf",
-        metadata={"uploaded_by": "user@hsa.com", "classification": "internal"},
+        metadata={"uploaded_by": "user@example.invalid", "classification": "internal"},
     )
 
     # Download a document

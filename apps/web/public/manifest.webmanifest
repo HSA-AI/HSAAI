@@ -1,7 +1,7 @@
 {
-  "name": "HSAAI - Hayel Saeed Anam Artificial Intelligence",
+  "name": "HSAAI — Hybrid Sovereign Agentic AI",
   "short_name": "HSAAI",
-  "description": "Internal enterprise AI assistant, RAG, agents, and governance platform for HSA Group.",
+  "description": "Sovereign enterprise AI platform for assistants, knowledge retrieval, agents, and governance.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

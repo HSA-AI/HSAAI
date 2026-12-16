@@ -55,7 +55,7 @@ if [ ! -f "$CA_CERT" ]; then
         -key "$CA_KEY" \
         -out "$CA_CERT" \
         -days "$DAYS" \
-        -subj "/C=YE/ST=Aden/L=Aden/O=Hayel Saeed Anam Group/OU=HSAAI Infrastructure/CN=HSAAI Internal CA" \
+        -subj "/C=YE/ST=Aden/L=Aden/O=HSAAI/OU=HSAAI Infrastructure/CN=HSAAI Internal CA" \
         -addext "basicConstraints=critical,CA:TRUE" \
         -addext "keyUsage=critical,cRLSign,keyCertSign" \
         -addext "subjectKeyIdentifier=hash"
@@ -99,7 +99,7 @@ prompt = no
 C = YE
 ST = Aden
 L = Aden
-O = Hayel Saeed Anam Group
+O = HSAAI
 OU = HSAAI Platform
 CN = $SERVICE.hsaai.internal
 

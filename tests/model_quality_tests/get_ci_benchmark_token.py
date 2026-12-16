@@ -161,6 +161,28 @@ def main() -> int:
             "STOP: benchmark scope update failed"
         )
 
+    # HSAAI V5: isolated CI neural engine permission.
+    if os.environ.get("HSAAI_CI_NEURAL_ROLE") == "1":
+        if os.environ.get("GITHUB_ACTIONS") != "true" or not run_id:
+            raise SystemExit("STOP: Neural role assignment is CI-only")
+
+
+        subprocess.run(
+            [
+                "docker", "compose", "exec", "-T",
+                "keycloak",
+                "/opt/keycloak/bin/kcadm.sh",
+                "add-roles",
+                "-r", "hsaai",
+                "--uid", user_id,
+                "--rolename", "ai_user",
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+
+        print("PASS: CI ai_user role assigned")
+
     endpoint = (
         "http://127.0.0.1:8080/realms/hsaai/"
         "protocol/openid-connect/token"
@@ -201,6 +223,22 @@ def main() -> int:
         raise SystemExit(
             "STOP: invalid JWT structure"
         ) from exc
+
+    if os.environ.get("HSAAI_CI_NEURAL_ROLE") == "1":
+        roles = set(
+            claims.get("realm_access", {}).get("roles", [])
+        )
+
+        direct = claims.get("roles") or []
+        if isinstance(direct, str):
+            roles.add(direct)
+        elif isinstance(direct, list):
+            roles.update(direct)
+
+        if "ai_user" not in roles:
+            raise SystemExit("STOP: ai_user missing from issued JWT")
+
+        print("PASS: JWT contains ai_user role")
 
     if claims.get("tenant_id") != benchmark_tenant:
         raise SystemExit(

@@ -131,7 +131,7 @@ class EntityDef:
 ENTITY_DEFINITIONS: list[EntityDef] = [
     EntityDef(
         entity_type=EntityType.EMPLOYEE,
-        description="A person employed by HSA Group.",
+        description="A person employed by an enterprise.",
         attributes=[
             AttributeDef(name="employee_id", type="string", required=True, unique=True, indexed=True, description="HR system employee ID"),
             AttributeDef(name="full_name", type="string", required=True, indexed=True),

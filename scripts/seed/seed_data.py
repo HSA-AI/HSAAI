@@ -90,15 +90,15 @@ def generate_employees():
 
 DOCUMENTS = [
     {"title": "Procurement Policy v3.0", "category": "policy", "language": "en",
-     "content": "All suppliers must comply with HSA Group procurement standards..."},
+     "content": "All suppliers must comply with enterprise procurement standards..."},
     {"title": "سياسة المشتريات v3.0", "category": "policy", "language": "ar",
-     "content": "يجب على جميع الموردين الالتزام بمعايير المشتريات لمجموعة هائل سعيد أنعم..."},
+     "content": "يجب على جميع الموردين الالتزام بمعايير المشتريات المؤسسية..."},
     {"title": "Contract Template — Supply Agreement", "category": "contract", "language": "en",
      "content": "This Supply Agreement is entered into between HSA Foods and..."},
     {"title": "Supplier Code of Conduct", "category": "policy", "language": "en",
      "content": "Suppliers must adhere to ethical labor practices..."},
     {"title": "Code of Business Ethics", "category": "policy", "language": "en",
-     "content": "HSA Group is committed to conducting business with integrity..."},
+     "content": "The demonstration enterprise is committed to conducting business with integrity..."},
     {"title": "Anti-Bribery Policy", "category": "policy", "language": "en",
      "content": "No employee shall offer, give, or accept bribes..."},
     {"title": "Data Protection Policy", "category": "policy", "language": "en",

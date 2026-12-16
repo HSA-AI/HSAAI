@@ -12,7 +12,7 @@ Pre-training a competitive LLM requires:
 - Multiple H100 clusters running for months
 - Multi-terabyte high-quality training data
 
-This is uneconomical for any single enterprise, including HSA Group.
+This is uneconomical for any single enterprise.
 
 ## Decision
 Stop pre-training efforts. Instead, fine-tune proven open-weights

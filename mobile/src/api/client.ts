@@ -41,7 +41,7 @@ import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
 // FIX F-08: Use build-time env var with HTTPS production default.
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://hsaai.hsa.com.ye';
+const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://api.hsaai.invalid';
 
 // ── 1. Certificate pinning configuration ──────────────────────────────────
 //
@@ -55,13 +55,13 @@ const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://hsaai.hsa.com.y
 // If you rotate certificates, update BOTH files (and ship a new APK before
 // the old cert expires) or the app will refuse to connect.
 export const CERTIFICATE_PINS: Record<string, string[]> = {
-  'hsaai.hsa.com.ye': [
+  'api.hsaai.invalid': [
     // Primary pin — REPLACE_BEFORE_RELEASE (must match network_security_config.xml)
     'sha256/C5CL7H7Q4Kh1R8R1P9V2W3X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T=',
     // Backup pin (next rotation) — REPLACE_BEFORE_RELEASE
     'sha256/D6DM8I8R5Li2S9S2Q0W3X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2=',
   ],
-  'auth.hsa.com.ye': [
+  'auth.hsaai.invalid': [
     'sha256/E7EN9J9S6Mi3T0T3R1X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4=',
     'sha256/F8FO0K0T7Nj4U1U4S2X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6=',
   ],

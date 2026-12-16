@@ -121,7 +121,7 @@ function LoginForm() {
           </section>
 
           <footer className="text-center text-xs text-hsa-secondary">
-            © HSA Group · Information Technology · Internal Use Only
+            HSAAI · Sovereign Enterprise AI Platform · Internal Use Only
           </footer>
         </div>
       </div>

@@ -39,7 +39,7 @@ class CognitiveNarrativeEngine:
             title=f"The Story of {context.get('topic', 'Enterprise Event')}",
             arc="resolution" if resolution != "Pending" else "rising",
             actors=actors[:5],
-            setting=context.get("organizational_context", "HSA Group"),
+            setting=context.get("organizational_context", "Enterprise"),
             conflict=conflict[:300],
             resolution=resolution[:300],
             lessons=[e.get("lesson", "") for e in events if e.get("lesson")][:5],

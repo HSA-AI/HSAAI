@@ -16,8 +16,9 @@ COPY alembic /app/alembic
 COPY alembic.ini /app/alembic.ini
 COPY services/model_training/db /app/services/model_training/db
 COPY services/model_training/config.py /app/services/model_training/config.py
+COPY services/model_training/hsaai_local_engines /app/services/model_training/hsaai_local_engines
 RUN mkdir -p /data/local_uploads /app/storage /app/tmp && chown -R appuser:appuser /app /data
-ENV PYTHONPATH=/app:/app/services:/app/services/backend_core:/app/packages \
+ENV PYTHONPATH=/app:/app/services:/app/services/backend_core:/app/packages:/app/services/model_training/hsaai_local_engines \
     PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 USER appuser
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 --start-period=30s \

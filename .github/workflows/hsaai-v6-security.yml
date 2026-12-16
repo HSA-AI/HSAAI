@@ -1,0 +1,122 @@
+name: HSAAI V7 Targeted Security Remediation
+
+on:
+  push:
+    branches:
+      - update/identity-ai-engines
+    paths:
+      - '.github/workflows/hsaai-v6-security.yml'
+      - 'apps/web/package.json'
+      - 'apps/web/package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  remediation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: apps/web
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Compatible security updates
+        run: |
+          npm audit fix --omit=dev \
+            --package-lock-only \
+            --ignore-scripts || true
+
+      - name: Targeted security upgrades
+        run: |
+          npm audit --omit=dev --json \
+            > audit-before.json || true
+
+          node <<'NODE'
+          const fs = require("fs");
+          const audit = require("./audit-before.json");
+          const pkg = require("./package.json");
+
+          if (audit.error || !audit.vulnerabilities)
+            throw new Error("Invalid audit report");
+
+          for (const name of ["next", "zod", "i18next"]) {
+            const vulnerability = audit.vulnerabilities[name];
+
+            if (!vulnerability) continue;
+
+            const fix = vulnerability.fixAvailable;
+
+            if (!fix || typeof fix !== "object" ||
+                fix.name !== name ||
+                !/^\d+\.\d+\.\d+$/.test(fix.version)) {
+              throw new Error("Manual review required: " + name);
+            }
+
+            if (!pkg.dependencies?.[name])
+              throw new Error("Not a direct dependency: " + name);
+
+            console.log(
+              name + ": " +
+              pkg.dependencies[name] + " -> " + fix.version
+            );
+
+            pkg.dependencies[name] = fix.version;
+          }
+
+          fs.writeFileSync(
+            "package.json",
+            JSON.stringify(pkg, null, 2) + "\n"
+          );
+          NODE
+
+          npm install --package-lock-only \
+            --ignore-scripts
+
+      - name: Security report
+        run: |
+          npm audit --omit=dev --json \
+            > audit-after.json || true
+
+          cat audit-after.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript validation
+        run: npx --no-install tsc --noEmit
+
+      - name: Production build
+        run: npm run build
+
+      - name: Security acceptance
+        run: npm audit --omit=dev --audit-level=low
+
+      - name: Generate remediation patch
+        if: always()
+        run: |
+          git diff -- package.json package-lock.json \
+            > security-v7.patch
+
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HSAAI-V7-Security-Remediation
+          path: |
+            apps/web/security-v7.patch
+            apps/web/audit-before.json
+            apps/web/audit-after.json
+            apps/web/package.json
+            apps/web/package-lock.json
+
