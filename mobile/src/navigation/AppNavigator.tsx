@@ -6,11 +6,13 @@ import { LoginScreen } from '@screens/auth/LoginScreen';
 import { SplashScreen } from '@screens/auth/SplashScreen';
 import { TabNavigator } from './TabNavigator';
 import { colors } from '@theme/colors';
+import { IntelligenceScreen } from '../screens/intelligence/IntelligenceScreen';
 
 export type RootStackParamList = {
   Splash: undefined;
   Login: undefined;
   Main: undefined;
+  Intelligence: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -35,7 +37,10 @@ export function AppNavigator() {
     <NavigationContainer theme={HSATheme}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {isAuthenticated ? (
-          <Stack.Screen name="Main" component={TabNavigator} />
+          <>
+            <Stack.Screen name="Main" component={TabNavigator} />
+            <Stack.Screen name="Intelligence" component={IntelligenceScreen} options={{headerShown:true,title:"HSAAI Intelligence"}} />
+          </>
         ) : (
           <Stack.Screen name="Login" component={LoginScreen} />
         )}

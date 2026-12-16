@@ -3,11 +3,17 @@ import { Platform } from 'react-native';
 
 // ── Keycloak OIDC Configuration ──
 const KEYCLOAK_CONFIG = {
-  issuer: 'http://hsaai.local:8080/realms/hsaai',
+  issuer: process.env.EXPO_PUBLIC_KEYCLOAK_ISSUER || '',
   clientId: 'hsaai-mobile',
   redirectUri: 'hsaai://callback',
   scopes: ['openid', 'profile', 'email', 'offline_access'],
 };
+
+function tokenEndpoint(): string {
+  const url = new URL(KEYCLOAK_CONFIG.issuer);
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || !/\/realms\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)) throw new Error('Configure a trusted HTTPS Keycloak issuer');
+  return url.href.replace(/\/$/, '') + '/protocol/openid-connect/token';
+}
 
 // Storage keys
 const TOKEN_KEY = 'hsaai_access_token';
@@ -83,8 +89,9 @@ export async function refreshAuthToken(): Promise<string | null> {
   if (!refreshToken) return null;
 
   try {
-    const response = await fetch(`${KEYCLOAK_CONFIG.issuer}/protocol/openid-connect/token`, {
+    const response = await fetch(tokenEndpoint(), {
       method: 'POST',
+      redirect: 'error',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
         grant_type: 'refresh_token',
@@ -123,8 +130,9 @@ export async function loginWithPassword(
   username: string,
   password: string,
 ): Promise<HSAAIUser> {
-  const response = await fetch(`${KEYCLOAK_CONFIG.issuer}/protocol/openid-connect/token`, {
+  const response = await fetch(tokenEndpoint(), {
     method: 'POST',
+    redirect: 'error',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       grant_type: 'password',

@@ -45,6 +45,7 @@ export const enterpriseNavSections: Array<{ key: EnterpriseNavItem["section"]; t
 ];
 
 export const enterpriseNavItems: EnterpriseNavItem[] = [
+  { href: "/intelligence-workspace", label: "مساحة الذكاء المؤسسي", labelEn: "Intelligence Workspace", hint: "معاينات الأدوات والتنسيق المحكوم", keywords: ["intelligence", "pilot", "tools", "تنسيق"], section: "operate", icon: Sparkles, permission: "agents:admin" },
 
   { href: "/executive-dashboard", label: "Executive Command", labelEn: "Executive Command", hint: "مؤشرات الإدارة العليا والقيمة والمخاطر", keywords: ["executive", "ceo", "cio", "command", "roi"], section: "core", icon: Crown },
   { href: "/enterprise-agents-center", label: "Agent Mesh Center", labelEn: "Agent Mesh Center", hint: "شبكة وكلاء متقدمة بإشراف مركزي", keywords: ["agent mesh", "supervisor", "delegation", "وكلاء"], section: "operate", icon: Network },

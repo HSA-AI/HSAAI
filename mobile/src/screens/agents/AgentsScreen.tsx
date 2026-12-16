@@ -1,3 +1,8 @@
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../navigation/AppNavigator';
+import { useAuthStore } from '@store/authStore';
+import { useSettingsStore } from '@store/settingsStore';
 import React, { useState, useCallback } from 'react';
 import {
   View,
@@ -15,6 +20,8 @@ import { typography } from '@theme/typography';
 import { spacing, radius } from '@theme/spacing';
 
 export function AgentsScreen() {
+  const navigation=useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const user=useAuthStore(s=>s.user),lang=useSettingsStore(s=>s.language);
   const [agents, setAgents] = useState<Agent[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,6 +54,7 @@ export function AgentsScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       <HSAHeader title="الوكلاء الذكيون" subtitle={`${agents.length} وكيل متاح`} />
       <FlatList
+        ListHeaderComponent={user?.roles.includes("hsaai_admin") ? <TouchableOpacity accessibilityRole="button" style={styles.retryButton} onPress={()=>navigation.navigate("Intelligence")}><Text style={styles.retryText}>{lang==="ar"?"مساحة الذكاء المؤسسي":"Intelligence Workspace"}</Text></TouchableOpacity> : null}
         data={agents}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (

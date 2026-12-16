@@ -14,6 +14,8 @@ const PUBLIC_PATHS = [
   "/v1",
   "/api/auth",
   "/api/health",
+  // This BFF returns JSON errors and requires a session cookie + strict gateway authorization.
+  "/api/unified-intelligence",
   "/_next",
   "/favicon.ico",
   "/manifest.webmanifest",

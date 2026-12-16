@@ -1,0 +1,35 @@
+name: HSAAI Intelligence Workspace Validation
+on:
+  push:
+    branches: ['feature/alpha7-workspace']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install --global typescript@5.7.2
+      - run: bash tests/intelligence_workspace/check.sh
+  clients:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [apps/web, mobile]
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run type-check
+      - if: matrix.directory == 'apps/web'
+        run: npm run build

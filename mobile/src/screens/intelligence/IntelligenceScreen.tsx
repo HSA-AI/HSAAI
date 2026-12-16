@@ -1,0 +1,49 @@
+import React,{useEffect,useState} from 'react';
+import { AppState,ScrollView,StyleSheet,Text,TextInput,TouchableOpacity,View } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAuthStore } from '@store/authStore';
+import { useSettingsStore } from '@store/settingsStore';
+import { useSecureScreen } from '../../security/useSecureScreen';
+import { usePilot } from '../../unified-intelligence/use-pilot';
+import { nativeTransport } from '../../unified-intelligence/transport';
+import { agentNames,strings,errorText,type Lang } from '../../unified-intelligence/labels';
+import { type Obj } from '../../unified-intelligence/contract';
+import { colors } from '@theme/colors';
+export function IntelligenceScreen(){
+  const focused=useIsFocused(); const [active,setActive]=useState(AppState.currentState==='active');
+  const authenticated=useAuthStore(s=>s.isAuthenticated),user=useAuthStore(s=>s.user),lang=useSettingsStore(s=>s.language),setLanguage=useSettingsStore(s=>s.setLanguage);
+  useSecureScreen(focused);
+  useEffect(()=>{const sub=AppState.addEventListener('change',state=>setActive(state==='active'));return()=>sub.remove();},[]);
+  if(!focused||!active)return <View style={styles.screen}/>;
+  if(!authenticated||!user?.roles.includes('hsaai_admin'))return <SafeAreaView style={styles.screen}><Text style={styles.text}>{strings[lang].restricted}</Text></SafeAreaView>;
+  return <Workspace key={user.id} lang={lang} switchLang={()=>setLanguage(lang==='ar'?'en':'ar')}/>;
+}
+function Action({label,onPress,disabled=false,secondary=false}:{label:string;onPress:()=>void;disabled?:boolean;secondary?:boolean}){
+  return <TouchableOpacity accessibilityRole="button" accessibilityState={{disabled}} disabled={disabled} onPress={onPress} style={[styles.button,secondary&&styles.secondary,disabled&&styles.disabled]}><Text style={[styles.buttonText,secondary&&styles.text]}>{label}</Text></TouchableOpacity>;
+}
+function Workspace({lang,switchLang}:{lang:Lang;switchLang:()=>void}){
+  const s=strings[lang],p=usePilot(nativeTransport);const rtl=lang==='ar';
+  const [text,setText]=useState(''),[toolId,setToolId]=useState(''),[values,setValues]=useState<Record<string,string>>({}),[deps,setDeps]=useState<string[]>([]),[now,setNow]=useState(Date.now());
+  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[]);
+  const [lookup,setLookup]=useState('');
+  useEffect(()=>{if(p.error===401||p.error===403){setText('');setToolId('');setValues({});setDeps([]);}},[p.error]);
+  const tool=p.tools.find(t=>t.tool_id===toolId),expired=!!p.prepared&&p.prepared.expires_at*1000<=now;
+  const result=p.result as Obj|null;const evidence=result&&Array.isArray(result.results)&&result.generated===false?result.results:null;
+  const reset=()=>{p.reset();setText('');setToolId('');setValues({});setDeps([]);setLookup('');};
+  const direction={textAlign:rtl?'right':'left'} as const;
+  return <SafeAreaView style={styles.screen} edges={['top','bottom']}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+    <View style={styles.hero}><Text style={styles.gold}>HSAAI · ALPHA 7.6</Text><Text style={[styles.title,direction]}>{s.title}</Text><Text style={[styles.text,direction]}>{s.subtitle}</Text><Text style={[styles.gold,direction]}>{s.engines}</Text><Text style={styles.text}>HSAAI Dialogue · HSAAI Intent · HSAAI-KNOW Pulse</Text><View style={styles.wrap}>{agentNames.map(n=><Text style={styles.agent} key={n}>{n}</Text>)}</View></View>
+    <View style={styles.wrap}><Action label={s.language} onPress={switchLang} secondary/><Action label={s.reset} onPress={reset} secondary/></View>
+    {p.busy&&<Text accessibilityLiveRegion="polite" style={styles.gold}>{s.busy}</Text>}{p.error!==null&&<Text accessibilityRole="alert" style={styles.error}>{errorText(p.error,lang)}</Text>}
+    <View style={styles.card}><Text style={[styles.heading,direction]}>{s.message}</Text><TextInput accessibilityLabel={s.message} value={text} onChangeText={setText} editable={!p.busy} multiline maxLength={2000} autoCorrect={false} autoComplete="off" style={[styles.input,{minHeight:100},direction]}/>{([{k:'plan',label:s.plan},{k:'orchestration/suggest',label:s.suggest},{k:'knowledge/search',label:s.search},{k:'knowledge/graph/search',label:s.graph}] as const).map(a=><Action key={a.k} label={a.label} disabled={p.busy||!text.trim()} onPress={()=>void p.ask(a.k,text)}/>)}</View>
+    <View style={styles.card}><Text style={[styles.heading,direction]}>{s.tools}</Text><Action label={s.load} disabled={p.busy} onPress={()=>{setToolId('');setValues({});setDeps([]);void p.load();}}/>{p.tools.length===0&&<Text style={styles.text}>{s.empty}</Text>}{p.tools.map(t=><Action key={t.tool_id} label={`${toolId===t.tool_id?'✓ ':''}${t.tool_id}`} disabled={p.busy} secondary={toolId!==t.tool_id} onPress={()=>{setToolId(t.tool_id);setValues({});setDeps([]);}}/>)}
+      {tool&&<><Text style={styles.text}>{tool.description}</Text>{tool.fields.map(f=><View key={f}><Text style={styles.text}>{f}</Text><TextInput accessibilityLabel={f} value={values[f]||''} onChangeText={v=>setValues(old=>({...old,[f]:v}))} editable={!p.busy} maxLength={f==='text'?500:24} autoCorrect={false} autoComplete="off" autoCapitalize="none" style={styles.input}/></View>)}<Text style={styles.text}>{s.help}</Text><Action label={s.preview} disabled={p.busy} onPress={()=>void p.preview(tool,values)}/>{p.steps.length>0&&<Text style={styles.heading}>{s.dependencies}</Text>}{p.steps.map(step=><TouchableOpacity accessibilityRole="checkbox" accessibilityState={{checked:deps.includes(step.id),disabled:p.busy}} key={step.id} disabled={p.busy} onPress={()=>setDeps(old=>old.includes(step.id)?old.filter(x=>x!==step.id):[...old,step.id])} style={styles.secondary}><Text style={styles.text}>{deps.includes(step.id)?'☑':'☐'} {step.id} · {step.tool_id}</Text></TouchableOpacity>)}<Action label={s.add} disabled={p.busy||p.steps.length>=4} secondary onPress={()=>{p.add(tool,values,deps);setDeps([]);}}/></>}
+    </View>
+    <View style={styles.card}><Text style={[styles.heading,direction]}>{s.draft}</Text>{p.steps.map(step=><Text style={styles.text} key={step.id}>{step.id} · {step.tool_id} {step.depends_on.length?`← ${step.depends_on.join(', ')}`:'—'}</Text>)}<Action label={s.clear} disabled={p.busy} secondary onPress={()=>{p.clearSteps();setDeps([]);}}/><Action label={s.prepare} disabled={p.busy||!p.steps.length} onPress={()=>void p.prepare()}/>
+      {p.prepared&&<View style={styles.review}><Text style={styles.heading}>{s.review}</Text><Text style={styles.text}>{s.expiry}: {new Date(p.prepared.expires_at*1000).toLocaleTimeString(lang)}</Text><Text style={styles.code}>{JSON.stringify(p.prepared.steps,null,2)}</Text><TouchableOpacity accessibilityRole="checkbox" accessibilityState={{checked:p.confirmed,disabled:p.busy||p.attempted||expired}} disabled={p.busy||p.attempted||expired} onPress={()=>p.setConfirmed(!p.confirmed)} style={styles.secondary}><Text style={styles.text}>{p.confirmed?'☑':'☐'} {s.confirm}</Text></TouchableOpacity><Action label={s.execute} disabled={p.busy||p.attempted||!p.confirmed||expired} onPress={()=>void p.execute()}/></View>}{p.attempted&&<Text style={styles.gold}>{s.attempted}</Text>}<Text style={styles.text}>{s.planId}</Text><TextInput accessibilityLabel={s.planId} value={lookup||p.planId} onChangeText={setLookup} editable={!p.busy} maxLength={32} autoCapitalize="none" autoComplete="off" style={styles.input}/><Action label={s.status} disabled={p.busy||!/^[a-f0-9]{32}$/.test(lookup||p.planId)} secondary onPress={()=>void p.status(lookup||p.planId)}/>
+    </View>
+    {result&&<View style={styles.card}><Text style={styles.heading}>{s.output}</Text>{evidence!==null?<><Text style={styles.text}>{s.evidence}</Text>{evidence.length===0&&<Text style={styles.text}>{s.noEvidence}</Text>}{evidence.map((entry,i)=>{const e=entry as Obj;return <View key={i} style={styles.review}><Text style={styles.gold}>{String(e?.doc_id)} · chunk {String(e?.chunk_index)} · score {String(e?.score)}</Text><Text style={styles.text}>{String(e?.text||'')}</Text></View>;})}<Text style={styles.code}>{JSON.stringify({...result,results:undefined},null,2)}</Text></>:<Text style={styles.code}>{JSON.stringify(result,null,2)}</Text>}</View>}
+  </ScrollView></SafeAreaView>;
+}
+const styles=StyleSheet.create({screen:{flex:1,backgroundColor:colors.background},content:{padding:16,gap:12,paddingBottom:32},hero:{backgroundColor:colors.hsaBlack,borderColor:'#FFC901',borderWidth:1,borderRadius:16,padding:16,gap:9},title:{fontSize:23,fontWeight:'700',color:colors.textWhite},heading:{fontSize:17,fontWeight:'700',color:colors.textWhite},text:{fontSize:14,lineHeight:21,color:colors.textWhite},gold:{color:'#FFC901',fontSize:13,fontWeight:'600'},agent:{color:'#FFC901',fontSize:12,padding:8,borderWidth:1,borderColor:colors.borderDark,borderRadius:8},wrap:{flexDirection:'row',flexWrap:'wrap',gap:8},card:{borderColor:colors.borderDark,borderWidth:1,backgroundColor:colors.surface,borderRadius:14,padding:14,gap:10},button:{backgroundColor:'#FFC901',padding:12,minHeight:44,borderRadius:10,justifyContent:'center'},buttonText:{color:colors.hsaBlack,fontSize:14,fontWeight:'700',textAlign:'center'},secondary:{padding:12,minHeight:44,borderWidth:1,borderColor:colors.borderDark,borderRadius:10,backgroundColor:colors.surfaceLight,justifyContent:'center'},disabled:{opacity:0.5},input:{borderWidth:1,borderColor:colors.borderDark,borderRadius:10,padding:12,minHeight:44,color:colors.textWhite,backgroundColor:colors.background},review:{borderColor:'#FFC901',borderWidth:1,borderRadius:10,padding:12,gap:8},code:{color:colors.textWhite,fontFamily:'monospace',fontSize:12,lineHeight:18},error:{borderWidth:1,borderColor:colors.error,padding:12,color:colors.textWhite,borderRadius:10}});
