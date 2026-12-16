@@ -29,3 +29,6 @@ aiosmtplib>=3.0.0
 PyJWT[crypto]==2.13.0
 psycopg2-binary==2.9.13
 numpy==2.5.3
+
+# Optional Pulse graph pilot driver (same pin as validation requirements).
+neo4j==6.3.0

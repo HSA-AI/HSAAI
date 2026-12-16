@@ -1,5 +1,5 @@
 """Opt-in read-only RAG re-ranking. Trust only verified RAG ACLs, never client evidence.
-No Knowledge Hub approval equivalence, GraphRAG, LLM generation or external execution.
+No Knowledge Hub approval equivalence, LLM generation or external execution.
 """
 import math
 import os
@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 import httpx
 from common.security.request_policy import verified_scope
 from unified_runtime.runtime import RuntimeUnavailable
+from backend_core.pulse_graph import graph_scores, GraphUnavailable
 
 
 class EvidenceUnavailable(RuntimeError):
@@ -63,7 +64,7 @@ def _metadata(client, base, doc_id, claims):
     return isinstance(row, dict) and row.get('doc_id') == doc_id and _allowed(row, claims)
 
 
-def search_evidence(query, top_k, claims, authorization, runtime):
+def search_evidence(query, top_k, claims, authorization, runtime, *, graph=False):
     verified_scope(claims)
     if not isinstance(claims.get('sub'), str) or not claims['sub'].strip() or not _strings(claims.get('roles')):
         raise ValueError('Invalid identity')
@@ -97,6 +98,8 @@ def search_evidence(query, top_k, claims, authorization, runtime):
                 seen.add(key)
                 candidates.append({'doc_id': doc_id, 'chunk_index': index, 'text': text})
             out = {'model_id':'hsaai_knowledge', 'implementation':'HSAAI-KNOW Pulse', 'mode':'rag_acl_rerank_pilot', 'generated':False, 'verified_facts':False, 'results':[]}
+            if graph:
+                out.update(mode='rag_graph_rerank_pilot', graph_used=False, graph_scope='authorized_candidates_only')
             if not candidates:
                 return dict(out,status='no_evidence')
             scores = runtime.rank_evidence(query,[x['text'] for x in candidates]).get('scores')
@@ -113,6 +116,28 @@ def search_evidence(query, top_k, claims, authorization, runtime):
                 used.add(i)
                 if lex > 0:  # Original uploaded-corpus lexical support guard.
                     ranks.append((.75*sem+.25*lex,i,sem,lex))
+            if graph and ranks:
+                # Recheck every participant before and after graph influence. If access
+                # changes, fail the whole graph response instead of leaking its rank effects.
+                graph_candidates = [candidates[i] for _,i,_,_ in ranks]
+                def recheck_all():
+                    for doc_id in sorted({c['doc_id'] for c in graph_candidates}):
+                        if not _metadata(client, base, doc_id, claims):
+                            raise EvidenceUnavailable('Graph evidence scope changed')
+                recheck_all()
+                graph_values = graph_scores(graph_candidates, claims)
+                if (not isinstance(graph_values,list) or len(graph_values)!=len(ranks) or
+                        any(type(v) not in (int,float) or not math.isfinite(v) or not 0 <= v <= 1 for v in graph_values)):
+                    raise GraphUnavailable('Invalid graph scores')
+                out['graph_used'] = any(v > 0 for v in graph_values)
+                fused = []
+                for (score,i,sem,lex),g in zip(ranks,graph_values):
+                    # At most 10% weight. No graph links means original ordering.
+                    fused.append((.9*score+.1*g if out['graph_used'] else score,i,sem,lex,g))
+                fused.sort(key=lambda r:(-r[0],r[1]))
+                recheck_all()
+                out['results'] = [dict(candidates[i],score=round(score,6),semantic_score=round(sem,6),lexical_score=round(lex,6),graph_score=round(g,6)) for score,i,sem,lex,g in fused[:top_k]]
+                return dict(out,status='evidence_candidates')
             ranks.sort(key=lambda r:(-r[0],r[1]))
             # Check current document ACL again before returning a selected chunk.
             final_docs = {}
@@ -125,5 +150,5 @@ def search_evidence(query, top_k, claims, authorization, runtime):
                 if len(out['results']) == top_k:
                     break
             return dict(out,status='evidence_candidates' if out['results'] else 'no_evidence')
-    except (httpx.HTTPError, ValueError) as exc:
+    except (httpx.HTTPError, ValueError, GraphUnavailable) as exc:
         raise EvidenceUnavailable('RAG unavailable or invalid') from exc

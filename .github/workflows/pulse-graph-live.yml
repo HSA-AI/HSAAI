@@ -1,0 +1,33 @@
+name: HSAAI Pulse Graph Live Validation
+on:
+  push:
+    branches: [feature/alpha7-graph-rag]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  graph-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned graph driver
+        run: python -m pip install neo4j==6.3.0
+      - name: Start isolated synthetic Neo4j
+        run: docker run --rm -d --name hsaai-pulse-graph-ci -p 127.0.0.1:7687:7687 -e NEO4J_AUTH=neo4j/ci-only-graph-test neo4j:5
+      - name: Test real Cypher ACLs with synthetic fixtures only
+        env:
+          PYTHONPATH: services:packages
+          HSAAI_PULSE_GRAPH_URI: bolt://127.0.0.1:7687
+          HSAAI_PULSE_GRAPH_USER: neo4j
+          HSAAI_PULSE_GRAPH_PASSWORD: ci-only-graph-test
+          HSAAI_PULSE_GRAPH_DATABASE: neo4j
+        run: python tests/pulse_graph_live/check_neo4j.py
+      - name: Dispose synthetic database
+        if: always()
+        run: docker rm -f hsaai-pulse-graph-ci || true

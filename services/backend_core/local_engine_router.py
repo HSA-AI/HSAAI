@@ -93,6 +93,19 @@ class PulseSearchRequest(BaseModel):
 @router.post('/unified/knowledge/search')
 def pulse_search(payload: PulseSearchRequest, authorization: str | None = Header(default=None),
                  claims: dict = Depends(require_permission('knowledge:read'))):
+    return _pulse_search(payload, authorization, claims, graph=False)
+
+
+@router.post('/unified/knowledge/graph/search', dependencies=[Depends(require_permission('knowledge:read'))])
+def pulse_graph_search(payload: PulseSearchRequest, authorization: str | None = Header(default=None),
+                       claims: dict = Depends(require_permission('graph:read'))):
+    # The graph pilot requires both graph and knowledge permissions. Admin is still mandatory.
+    return _pulse_search(payload, authorization, claims, graph=True)
+
+
+def _pulse_search(payload, authorization, claims, *, graph):
+    if graph and os.getenv('HSAAI_PULSE_GRAPH_PILOT', '0') != '1':
+        raise HTTPException(503, 'Pulse graph pilot disabled')
     if os.getenv('HSAAI_UNIFIED_PILOT', '0') != '1' or os.getenv('HSAAI_PULSE_RAG_PILOT', '0') != '1':
         raise HTTPException(503, 'Pulse RAG pilot disabled')
     if 'hsaai_admin' not in (claims.get('roles') or []):
@@ -107,7 +120,7 @@ def pulse_search(payload: PulseSearchRequest, authorization: str | None = Header
         raise HTTPException(429, 'Unified pilot busy')
     try:
         return search_evidence(payload.query, payload.top_k, claims, authorization,
-                               Runtime(os.getenv('HSAAI_UNIFIED_BUNDLE', '')))
+                               Runtime(os.getenv('HSAAI_UNIFIED_BUNDLE', '')), **({'graph': True} if graph else {}))
     except (RuntimeUnavailable, EvidenceUnavailable, OSError):
         raise HTTPException(503, 'Pulse evidence unavailable') from None
     except ValueError:
