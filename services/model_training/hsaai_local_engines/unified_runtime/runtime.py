@@ -35,6 +35,17 @@ class Runtime:
             raise ValueError('Invalid evidence candidates')
         return self._run('KNOW-Pulse', {'text': query, 'candidates': texts})
 
+    def invoke_tool(self, tool_id, arguments):
+        """Run an explicit, allowlisted calculation against the verified bundle."""
+        from .tools import validate_tool
+        tool, clean = validate_tool(tool_id, arguments)
+        result = self._run(tool.component, {'tool': tool_id, 'arguments': clean})
+        if result == {'invalid_arguments': True}:
+            raise ValueError('Tool arguments rejected')
+        if result.get('execute') is not False or result.get('requires_human_review') is not True:
+            raise RuntimeUnavailable('Unsafe tool response')
+        return result
+
     def _run(self, component, payload):
         import io
         with tempfile.TemporaryDirectory(prefix='hsaai-infer-') as tmp, zipfile.ZipFile(io.BytesIO(self.raw)) as z:

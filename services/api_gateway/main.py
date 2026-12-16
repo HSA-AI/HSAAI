@@ -303,6 +303,24 @@ async def pulse_graph_search(request: Request, claims: dict = Depends(verify_ses
                               payload=payload, headers=forward_headers(request, claims), timeout=150)
 
 
+@app.get("/v1/local-engines/unified/tools")
+async def tool_catalog(request: Request, claims: dict = Depends(verify_session)):
+    return await forward_json("GET", f"{BACKEND_URL}/v1/local-engines/unified/tools",
+                              headers=forward_headers(request, claims), timeout=30)
+
+
+@app.post("/v1/local-engines/unified/tools/preview")
+async def tool_preview(request: Request, claims: dict = Depends(verify_session)):
+    try:
+        payload = await request.json()
+    except ValueError:
+        raise HTTPException(422, "Invalid JSON") from None
+    if not isinstance(payload, dict) or set(payload) != {"tool_id", "arguments"}:
+        raise HTTPException(422, "Invalid tool request")
+    return await forward_json("POST", f"{BACKEND_URL}/v1/local-engines/unified/tools/preview",
+                              payload=payload, headers=forward_headers(request, claims), timeout=60)
+
+
 @app.post("/v1/llm/generate")
 async def llm_generate_alias(request: Request, claims: dict = Depends(verify_session)):
     payload = await request.json()

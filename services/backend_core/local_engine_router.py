@@ -127,3 +127,35 @@ def _pulse_search(payload, authorization, claims, *, graph):
         raise HTTPException(422, 'Invalid pilot request') from None
     finally:
         _pilot_slots.release()
+
+
+from backend_core import enterprise_tools
+
+class ToolPreviewRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    tool_id: str = Field(min_length=1,max_length=80)
+    arguments: dict[str, str | int] = Field(max_length=8)
+
+@router.get('/unified/tools')
+def tool_catalog(claims: dict = Depends(require_permission('agents:execute'))):
+    try:
+        return enterprise_tools.catalog(claims)
+    except enterprise_tools.ToolDenied:
+        raise HTTPException(403,'Tool access denied') from None
+    except enterprise_tools.ToolUnavailable:
+        raise HTTPException(503,'Tool catalog unavailable') from None
+
+@router.post('/unified/tools/preview')
+def tool_preview(payload: ToolPreviewRequest, claims: dict = Depends(require_permission('agents:execute'))):
+    if not _pilot_slots.acquire(blocking=False):
+        raise HTTPException(429,'Unified pilot busy')
+    try:
+        return enterprise_tools.execute_preview(payload.tool_id,payload.arguments,claims)
+    except enterprise_tools.ToolDenied:
+        raise HTTPException(403,'Tool access denied') from None
+    except enterprise_tools.ToolUnavailable:
+        raise HTTPException(503,'Tool preview unavailable') from None
+    except ValueError:
+        raise HTTPException(422,'Invalid tool or arguments') from None
+    finally:
+        _pilot_slots.release()
