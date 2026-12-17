@@ -195,7 +195,7 @@ class HSASecurityModule(reactContext: ReactApplicationContext) :
         }
         val match = sigs.any { sig ->
           val cert = CertificateFactory.getInstance("X.509")
-            .generateCertificate(ByteArrayInputStream(sig.toByteArray)) as X509Certificate
+            .generateCertificate(ByteArrayInputStream(sig.toByteArray())) as X509Certificate
           val digest = MessageDigest.getInstance("SHA-256").digest(cert.encoded)
           val hex = digest.joinToString("") { "%02x".format(it) }
           hex.equals(expectedSha256Hex, ignoreCase = true)
