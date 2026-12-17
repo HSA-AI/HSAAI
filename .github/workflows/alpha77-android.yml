@@ -29,6 +29,11 @@ jobs:
         run: npm run type-check
       - name: Validate Metro Android bundle
         run: npx --no-install expo export --platform android --output-dir "$RUNNER_TEMP/hsaai-android-export"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+
       - name: Install Android SDK components
         run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'ndk;26.1.10909125'
       - name: Build debug APK for ARM64
