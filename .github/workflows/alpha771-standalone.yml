@@ -15,6 +15,8 @@ jobs:
         abi: [arm64-v8a, x86_64]
     env:
       NODE_ENV: production
+      EXPO_PUBLIC_API_URL: https://api.hsaai.invalid
+      EXPO_PUBLIC_KEYCLOAK_ISSUER: https://auth.hsaai.invalid/realms/hsaai
       CI: 'true'
       ABI: ${{ matrix.abi }}
     steps:
@@ -39,6 +41,10 @@ jobs:
           packages: platform-tools
       - name: Install exact SDK components
         run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'ndk;26.1.10909125'
+      - name: Prepare isolated offline preview TLS fixtures
+        env:
+          HSAAI_OFFLINE_PREVIEW: '1'
+        run: python tests/android_standalone/prepare_preview_network.py
       - name: Build signed standalone preview with embedded JavaScript
         working-directory: mobile/android
         run: |
@@ -105,5 +111,13 @@ jobs:
         with:
           name: hsaai-alpha771-emulator-diagnostics
           path: ${{ runner.temp }}/hsaai-smoke-diagnostics/
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Upload release lint report on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hsaai-alpha771-lint-${{ matrix.abi }}
+          path: mobile/android/app/build/intermediates/lint_vital_intermediate_text_report/release/lint-results-release.txt
           if-no-files-found: ignore
           retention-days: 3
