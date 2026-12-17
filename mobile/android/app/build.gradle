@@ -170,6 +170,9 @@ android {
         release {
             if (project.hasProperty('HSAAI_UPLOAD_STORE_FILE')) {
                 storeFile file(project.findProperty('HSAAI_UPLOAD_STORE_FILE') as String)
+                if (project.hasProperty('HSAAI_PREVIEW_BUILD')) {
+                    storeType 'PKCS12'
+                }
                 storePassword project.findProperty('HSAAI_UPLOAD_STORE_PASSWORD') as String
                 keyAlias project.findProperty('HSAAI_UPLOAD_KEY_ALIAS') as String
                 keyPassword project.findProperty('HSAAI_UPLOAD_KEY_PASSWORD') as String
@@ -195,6 +198,18 @@ android {
             versionNameSuffix "-debug"
         }
         release {
+            // Alpha 7.7.1: explicit opt-in, isolated preview identity and signing.
+            // Keep release hardening (R8, resource shrinking, no developer support).
+            if (project.hasProperty('HSAAI_PREVIEW_BUILD')) {
+                ['HSAAI_UPLOAD_STORE_FILE', 'HSAAI_UPLOAD_STORE_PASSWORD',
+                 'HSAAI_UPLOAD_KEY_ALIAS', 'HSAAI_UPLOAD_KEY_PASSWORD'].each { key ->
+                    if (!project.hasProperty(key) || !project.findProperty(key).toString().trim()) {
+                        throw new GradleException("Preview requires explicit signing configuration: " + key)
+                    }
+                }
+                applicationIdSuffix ".preview"
+                versionNameSuffix "-alpha77.1-preview"
+            }
             // MASVS-RESILIENCE-1 / MASVS-RESILIENCE-7: production APK is signed
             // with the release keystore and stripped of all dev tooling.
             signingConfig signingConfigs.release

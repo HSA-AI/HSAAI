@@ -1,0 +1,109 @@
+name: HSAAI Alpha 7.7.1 Standalone Android Gate
+on:
+  push:
+    branches: [feature/alpha77-standalone]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, x86_64]
+    env:
+      NODE_ENV: production
+      CI: 'true'
+      ABI: ${{ matrix.abi }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install locked dependencies and validate types
+        working-directory: mobile
+        run: |
+          npm ci --include=dev --no-audit --no-fund
+          npm run type-check
+      - uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
+          packages: platform-tools
+      - name: Install exact SDK components
+        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'ndk;26.1.10909125'
+      - name: Build signed standalone preview with embedded JavaScript
+        working-directory: mobile/android
+        run: |
+          set -euo pipefail
+          export PREVIEW_PASS="$(openssl rand -hex 24)"
+          echo "::add-mask::$PREVIEW_PASS"
+          export ORG_GRADLE_PROJECT_HSAAI_UPLOAD_STORE_FILE="$RUNNER_TEMP/hsaai-preview.p12"
+          export ORG_GRADLE_PROJECT_HSAAI_UPLOAD_STORE_PASSWORD="$PREVIEW_PASS"
+          export ORG_GRADLE_PROJECT_HSAAI_UPLOAD_KEY_ALIAS=hsaai-preview
+          export ORG_GRADLE_PROJECT_HSAAI_UPLOAD_KEY_PASSWORD="$PREVIEW_PASS"
+          trap 'rm -f "$ORG_GRADLE_PROJECT_HSAAI_UPLOAD_STORE_FILE"' EXIT
+          keytool -genkeypair -storetype PKCS12 \
+            -keystore "$ORG_GRADLE_PROJECT_HSAAI_UPLOAD_STORE_FILE" \
+            -storepass:env PREVIEW_PASS -keypass:env PREVIEW_PASS \
+            -alias hsaai-preview -keyalg RSA -keysize 3072 \
+            -validity 30 -dname "CN=HSAAI CI Preview NOT FOR PRODUCTION"
+          CERT=$(keytool -exportcert -keystore "$ORG_GRADLE_PROJECT_HSAAI_UPLOAD_STORE_FILE" \
+            -storepass:env PREVIEW_PASS -alias hsaai-preview | sha256sum | cut -d' ' -f1)
+          export EXPO_PUBLIC_EXPECTED_APK_SIGNATURE_SHA256="$CERT"
+          bash ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs='-Xmx6g -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8' \
+            :app:assembleRelease -PHSAAI_PREVIEW_BUILD=true "-PreactNativeArchitectures=$ABI"
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          E="$RUNNER_TEMP/hsaai-preview-evidence"
+          mkdir -p "$E"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK" > "$E/signature.txt"
+          grep -Fi "certificate SHA-256 digest: $CERT" "$E/signature.txt"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" > "$E/badging.txt"
+          grep -F "package: name='com.hsa.hsaai.preview'" "$E/badging.txt"
+          if grep -q '^application-debuggable' "$E/badging.txt"; then exit 1; fi
+          python "$GITHUB_WORKSPACE/tests/android_standalone/check_apk.py" "$APK" "$ABI"
+          cp "$APK" "$E/HSAAI-alpha77.1-$ABI-preview.apk"
+          cd "$E"
+          sha256sum "HSAAI-alpha77.1-$ABI-preview.apk" > SHA256SUMS.txt
+          printf 'source_sha=%s\nabi=%s\nvariant=release-preview\nnot_for_production=true\nsigner_sha256=%s\n' "$GITHUB_SHA" "$ABI" "$CERT" > build-info.txt
+      - name: Enable KVM for emulator only
+        if: matrix.abi == 'x86_64'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -r /dev/kvm && test -w /dev/kvm
+      - name: Boot Android 14 and exercise standalone login screen
+        if: matrix.abi == 'x86_64'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tests/android_standalone/smoke.sh
+      - name: Upload verified preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: hsaai-alpha771-${{ matrix.abi }}-preview-not-for-production
+          path: ${{ runner.temp }}/hsaai-preview-evidence/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload synthetic smoke diagnostics on failure
+        if: failure() && matrix.abi == 'x86_64'
+        uses: actions/upload-artifact@v7
+        with:
+          name: hsaai-alpha771-emulator-diagnostics
+          path: ${{ runner.temp }}/hsaai-smoke-diagnostics/
+          if-no-files-found: ignore
+          retention-days: 3
