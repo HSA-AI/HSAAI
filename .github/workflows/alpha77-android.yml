@@ -39,7 +39,7 @@ jobs:
         run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'ndk;26.1.10909125'
       - name: Build debug APK for ARM64
         working-directory: mobile/android
-        run: bash ./gradlew --no-daemon :app:assembleDebug -PreactNativeArchitectures=arm64-v8a
+        run: bash ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs='-Xmx6g -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8' :app:assembleDebug -PreactNativeArchitectures=arm64-v8a
       - name: Verify debug APK and record SHA256
         working-directory: mobile/android
         run: |
